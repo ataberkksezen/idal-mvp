@@ -1,0 +1,25 @@
+{
+ "S": -3188.9961333331657,
+ "ci": [
+  -3229.9545333331625,
+  -3163.686933333168
+ ],
+ "share": -0.1328748388888819,
+ "breakeven": Infinity,
+ "grid": {
+  "0.5x prices, 0.5x costs": -1594.4980666665829,
+  "0.5x prices, 1.0x costs": -3011.1647333332494,
+  "0.5x prices, 1.5x costs": -4427.831399999916,
+  "1.0x prices, 0.5x costs": -1772.3294666664992,
+  "1.0x prices, 1.0x costs": -3188.9961333331657,
+  "1.0x prices, 1.5x costs": -4605.662799999833,
+  "1.5x prices, 0.5x costs": -1950.1608666664156,
+  "1.5x prices, 1.0x costs": -3366.827533333082,
+  "1.5x prices, 1.5x costs": -4783.494199999749
+ },
+ "best_alt": "budget CDN + commercial P2P SDK (SwarmCloud list, 50% offload)",
+ "p_idal": 0.004142078499999791,
+ "met": 1.0,
+ "gate1": false,
+ "gate2": false
+}

@@ -1,0 +1,16 @@
+{
+ "_comment": "Partner-specific sources and simple alternatives. Prices are USD per GB. Replace every value with the partner's real figures. Public list prices: BEACHHEAD_ANALYSIS.md.",
+ "delivered_gb_month": null,
+ "window_h": 24,
+ "sources": [
+  {"name": "budget_cdn", "price_per_gb": 0.005, "complete": true, "rate_mib_s": 6.0},
+  {"name": "premium_cdn", "price_per_gb": 0.03, "complete": true, "rate_mib_s": 10.0},
+  {"name": "peers", "price_per_gb": 0.0004, "complete": false, "rate_mib_s": 0.6, "availability": 0.6, "min_prior_requests": 3, "capacity_gb_per_hour": 400}
+ ],
+ "alternatives": [
+  {"name": "stay on current CDN at current price", "price_per_gb": 0.03, "integration_weeks": 0},
+  {"name": "switch to budget CDN (bunny volume list)", "tiers": [[500000, 0.005], [500000, 0.004], [1e12, 0.002]], "integration_weeks": 1},
+  {"name": "budget CDN + commercial P2P SDK (SwarmCloud list, 50% offload)", "tiers": [[250000, 0.005], [250000, 0.004], [1e12, 0.002]], "fixed_month": 108, "integration_weeks": 2}
+ ],
+ "existing_products": "WebRTC P2P-CDN SDKs (e.g. SwarmCloud, $0.09-0.41/TB list); CloudFront flat-rate plans; multi-CDN brokers"
+}

@@ -1,0 +1,6 @@
+month,provider,service,region,tier_or_plan,line_item,quantity,unit,unit_price_usd,amount_usd,committed_volume,commit_price_usd,commit_term_months,notes
+2026-10,ExampleCloud,egress,us-east,first-10TB,internet egress,10000,GB,0.09,900.00,,,,"EXAMPLE ROW - delete; one row per bill line"
+2026-10,ExampleCDN,cdn,NA/EU,pay-as-you-go,data transfer out,50000,GB,0.08,4000.00,,,,
+2026-10,ExampleCDN,cdn,NA/EU,pay-as-you-go,HTTPS requests,120,million requests,0.75,90.00,,,,
+2026-10,ExampleStorage,storage,us,standard,storage,20000,GB-month,0.023,460.00,,,,
+2026-10,ExampleCDN,cdn,global,commit,minimum commitment,1,month,,0.00,100000,0.03,12,"fill in any minimum commit or prepaid plan"

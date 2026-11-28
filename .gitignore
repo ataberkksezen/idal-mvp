@@ -19,3 +19,7 @@ research_results_v4/rollout_fit.log
 
 # Local tool settings
 .claude/settings.local.json
+
+# Phase 6: synthetic analyzer demo log (regenerate: py -3 analyzer/partner_analyzer.py --demo)
+analyzer/demo/log.csv
+pilot/results/emulated_run.log
