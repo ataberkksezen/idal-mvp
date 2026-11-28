@@ -1,0 +1,113 @@
+# IDAL network-wide program (v6): pre-registration
+
+## Freeze status
+
+- **Written:** 2026-11-28, before any v6 code, workload or result exists.
+- **Frozen at commit:** sections 1–4 and 6 are frozen at the commit that adds this file.
+- **May change after the dev run:** section 5, the numeric scenario parameters, but only before any `v6final` workload is generated. Every change is logged in section 8 with its reason.
+- **Design:** `NETWORK_ARCHITECTURE.md`. **Capability audit:** `COMPETITIVE_CAPABILITIES.md`.
+
+## 1. Success criteria (from the program brief, verbatim)
+
+The primary comparison is against the strongest representative conventional architecture, not a naive baseline.
+
+- Minimum interesting result: 5% additional total cost savings at equivalent service.
+- Promising result: 10% additional savings.
+- Strong result: 15–20% additional savings.
+- Exceptional result: 30% additional savings.
+
+These are research milestones, not assumptions. If no meaningful advantage exists, report that explicitly.
+
+**Operational reading of a milestone:** a milestone is **reached** when the lower bound of the two-sided 95% paired CI of the saving exceeds it. A milestone is **consistent with the data** when only the point estimate exceeds it. Both are reported. Only "reached" counts as demonstrated.
+
+## 2. Primary contrast
+
+- **Comparison:** `idal_joint` against `strongest_conventional` (§3) on `v6final`, pooled over all scenario families of §6 except the expected-no-benefit families, which are reported separately.
+- **Statistic:** saving = 1 − (total cost of `idal_joint`) / (total cost of `strongest_conventional`). Total cost is summed over all workloads, all users and all cost components listed in `NETWORK_ARCHITECTURE.md` §2.4, including coordination, compute and control bytes.
+- **Service condition:** the saving counts only if `idal_joint` is service-equivalent to `strongest_conventional` (§4). If it is not, the primary result is "not service-equivalent", and the cost saving is shown for information only.
+- **CI:** cluster bootstrap over workloads, paired (both arms resampled together), 2,000 resamples, seed 20261128.
+- **Primary user count:** 1,000 users per workload. Results at 10 and 100 users are secondary.
+
+## 3. Selection rules (fixed before dev results)
+
+**Strongest conventional architecture.**
+
+- **Candidates:** `cdn_cache`, `p2p_assisted`, `do_like`, `ecdn_like`, `lpmpc_indep`, `shared_fair`, `coop_cost`. `cdn_only` is excluded as naive.
+- **Rule:** on `v6dev`, at 1,000 users, take the candidates that are service-equivalent to `shared_fair` (§4). The strongest is the one with the lowest pooled total cost. Each candidate's tunable knobs are first set to its own dev-optimal value on the grid in `research/netsim/params.py`, which is frozen in the same commit as the dev run's code.
+- **Fallback:** if no candidate is service-equivalent, use the candidate with the highest deadline reliability.
+- **Robustness check (secondary, favours baselines):** a per-scenario-family "best conventional", picked on final. It is reported as a secondary contrast and labelled post hoc.
+
+**IDAL configuration.**
+
+- **Candidates:** coordination variant (centralized, hierarchical or decentralized) and decision periods from the grid in `NETWORK_ARCHITECTURE.md` §3.
+- **Rule:** on `v6dev`, pick the configuration with the lowest pooled total cost among those service-equivalent to `shared_fair`.
+- **Tie-break:** within 0.5% of cost, the configuration with less control traffic.
+
+**ML.** A demand forecaster is used only if it passes the rule in `NETWORK_ARCHITECTURE.md` §5 on dev: ≥ 10% lower weighted absolute error than both non-ML forecasts, and ≥ 1% cost saving over joint optimisation with the non-ML forecast. Otherwise the primary IDAL configuration has no ML.
+
+## 4. Service equivalence (non-inferiority margins)
+
+A method is service-equivalent to its reference when every applicable margin below is met. "Met" means the relevant 95% CI bound of the paired difference is on the right side of the margin.
+
+| quantity | applies to | margin |
+|---|---|---|
+| deadline reliability (share of requests done by deadline) | files, updates, models, sync | −0.5 pp (lower CI bound ≥ −0.5 pp) |
+| p95 completion time of urgent requests | urgent files, game downloads | +5% (upper CI bound ≤ +5%) |
+| mean startup delay | streaming | +0.25 s |
+| rebuffer ratio | streaming | +0.10 pp |
+| mean delivered bitrate | streaming | −2% |
+| mean QoE per session | streaming | −0.5 |
+| worst-decile slowdown (fairness) | all | +10% |
+
+Integrity is a hard requirement, not a margin. Any arm with an undetected corrupted piece in any run is reported as failed.
+
+## 5. Data and scenarios (numeric values may be refined after dev, before final)
+
+**Seed strings (fresh):**
+
+- `v6cal`: 50 calibration instances for the flow-level vs chunk-level gate.
+- `v6dev`: 16 workloads per user count, 2 per scenario family.
+- `v6final`: 32 workloads per user count, 4 per family. Run once.
+- `v6scale`: scalability runs at 10,000 users. Timing and overhead only, no cost claims.
+
+**Scenario families (8):**
+
+1. household mixed (games, updates, video, sync)
+2. game release event
+3. patch day (OS/software update broadcast)
+4. AI model versions at sites
+5. streaming with live event
+6. congested evening last mile
+7. metered mobile gateway
+8. office site (DO/MCC-like)
+
+**Expected-no-benefit families (reported separately, not pooled):**
+
+- N1: single device per household, no repeated content, flat pricing.
+- N2: all-urgent requests on uncongested links.
+- N3: single-vendor content where `do_like` already has the same peers and cache.
+
+**Pricing sensitivity:** flat, volume tiers, time-of-day, 95th-percentile billing, committed volume; each at low, base and high price levels. The base case is the primary.
+
+**Real traces:** mobile interfaces use real 4G/5G throughput series. No new trace data will be downloaded without the user's approval. The final pool is the iteration-4 final pool, which the researcher has seen. Results for the metered mobile gateway family carry this caveat.
+
+## 6. Reporting commitments
+
+- Every arm, every family, every user count and every pricing structure is reported, including those where IDAL loses.
+- The ablation (A–G and Shapley values) is reported with savings split into the accounting categories of `NETWORK_ARCHITECTURE.md` §7. Infrastructure-only savings are not credited to IDAL.
+- Oracle/bound gaps are reported for every instance size where they were computed.
+- Incomplete experiments are listed as incomplete, with the reason.
+- `COMPETITIVE_ADVANTAGE_REPORT.md` answers the seven questions of the brief. Any answer not backed by a final-split result is labelled hypothetical.
+
+## 7. Statistics
+
+- **Statistics:** ratio-of-sums over users within workloads.
+- **CIs:** paired cluster bootstrap over workloads, 2,000 resamples, seed 20261128, two-sided 95% intervals.
+- **Multiple comparisons:**
+  - none on the primary contrast;
+  - Holm correction across the secondary contrasts (each other baseline, each user count, each pricing structure).
+- **Dev:** dev results are never pooled with final.
+
+## 8. Change log
+
+(empty)
