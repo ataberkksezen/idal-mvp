@@ -1,0 +1,120 @@
+[emulated] rep 0 model-shard-00.safetensors d=30.0s single_cheapest    9.68s met=True cost=$0.000000
+[emulated] rep 0 model-shard-00.safetensors d=30.0s all_sources        2.97s met=True cost=$0.000147
+[emulated] rep 0 model-shard-00.safetensors d=30.0s lp_mpc             6.84s met=True cost=$0.000000
+[emulated] rep 0 model-shard-00.safetensors d=6.0s all_sources        3.44s met=True cost=$0.000147
+[emulated] rep 0 model-shard-00.safetensors d=6.0s lp_mpc             3.72s met=True cost=$0.000147
+[emulated] rep 0 model-shard-00.safetensors d=6.0s single_cheapest   10.95s met=False cost=$0.000000
+[emulated] rep 0 model-shard-01.safetensors d=30.0s lp_mpc             6.83s met=True cost=$0.000000
+[emulated] rep 0 model-shard-01.safetensors d=30.0s single_cheapest    7.96s met=True cost=$0.000000
+[emulated] rep 0 model-shard-01.safetensors d=30.0s all_sources        2.60s met=True cost=$0.000147
+[emulated] rep 0 model-shard-01.safetensors d=6.0s single_cheapest    7.17s met=False cost=$0.000000
+[emulated] rep 0 model-shard-01.safetensors d=6.0s all_sources        2.54s met=True cost=$0.000147
+[emulated] rep 0 model-shard-01.safetensors d=6.0s lp_mpc             2.53s met=True cost=$0.000147
+[emulated] rep 1 model-shard-00.safetensors d=30.0s all_sources        2.54s met=True cost=$0.000147
+[emulated] rep 1 model-shard-00.safetensors d=30.0s lp_mpc             5.39s met=True cost=$0.000000
+[emulated] rep 1 model-shard-00.safetensors d=30.0s single_cheapest    5.40s met=True cost=$0.000000
+[emulated] rep 1 model-shard-00.safetensors d=6.0s lp_mpc             2.52s met=True cost=$0.000168
+[emulated] rep 1 model-shard-00.safetensors d=6.0s single_cheapest    5.42s met=True cost=$0.000000
+[emulated] rep 1 model-shard-00.safetensors d=6.0s all_sources        2.54s met=True cost=$0.000168
+[emulated] rep 1 model-shard-01.safetensors d=30.0s single_cheapest    6.09s met=True cost=$0.000000
+[emulated] rep 1 model-shard-01.safetensors d=30.0s all_sources        2.53s met=True cost=$0.000147
+[emulated] rep 1 model-shard-01.safetensors d=30.0s lp_mpc             5.73s met=True cost=$0.000000
+[emulated] rep 1 model-shard-01.safetensors d=6.0s all_sources        2.53s met=True cost=$0.000147
+[emulated] rep 1 model-shard-01.safetensors d=6.0s lp_mpc             2.54s met=True cost=$0.000147
+[emulated] rep 1 model-shard-01.safetensors d=6.0s single_cheapest    6.16s met=False cost=$0.000000
+{
+ "network_label": "emulated",
+ "counts_for_pilot_gate": false,
+ "methods": {
+  "all_sources": {
+   "n": 8,
+   "completed": 8,
+   "deadline_met": 1.0,
+   "integrity": 1.0,
+   "cost_usd": 0.00119537664,
+   "gb": 0.402653184,
+   "median_s": 2.542260800022632,
+   "p95_s": 3.4414917998947203,
+   "cold_connections": 73,
+   "corrupt_chunks": 0,
+   "usd_per_gb": 0.00296875
+  },
+  "lp_mpc": {
+   "n": 8,
+   "completed": 8,
+   "deadline_met": 1.0,
+   "integrity": 1.0,
+   "cost_usd": 0.0006081740800000001,
+   "gb": 0.402653184,
+   "median_s": 4.555907650035806,
+   "p95_s": 6.836485200095922,
+   "cold_connections": 61,
+   "corrupt_chunks": 0,
+   "usd_per_gb": 0.0015104166666666669
+  },
+  "single_cheapest": {
+   "n": 8,
+   "completed": 8,
+   "deadline_met": 0.625,
+   "integrity": 1.0,
+   "cost_usd": 0.0,
+   "gb": 0.402653184,
+   "median_s": 6.667498049908318,
+   "p95_s": 10.949831099947914,
+   "cold_connections": 32,
+   "corrupt_chunks": 0,
+   "usd_per_gb": 0.0
+  }
+ },
+ "source_throughput": {
+  "r2_bucket": {
+   "n": 184,
+   "median_mib_s": 1.7907417864088968,
+   "p10": 1.1877895236964011,
+   "p90": 2.2656471254602093,
+   "cv": 0.3024096915655209
+  },
+  "budget_cdn": {
+   "n": 86,
+   "median_mib_s": 3.2147884454108575,
+   "p10": 3.170325750970912,
+   "p90": 5.768676088837612,
+   "cv": 0.32556832747232856
+  },
+  "peer_home": {
+   "n": 18,
+   "median_mib_s": 1.6187788832227263,
+   "p10": 1.6046213093709885,
+   "p90": 1.8554596901382316,
+   "cv": 0.06412638191883219
+  }
+ },
+ "connection_setup": {
+  "budget_cdn": {
+   "n": 48,
+   "median_s": 0.0005772500298917294
+  },
+  "r2_bucket": {
+   "n": 96,
+   "median_s": 0.0005865999264642596
+  },
+  "peer_home": {
+   "n": 22,
+   "median_s": 0.0006423000013455749
+  }
+ },
+ "lp_mpc_vs": {
+  "all_sources": {
+   "deadline_diff_pp": 0.0,
+   "p95_ratio": 1.986488882613365,
+   "cost_saving": 0.49122807017543857,
+   "non_inferior_point": false
+  },
+  "single_cheapest": {
+   "deadline_diff_pp": 37.5,
+   "p95_ratio": 0.624346178282918,
+   "cost_saving": null,
+   "non_inferior_point": true
+  }
+ }
+}

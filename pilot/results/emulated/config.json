@@ -1,0 +1,51 @@
+{
+ "network_label": "emulated",
+ "hosts": {
+  "r2_bucket": "loopback 127.0.0.1, paced by RangeServer (emulated)",
+  "budget_cdn": "loopback 127.0.0.1, paced by RangeServer (emulated)",
+  "peer_home": "loopback 127.0.0.1, paced by RangeServer (emulated)"
+ },
+ "sources": [
+  {
+   "name": "budget_cdn",
+   "kind": "http",
+   "url": "http://127.0.0.1:57798",
+   "price_per_gb": 0.005,
+   "concurrency": 4
+  },
+  {
+   "name": "r2_bucket",
+   "kind": "s3",
+   "url": "http://127.0.0.1:57797",
+   "price_per_gb": 0.0,
+   "concurrency": 4
+  },
+  {
+   "name": "peer_home",
+   "kind": "peer",
+   "url": "http://127.0.0.1:57799",
+   "price_per_gb": 0.0,
+   "concurrency": 1,
+   "token": "peer-token",
+   "prior_mib_s": 2.0
+  }
+ ],
+ "objects": [
+  {
+   "manifest": "C:\\Users\\atase\\AppData\\Local\\Temp\\idal_pilot_dgq9zv6j\\model-shard-00.safetensors.manifest.json"
+  },
+  {
+   "manifest": "C:\\Users\\atase\\AppData\\Local\\Temp\\idal_pilot_dgq9zv6j\\model-shard-01.safetensors.manifest.json"
+  }
+ ],
+ "deadlines_s": [
+  30.0,
+  6.0
+ ],
+ "repeats": 2,
+ "methods": [
+  "single_cheapest",
+  "all_sources",
+  "lp_mpc"
+ ]
+}

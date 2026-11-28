@@ -47,6 +47,11 @@ class TestDeadline(Base):
         src = [HttpRangeSource('cdn', .05, base_url=cdn.url), HttpRangeSource('cheap', .002, base_url=cheap.url, prior_mib_s=1.)]
         r = fetch(M, 2., src)
         self.assertTrue(r.met, r.seconds); self.assertGreater(r.bytes_by_source.get('cdn', 0), .5 * len(DATA))
+    def test_single_policy_uses_one_source(self):
+        a = self.srv(rate_mib_s=4.); b = self.srv(rate_mib_s=20.)
+        src = [HttpRangeSource('cheap', 0., base_url=a.url), HttpRangeSource('fast', .05, base_url=b.url)]
+        r = fetch(M, .5, src, policy='single')
+        self.assertEqual(set(r.bytes_by_source), {'cheap'}); self.assertFalse(r.met)
     def test_connection_reuse(self):
         s = self.srv(rate_mib_s=20.); r = fetch(M, 5., [HttpRangeSource('cdn', .01, base_url=s.url, concurrency=2)])
         self.assertLessEqual(r.cold_connections['cdn'], 2)

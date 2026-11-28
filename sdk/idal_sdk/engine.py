@@ -32,6 +32,7 @@ class _Single(Policy):
     family = 'single'; aware = True
     def __init__(self, ctx, src, **kw): super().__init__(ctx, **kw); self.src = src
     def choose(self, t, eligible, est, inflight): return [s for s in eligible if s == self.src]
+    def _endgame_all(self, t, inflight, view, on, actions): pass        # one source: no cross-source duplicates
 
 class _All(Policy):
     family = 'hybrid'; aware = True
