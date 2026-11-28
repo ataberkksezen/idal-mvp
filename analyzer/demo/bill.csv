@@ -1,0 +1,2 @@
+month,provider,service,region,tier_or_plan,line_item,quantity,unit,unit_price_usd,amount_usd,committed_volume,commit_price_usd,commit_term_months,notes
+2026-10,PremiumCDN,cdn,NA/EU,payg,data transfer out,800000,GB,0.03,24000,,,,

@@ -56,23 +56,49 @@ def job(args):
     agg['storage_usd']=tot.get('storage_usd',0.)
     return dict(agg=agg,viewers=[dict(r,method=m.name,workload=i,scenario=W['scenario']) for r in rows])
 
+def _done_jobs(ck):
+    """(workload, method) pairs already checkpointed; a torn last line (crash mid-write) is ignored."""
+    done={}
+    if ck.exists():
+        for line in ck.read_text(encoding='utf-8').splitlines():
+            try: r=json.loads(line)
+            except ValueError: continue
+            done[(r['agg']['workload'],r['agg']['method'])]=r
+    return done
+
 def run_split(split,final,workers):
+    """Resumable: every finished (workload, method) job is appended to <split>/jobs.jsonl and
+    fsynced at once; a restarted run skips the jobs already there."""
     if split=='final' and (not final or not PREREG.exists()): sys.exit('final needs --final and research/PREREGISTRATION_V5.md')
     os.environ['PYTHONHASHSEED']='0'; out=OUT/split; out.mkdir(parents=True,exist_ok=True)
-    jobs=[(split,i,m) for i in range(N[split]) for m in methods()]
+    ck=out/'jobs.jsonl'; done=_done_jobs(ck)
+    jobs=[(split,i,m) for i in range(N[split]) for m in methods() if (i,m.name) not in done]
     # longest first (event workloads) for better load balance
     jobs.sort(key=lambda j:-(SCEN[j[1]%len(SCEN)] in ('popular_event','live_event')))
-    t0=time.time(); aggs=[]; views=[]
-    with mp.Pool(workers) as pool:
-        for k,r in enumerate(pool.imap_unordered(job,jobs,chunksize=1)):
-            aggs.append(r['agg']); views+=r['viewers']
-            if (k+1)%50==0: print(f'{k+1}/{len(jobs)} jobs {time.time()-t0:.0f}s',flush=True)
-    (out/'workloads.json').write_text(json.dumps(sorted(aggs,key=lambda a:(a['workload'],a['method'])),indent=0))
+    print(f'{split}: {len(done)} jobs already checkpointed, {len(jobs)} to run',flush=True)
+    t0=time.time()
+    if jobs:
+        if ck.exists() and ck.stat().st_size and not ck.read_bytes().endswith(b'\n'):
+            with ck.open('ab') as fh: fh.write(b'\n')          # close a torn line before appending
+        with ck.open('a',encoding='utf-8') as fh, mp.Pool(workers) as pool:
+            for k,r in enumerate(pool.imap_unordered(job,jobs,chunksize=1)):
+                fh.write(json.dumps(r)+'\n'); fh.flush(); os.fsync(fh.fileno())
+                if (k+1)%25==0: print(f'{k+1}/{len(jobs)} jobs {time.time()-t0:.0f}s',flush=True)
+    compile_split(split,time.time()-t0)
+
+def compile_split(split,seconds=0.):
+    out=OUT/split; done=_done_jobs(out/'jobs.jsonl')
+    want={(i,m.name) for i in range(N[split]) for m in methods()}
+    missing=want-set(done)
+    if missing: sys.exit(f'{split}: {len(missing)} jobs missing; rerun to resume')
+    aggs=[done[k]['agg'] for k in sorted(want)]
+    (out/'workloads.json').write_text(json.dumps(aggs,indent=0))
     with gzip.open(out/'viewers.jsonl.gz','wt',encoding='utf-8') as fh:
-        for v in views: fh.write(json.dumps(v)+'\n')
-    (out/'manifest.json').write_text(json.dumps(dict(split=split,workloads=N[split],methods=[m.name for m in methods()],seconds=round(time.time()-t0),
+        for k in sorted(want):
+            for v in done[k]['viewers']: fh.write(json.dumps(v)+'\n')
+    (out/'manifest.json').write_text(json.dumps(dict(split=split,workloads=N[split],methods=[m.name for m in methods()],seconds_last_session=round(seconds),
         prices=PRICE_SOURCES),indent=1))
-    print(f'{len(jobs)} jobs in {time.time()-t0:.0f}s'); report(split)
+    print(f'{split}: compiled {len(want)} jobs'); report(split)
 
 # --- analysis ---------------------------------------------------------------------------------------
 def report(split):
@@ -97,7 +123,7 @@ def report(split):
     P=[f'# Iteration 5, population streaming study: {split} ({len(ids)} workloads, {sum(by[BASELINE][w]["viewers"] for w in ids)} viewer sessions per method)\n',
        'Cluster bootstrap over workloads. Savings = 1 - cost per delivered GB / reference. Rebuffer ratio = stalled s / played s.\n']
     summ={}
-    for ref in (BASELINE,'cdn_single','edge_first','p2p_hybrid'):
+    for ref in [r for r in (BASELINE,'cdn_single','edge_first','p2p_hybrid') if r in by]:
         P.append(f'## Against `{ref}`\n\n| method | $/GB | savings [95% CI] | CDN share | traffic / played | peer | edge | rebuffer ratio (diff pp) [95% CI] | startup (s) diff [95% CI] | Mbit/s (diff %) [95% CI] | QoE diff [95% CI] | ms/segment |')
         P.append('|---|---|---|---|---|---|---|---|---|---|---|---|')
         for m in by:
@@ -118,7 +144,7 @@ def report(split):
     # by scenario (point estimates against cdn_single and hybrid_aware)
     P.append('## By scenario: cost per GB and savings of `idal` (point estimates)\n\n| scenario | workloads | hybrid_aware $/GB | cdn_single $/GB | p2p_hybrid $/GB | idal $/GB | idal vs hybrid | idal vs cdn_single | idal vs p2p_hybrid | idal peer share | idal rebuffer diff vs cdn_single (pp) |')
     P.append('|---|---|---|---|---|---|---|---|---|---|---|')
-    for sc in sorted({by[BASELINE][w]['scenario'] for w in ids}):
+    for sc in (sorted({by[BASELINE][w]['scenario'] for w in ids}) if all(m in by for m in ('hybrid_aware','cdn_single','edge_first','p2p_hybrid','idal','idal_lean')) else []):
         W=[w for w in ids if by[BASELINE][w]['scenario']==sc]; c={m:cpg(m,W) for m in ('hybrid_aware','cdn_single','edge_first','p2p_hybrid','idal','idal_lean')}
         si=stat('idal_lean',W); sc_=stat('cdn_single',W); bc=min(c['cdn_single'],c['edge_first'],c['p2p_hybrid'])
         P.append(f"| {sc} | {len(W)} | {c['hybrid_aware']:.5f} | {c['cdn_single']:.5f} | {c['edge_first']:.5f} | {c['p2p_hybrid']:.5f} | {c['idal']:.5f} | {c['idal_lean']:.5f} | {100*(1-c['idal_lean']/c['hybrid_aware']):.1f}% | {100*(1-c['idal_lean']/bc):.1f}% | {100*si['peer_share']:.1f}% | {100*(si['rebuffer_ratio']-sc_['rebuffer_ratio']):+.2f} |")

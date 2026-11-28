@@ -1,0 +1,362 @@
+{
+ "prices": {
+  "aws_cloudfront_payg": {
+   "tiers": [
+    [
+     1000.0,
+     0.0
+    ],
+    [
+     9000.0,
+     0.085
+    ],
+    [
+     40000.0,
+     0.08
+    ],
+    [
+     100000.0,
+     0.06
+    ],
+    [
+     350000.0,
+     0.04
+    ],
+    [
+     524000.0,
+     0.03
+    ],
+    [
+     4000000.0,
+     0.025
+    ],
+    [
+     1000000000000.0,
+     0.02
+    ]
+   ],
+   "url": "https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/",
+   "note": "US/EU, first 1 TB free",
+   "retrieved": "2026-11-28"
+  },
+  "aws_cloudfront_flat": {
+   "plans": [
+    [
+     100,
+     0.0
+    ],
+    [
+     50000.0,
+     15.0
+    ],
+    [
+     75000.0,
+     1450.0
+    ],
+    [
+     125000.0,
+     2250.0
+    ],
+    [
+     200000.0,
+     3500.0
+    ],
+    [
+     350000.0,
+     6000.0
+    ],
+    [
+     600000.0,
+     10000.0
+    ]
+   ],
+   "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/flat-rate-pricing-plan.html",
+   "note": "Pro $15/50 TB; Premium levels 50-600 TB. \"Usage allowances are not hard limits\"; sustained excess -> delivery from fewer edges. \"Unsupported features\" section not read: eligibility for bulk downloads/video unverified",
+   "retrieved": "2026-11-28"
+  },
+  "azure_egress_premium": {
+   "tiers": [
+    [
+     100,
+     0.0
+    ],
+    [
+     10000.0,
+     0.087
+    ],
+    [
+     40000.0,
+     0.083
+    ],
+    [
+     100000.0,
+     0.07
+    ],
+    [
+     350000.0,
+     0.05
+    ],
+    [
+     1000000000000.0,
+     0.05
+    ]
+   ],
+   "url": "https://azure.microsoft.com/en-us/pricing/details/bandwidth/",
+   "note": "NA/EU; >500 TB contact sales (last tier extrapolated). Used as the public hyperscaler-egress proxy: the AWS EC2 and GCP tables are JS-rendered and were not retrievable",
+   "retrieved": "2026-11-28"
+  },
+  "fastly_payg": {
+   "tiers": [
+    [
+     100,
+     0.0
+    ],
+    [
+     10000.0,
+     0.12
+    ],
+    [
+     10000.0,
+     0.08
+    ],
+    [
+     1000000000000.0,
+     0.08
+    ]
+   ],
+   "url": "https://www.fastly.com/pricing",
+   "note": "NA/EU; >20 TB contact us (last tier extrapolated)",
+   "retrieved": "2026-11-28"
+  },
+  "bunny_volume": {
+   "tiers": [
+    [
+     500000.0,
+     0.005
+    ],
+    [
+     500000.0,
+     0.004
+    ],
+    [
+     1000000000000.0,
+     0.002
+    ]
+   ],
+   "url": "https://bunny.net/pricing/cdn/",
+   "note": "Volume network, 10 PoPs, global",
+   "retrieved": "2026-11-28"
+  },
+  "bunny_standard_naeu": {
+   "flat": 0.01,
+   "url": "https://bunny.net/pricing/cdn/",
+   "note": "Standard network NA/EU; >100 TB contact sales",
+   "retrieved": "2026-11-28"
+  },
+  "r2_storage_gb_month": {
+   "flat": 0.015,
+   "url": "https://developers.cloudflare.com/r2/pricing/",
+   "note": "egress free; Class B $0.36/M",
+   "retrieved": "2026-11-28"
+  },
+  "r2_class_b_per_million": {
+   "flat": 0.36,
+   "url": "https://developers.cloudflare.com/r2/pricing/",
+   "retrieved": "2026-11-28"
+  },
+  "b2_storage_gb_month": {
+   "flat": 0.00695,
+   "url": "https://www.backblaze.com/cloud-storage/pricing",
+   "note": "$6.95/TB-month; free egress up to 3x storage, unlimited via partner CDNs",
+   "retrieved": "2026-11-28"
+  },
+  "hf_public_storage_tb_month": {
+   "flat": 12.0,
+   "url": "https://huggingface.co/pricing",
+   "note": "\"Egress and CDN included at no extra cost\"",
+   "retrieved": "2026-11-28"
+  },
+  "swarmcloud_p2p": {
+   "flat": 0.000400390625,
+   "url": "https://www.swarmcloud.net/pricing",
+   "note": "$25/60 TB plan = $0.41/TB; table says \"Total Traffic\", P2P-only basis unconfirmed",
+   "retrieved": "2026-11-28"
+  }
+ },
+ "costs": {
+  "eng_week": 4000.0,
+  "c_int": 16000.0,
+  "c_op": 1500.0,
+  "alt_int": 4000.0
+ },
+ "segments": {
+  "large_objects_public": {
+   "name": "Large-object distribution, public (open model weights, datasets)",
+   "computed": true,
+   "V_gb": 200000.0,
+   "slack": "hours to days (background updates, prefetch); minutes for interactive model pulls",
+   "volume_note": "assumed typical: 200 TB/month delivered, 20 TB stored (mid-size game studio / model publisher). Large publishers are PB-scale",
+   "incumbents": "Steam/console stores (no per-GB fee to developers as far as public pages show; not verified), Microsoft Delivery Optimization (LAN/Group/Internet P2P, built into Windows), Microsoft Connected Cache (enterprise GA, ISP preview), Apple content caching, BitTorrent/webseeds, Hugging Face Hub (free egress), zero-egress object storage (R2, B2), CloudFront flat-rate",
+   "floor_note": "authorised peers (BitTorrent/webseed or DO-style) at $0/GB; no P2P fee",
+   "current_usd": 13685.0,
+   "alternatives_usd": {
+    "zero-egress storage (R2) direct": 634.4583333333333,
+    "B2 + partner CDN (free egress)": 1472.3333333333333,
+    "budget CDN (bunny volume)": 1333.3333333333333,
+    "CloudFront flat-rate": 3833.3333333333335,
+    "Hugging Face public hosting (models/datasets)": 573.3333333333333
+   },
+   "cheapest_alt": "Hugging Face public hosting (models/datasets)",
+   "spread_current_vs_floor": 68425.0,
+   "spread_alt_vs_floor": 1199.9999999999998,
+   "S_upper_bound": -2593.333333333333,
+   "share_upper_bound": -0.18950188771160636,
+   "S_measured": -2826.133333333333,
+   "measured_capture": 0.03,
+   "breakeven_months_upper": Infinity,
+   "sensitivity_upper": {
+    "p0.5_c0.5": -1296.6666666666665,
+    "p0.5_c1.0": -2713.333333333333,
+    "p0.5_c1.5": -4130.0,
+    "p1.0_c0.5": -1176.6666666666665,
+    "p1.0_c1.0": -2593.333333333333,
+    "p1.0_c1.5": -4010.0,
+    "p1.5_c0.5": -1056.6666666666665,
+    "p1.5_c1.0": -2473.333333333333,
+    "p1.5_c1.5": -3890.0
+   },
+   "S_pessimistic_corner": -4130.0,
+   "volume_for_5k_upper_gb": Infinity,
+   "volume_for_5k_measured_gb": Infinity,
+   "passes": false
+  },
+  "large_objects_private": {
+   "name": "Large-object distribution, proprietary (game patches, software updates, private weights)",
+   "computed": true,
+   "V_gb": 200000.0,
+   "slack": "hours to days (background updates, prefetch); minutes for interactive model pulls",
+   "volume_note": "assumed typical: 200 TB/month delivered, 20 TB stored (mid-size game studio / model publisher). Large publishers are PB-scale",
+   "incumbents": "Steam/console stores (no per-GB fee to developers as far as public pages show; not verified), Microsoft Delivery Optimization (LAN/Group/Internet P2P, built into Windows), Microsoft Connected Cache (enterprise GA, ISP preview), Apple content caching, BitTorrent/webseeds, Hugging Face Hub (free egress), zero-egress object storage (R2, B2), CloudFront flat-rate",
+   "floor_note": "authorised peers (BitTorrent/webseed or DO-style) at $0/GB; no P2P fee",
+   "current_usd": 13685.0,
+   "alternatives_usd": {
+    "zero-egress storage (R2) direct": 634.4583333333333,
+    "B2 + partner CDN (free egress)": 1472.3333333333333,
+    "budget CDN (bunny volume)": 1333.3333333333333,
+    "CloudFront flat-rate": 3833.3333333333335
+   },
+   "cheapest_alt": "zero-egress storage (R2) direct",
+   "spread_current_vs_floor": 68425.0,
+   "spread_alt_vs_floor": 1505.6249999999998,
+   "S_upper_bound": -2532.208333333333,
+   "share_upper_bound": -0.18503531847521615,
+   "S_measured": -2824.2995833333334,
+   "measured_capture": 0.03,
+   "breakeven_months_upper": Infinity,
+   "sensitivity_upper": {
+    "p0.5_c0.5": -1266.1041666666665,
+    "p0.5_c1.0": -2682.770833333333,
+    "p0.5_c1.5": -4099.4375,
+    "p1.0_c0.5": -1115.5416666666665,
+    "p1.0_c1.0": -2532.208333333333,
+    "p1.0_c1.5": -3948.875,
+    "p1.5_c0.5": -964.9791666666666,
+    "p1.5_c1.0": -2381.645833333333,
+    "p1.5_c1.5": -3798.3125
+   },
+   "S_pessimistic_corner": -4099.4375,
+   "volume_for_5k_upper_gb": Infinity,
+   "volume_for_5k_measured_gb": Infinity,
+   "passes": false
+  },
+  "live_video_p2p": {
+   "name": "Live and popular video with peer or ISP-cache assistance",
+   "computed": true,
+   "V_gb": 500000.0,
+   "slack": "seconds (live: 2-30 s buffer; VoD: 10-60 s buffer)",
+   "volume_note": "assumed typical: 500 TB/month (regional OTT / live sports streamer)",
+   "incumbents": "SwarmCloud and other WebRTC P2P-CDN SDKs (hls.js/Shaka/dash.js plug-ins), Netflix Open Connect (ISP appliances free to qualifying ISPs, Netflix-only), multi-CDN brokers, CloudFront flat-rate",
+   "floor_note": "peer bytes at SwarmCloud list fee",
+   "current_usd": 23965.0,
+   "alternatives_usd": {
+    "budget CDN (bunny volume)": 2833.3333333333335,
+    "CloudFront flat-rate": 10333.333333333334,
+    "budget CDN + commercial P2P SDK (50% offload)": 1783.5286458333333
+   },
+   "cheapest_alt": "budget CDN + commercial P2P SDK (50% offload)",
+   "spread_current_vs_floor": 119.70809756097562,
+   "spread_alt_vs_floor": 7.243902439024391,
+   "S_upper_bound": -1583.3333333333333,
+   "share_upper_bound": -0.06606857222338132,
+   "S_measured": -2770.833333333333,
+   "measured_capture": 0.05,
+   "breakeven_months_upper": Infinity,
+   "sensitivity_upper": {
+    "p0.5_c0.5": -791.6666666666666,
+    "p0.5_c1.0": -2208.333333333333,
+    "p0.5_c1.5": -3625.0,
+    "p1.0_c0.5": -166.66666666666663,
+    "p1.0_c1.0": -1583.3333333333333,
+    "p1.0_c1.5": -3000.0,
+    "p1.5_c0.5": 458.33333333333337,
+    "p1.5_c1.0": -958.3333333333333,
+    "p1.5_c1.5": -2375.0
+   },
+   "S_pessimistic_corner": -3625.0,
+   "volume_for_5k_upper_gb": 5333333.333333333,
+   "volume_for_5k_measured_gb": 154166666.66666657,
+   "passes": false
+  },
+  "constrained_last_mile": {
+   "name": "Expensive or constrained last mile (satellite, in-flight, maritime, emerging markets, enterprise multi-WAN)",
+   "computed": false,
+   "reason": "not computed: no satellite, maritime or mobile $/GB could be retrieved from a public page in this session (Starlink pages are JS-only; cable.co.uk redirected off-host)",
+   "passes": false
+  },
+  "premium_cdn_locked": {
+   "name": "Customers locked into premium CDN list prices",
+   "computed": true,
+   "V_gb": 100000.0,
+   "slack": "seconds to minutes (whatever their workload has)",
+   "volume_note": "assumed typical: 100 TB/month on Fastly/CloudFront list price",
+   "incumbents": "every budget CDN, CloudFront flat-rate, multi-CDN brokers, ordinary renegotiation",
+   "floor_note": "budget CDN is the cheapest source IDAL could add without peers",
+   "current_usd": 8392.0,
+   "alternatives_usd": {
+    "budget CDN (bunny standard NA/EU)": 1333.3333333333333,
+    "budget CDN (bunny volume)": 833.3333333333333,
+    "CloudFront flat-rate": 2583.3333333333335
+   },
+   "cheapest_alt": "budget CDN (bunny volume)",
+   "spread_current_vs_floor": 16.784,
+   "spread_alt_vs_floor": 0.9999999999999998,
+   "S_upper_bound": -2833.333333333333,
+   "share_upper_bound": -0.3376231331426755,
+   "S_measured": -2833.333333333333,
+   "measured_capture": 0.05,
+   "breakeven_months_upper": Infinity,
+   "sensitivity_upper": {
+    "p0.5_c0.5": -1416.6666666666665,
+    "p0.5_c1.0": -2833.333333333333,
+    "p0.5_c1.5": -4250.0,
+    "p1.0_c0.5": -1416.6666666666665,
+    "p1.0_c1.0": -2833.333333333333,
+    "p1.0_c1.5": -4250.0,
+    "p1.5_c0.5": -1416.6666666666665,
+    "p1.5_c1.0": -2833.333333333333,
+    "p1.5_c1.5": -4250.0
+   },
+   "S_pessimistic_corner": -4250.0,
+   "volume_for_5k_upper_gb": Infinity,
+   "volume_for_5k_measured_gb": Infinity,
+   "passes": false
+  }
+ },
+ "ranking": [
+  "live_video_p2p",
+  "large_objects_private",
+  "large_objects_public",
+  "premium_cdn_locked"
+ ],
+ "passing": []
+}
