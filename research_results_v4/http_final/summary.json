@@ -1,0 +1,52 @@
+{
+  "hybrid_aware": {
+    "n": 40,
+    "http_success": 0.675,
+    "sim_success": 0.775,
+    "agreement": 0.9,
+    "http_cost": 0.67867,
+    "sim_cost": 0.6466475,
+    "http_J05": 0.80763,
+    "sim_J05": 0.73745
+  },
+  "lp_mpc": {
+    "n": 40,
+    "http_success": 0.775,
+    "sim_success": 0.775,
+    "agreement": 0.95,
+    "http_cost": 0.596275,
+    "sim_cost": 0.57523,
+    "http_J05": 0.7100575,
+    "sim_J05": 0.6687624999999999
+  },
+  "lp_mpc+giveup": {
+    "n": 40,
+    "http_success": 0.7,
+    "sim_success": 0.775,
+    "agreement": 0.925,
+    "http_cost": 0.5496925,
+    "sim_cost": 0.5586175,
+    "http_J05": 0.7259975,
+    "sim_J05": 0.6991825
+  },
+  "rule_plain[k=0.5]": {
+    "n": 40,
+    "http_success": 0.7,
+    "sim_success": 0.75,
+    "agreement": 0.95,
+    "http_cost": 0.597765,
+    "sim_cost": 0.5691824999999999,
+    "http_J05": 0.715475,
+    "sim_J05": 0.6653775
+  },
+  "ml[k=0.5]": {
+    "n": 40,
+    "http_success": 0.75,
+    "sim_success": 0.775,
+    "agreement": 0.925,
+    "http_cost": 0.5858049999999999,
+    "sim_cost": 0.5555025,
+    "http_J05": 0.703605,
+    "sim_J05": 0.6497075
+  }
+}

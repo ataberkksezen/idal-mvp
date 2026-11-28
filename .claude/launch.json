@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "idal-poc-lp_mpc",
+      "runtimeExecutable": "py",
+      "runtimeArgs": ["-3", "poc/system.py", "--method", "lp_mpc", "--port", "8800"],
+      "port": 8800
+    },
+    {
+      "name": "idal-poc-cdn_single",
+      "runtimeExecutable": "py",
+      "runtimeArgs": ["-3", "poc/system.py", "--method", "cdn_single", "--port", "8801"],
+      "port": 8801
+    }
+  ]
+}

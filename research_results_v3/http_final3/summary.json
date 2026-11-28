@@ -1,0 +1,29 @@
+{
+  "hybrid_aware": {
+    "n": 40,
+    "http_success": 0.6,
+    "sim_success": 0.6,
+    "agreement": 1.0,
+    "http_mean_cost": 0.68833,
+    "sim_mean_cost": 0.6616774999999999,
+    "arm_agreement": null
+  },
+  "lp_mpc[s=1.3,d=1.0,probe]": {
+    "n": 40,
+    "http_success": 0.575,
+    "sim_success": 0.625,
+    "agreement": 0.95,
+    "http_mean_cost": 0.630205,
+    "sim_mean_cost": 0.60946,
+    "arm_agreement": null
+  },
+  "risk_switch": {
+    "n": 40,
+    "http_success": 0.6,
+    "sim_success": 0.625,
+    "agreement": 0.975,
+    "http_mean_cost": 0.5866024999999999,
+    "sim_mean_cost": 0.563095,
+    "arm_agreement": 1.0
+  }
+}

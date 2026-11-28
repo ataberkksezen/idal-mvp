@@ -1,0 +1,10 @@
+{
+  "stage": "eval",
+  "split": "final",
+  "n": 2040,
+  "code_sha256": "ebcafc6eaac067f5af68a5e51b5c5f732dc5fe37d91cac4c3770f527db2bf76c",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "seconds": 662.7,
+  "prereg_sha256": "6ee0ec388fcd4f313e105cd1e7365e2a846f2ec7a27aa04e56daeaa4e6d85ad2"
+}

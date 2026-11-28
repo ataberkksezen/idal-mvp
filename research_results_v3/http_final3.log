@@ -1,0 +1,123 @@
+final3|stable|base|10 hybrid_aware                 met True /True  cost 0.478/0.478 arm /
+final3|stable|base|10 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.478/0.478 arm /
+final3|stable|base|10 risk_switch                  met True /True  cost 0.478/0.478 arm 2/2
+final3|cdn_sudden_congestion|base|0 hybrid_aware                 met False/False cost 0.525/0.513 arm /
+final3|cdn_sudden_congestion|base|0 lp_mpc[s=1.3,d=1.0,probe]    met False/False cost 0.540/0.487 arm /
+final3|cdn_sudden_congestion|base|0 risk_switch                  met False/False cost 0.546/0.487 arm 2/2
+final3|cdn_sudden_congestion|base|20 hybrid_aware                 met False/False cost 0.281/0.279 arm /
+final3|cdn_sudden_congestion|base|20 lp_mpc[s=1.3,d=1.0,probe]    met False/False cost 0.281/0.279 arm /
+final3|cdn_sudden_congestion|base|20 risk_switch                  met False/False cost 0.281/0.279 arm 9/9
+final3|cdn_sudden_congestion|base|30 hybrid_aware                 met False/False cost 0.737/0.649 arm /
+final3|cdn_sudden_congestion|base|30 lp_mpc[s=1.3,d=1.0,probe]    met False/True  cost 0.625/0.471 arm /
+final3|cdn_sudden_congestion|base|30 risk_switch                  met False/True  cost 0.652/0.471 arm 2/2
+final3|cheap_sudden_congestion|base|0 hybrid_aware                 met True /True  cost 0.786/0.786 arm /
+final3|cheap_sudden_congestion|base|0 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.733/0.733 arm /
+final3|cheap_sudden_congestion|base|0 risk_switch                  met True /True  cost 0.733/0.733 arm 2/2
+final3|cheap_sudden_congestion|base|20 hybrid_aware                 met False/False cost 0.790/0.987 arm /
+final3|cheap_sudden_congestion|base|20 lp_mpc[s=1.3,d=1.0,probe]    met False/False cost 0.934/0.975 arm /
+final3|cheap_sudden_congestion|base|20 risk_switch                  met False/False cost 0.934/0.975 arm 2/2
+final3|peer_disconnections|base|0 hybrid_aware                 met True /True  cost 0.659/0.656 arm /
+final3|peer_disconnections|base|0 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.659/0.656 arm /
+final3|peer_disconnections|base|0 risk_switch                  met True /True  cost 0.659/0.656 arm 2/2
+final3|peer_disconnections|base|10 hybrid_aware                 met True /True  cost 0.561/0.559 arm /
+final3|peer_disconnections|base|10 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.378/0.352 arm /
+final3|peer_disconnections|base|10 risk_switch                  met True /True  cost 0.373/0.352 arm 2/2
+final3|peer_disconnections|base|20 hybrid_aware                 met True /True  cost 0.510/0.510 arm /
+final3|peer_disconnections|base|20 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.510/0.585 arm /
+final3|peer_disconnections|base|20 risk_switch                  met True /True  cost 0.635/0.585 arm 2/2
+final3|correlated_congestion|base|0 hybrid_aware                 met True /True  cost 0.642/0.642 arm /
+final3|correlated_congestion|base|0 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.555/0.497 arm /
+final3|correlated_congestion|base|0 risk_switch                  met True /True  cost 0.555/0.497 arm 2/2
+final3|correlated_congestion|base|10 hybrid_aware                 met True /True  cost 0.497/0.494 arm /
+final3|correlated_congestion|base|10 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.293/0.290 arm /
+final3|correlated_congestion|base|10 risk_switch                  met True /True  cost 0.293/0.290 arm 2/2
+final3|correlated_congestion|base|30 hybrid_aware                 met True /True  cost 0.969/0.760 arm /
+final3|correlated_congestion|base|30 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.719/0.713 arm /
+final3|correlated_congestion|base|30 risk_switch                  met True /True  cost 0.700/0.713 arm 2/2
+final3|independent_congestion|base|20 hybrid_aware                 met False/False cost 0.652/0.620 arm /
+final3|independent_congestion|base|20 lp_mpc[s=1.3,d=1.0,probe]    met False/False cost 0.651/0.620 arm /
+final3|independent_congestion|base|20 risk_switch                  met False/False cost 0.531/0.500 arm 2/2
+final3|limited_upload|base|10 hybrid_aware                 met True /True  cost 0.761/0.761 arm /
+final3|limited_upload|base|10 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.468/0.402 arm /
+final3|limited_upload|base|10 risk_switch                  met True /True  cost 0.468/0.402 arm 2/2
+final3|limited_upload|base|20 hybrid_aware                 met True /True  cost 0.862/0.861 arm /
+final3|limited_upload|base|20 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.896/0.832 arm /
+final3|limited_upload|base|20 risk_switch                  met True /True  cost 0.896/0.832 arm 2/2
+final3|limited_upload|base|30 hybrid_aware                 met True /True  cost 0.787/0.534 arm /
+final3|limited_upload|base|30 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.774/0.523 arm /
+final3|limited_upload|base|30 risk_switch                  met True /True  cost 0.774/0.523 arm 2/2
+final3|receiver_bottleneck|base|0 hybrid_aware                 met False/False cost 0.504/0.491 arm /
+final3|receiver_bottleneck|base|0 lp_mpc[s=1.3,d=1.0,probe]    met False/False cost 0.481/0.491 arm /
+final3|receiver_bottleneck|base|0 risk_switch                  met False/False cost 0.329/0.316 arm 2/2
+final3|receiver_bottleneck|base|10 hybrid_aware                 met False/False cost 0.671/0.606 arm /
+final3|receiver_bottleneck|base|10 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.561/0.567 arm /
+final3|receiver_bottleneck|base|10 risk_switch                  met True /True  cost 0.606/0.567 arm 2/2
+final3|unavailable_cache|base|0 hybrid_aware                 met False/False cost 0.943/0.942 arm /
+final3|unavailable_cache|base|0 lp_mpc[s=1.3,d=1.0,probe]    met False/False cost 0.943/0.942 arm /
+final3|unavailable_cache|base|0 risk_switch                  met False/False cost 0.523/0.521 arm 2/2
+final3|partial_availability|base|0 hybrid_aware                 met False/False cost 0.892/0.892 arm /
+final3|partial_availability|base|0 lp_mpc[s=1.3,d=1.0,probe]    met False/False cost 0.892/0.892 arm /
+final3|partial_availability|base|0 risk_switch                  met False/False cost 0.892/0.892 arm 2/2
+final3|partial_availability|base|20 hybrid_aware                 met True /True  cost 0.715/0.682 arm /
+final3|partial_availability|base|20 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.590/0.574 arm /
+final3|partial_availability|base|20 risk_switch                  met True /True  cost 0.685/0.574 arm 2/2
+final3|partial_availability|base|30 hybrid_aware                 met False/False cost 1.151/0.868 arm /
+final3|partial_availability|base|30 lp_mpc[s=1.3,d=1.0,probe]    met False/False cost 1.196/0.934 arm /
+final3|partial_availability|base|30 risk_switch                  met False/False cost 1.118/0.934 arm 2/2
+final3|high_latency|base|10 hybrid_aware                 met True /True  cost 0.646/0.646 arm /
+final3|high_latency|base|10 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.646/0.646 arm /
+final3|high_latency|base|10 risk_switch                  met True /True  cost 0.646/0.646 arm 2/2
+final3|high_latency|base|20 hybrid_aware                 met True /True  cost 1.000/1.000 arm /
+final3|high_latency|base|20 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.947/0.947 arm /
+final3|high_latency|base|20 risk_switch                  met True /True  cost 0.947/0.947 arm 2/2
+final3|high_latency|base|30 hybrid_aware                 met True /True  cost 0.429/0.429 arm /
+final3|high_latency|base|30 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.430/0.429 arm /
+final3|high_latency|base|30 risk_switch                  met True /True  cost 0.430/0.429 arm 2/2
+final3|packet_loss|base|0 hybrid_aware                 met True /True  cost 0.606/0.606 arm /
+final3|packet_loss|base|0 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.606/0.606 arm /
+final3|packet_loss|base|0 risk_switch                  met True /True  cost 0.606/0.606 arm 2/2
+final3|packet_loss|base|10 hybrid_aware                 met False/False cost 0.545/0.607 arm /
+final3|packet_loss|base|10 lp_mpc[s=1.3,d=1.0,probe]    met False/False cost 0.482/0.607 arm /
+final3|packet_loss|base|10 risk_switch                  met False/False cost 0.482/0.607 arm 2/2
+final3|packet_loss|base|20 hybrid_aware                 met True /True  cost 0.979/0.804 arm /
+final3|packet_loss|base|20 lp_mpc[s=1.3,d=1.0,probe]    met False/True  cost 0.925/0.927 arm /
+final3|packet_loss|base|20 risk_switch                  met True /True  cost 0.950/0.927 arm 2/2
+final3|packet_loss|base|30 hybrid_aware                 met True /True  cost 0.577/0.577 arm /
+final3|packet_loss|base|30 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.384/0.382 arm /
+final3|packet_loss|base|30 risk_switch                  met True /True  cost 0.384/0.382 arm 2/2
+final3|expensive_reliable|base|0 hybrid_aware                 met True /True  cost 1.036/1.036 arm /
+final3|expensive_reliable|base|0 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.836/0.874 arm /
+final3|expensive_reliable|base|0 risk_switch                  met True /True  cost 0.803/0.874 arm 2/2
+final3|cheap_unreliable|base|30 hybrid_aware                 met False/False cost 0.739/0.709 arm /
+final3|cheap_unreliable|base|30 lp_mpc[s=1.3,d=1.0,probe]    met False/False cost 0.738/0.709 arm /
+final3|cheap_unreliable|base|30 risk_switch                  met False/False cost 0.708/0.683 arm 2/2
+final3|cheap_reliable|base|0 hybrid_aware                 met True /True  cost 0.472/0.535 arm /
+final3|cheap_reliable|base|0 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.311/0.413 arm /
+final3|cheap_reliable|base|0 risk_switch                  met True /True  cost 0.337/0.413 arm 2/2
+final3|cheap_reliable|base|20 hybrid_aware                 met True /True  cost 0.389/0.355 arm /
+final3|cheap_reliable|base|20 lp_mpc[s=1.3,d=1.0,probe]    met False/False cost 0.477/0.461 arm /
+final3|cheap_reliable|base|20 risk_switch                  met False/False cost 0.485/0.461 arm 2/2
+final3|cheap_reliable|base|30 hybrid_aware                 met True /True  cost 0.447/0.446 arm /
+final3|cheap_reliable|base|30 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.412/0.354 arm /
+final3|cheap_reliable|base|30 risk_switch                  met True /True  cost 0.413/0.354 arm 2/2
+final3|cdn_optimal|base|30 hybrid_aware                 met True /True  cost 0.757/0.757 arm /
+final3|cdn_optimal|base|30 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.636/0.574 arm /
+final3|cdn_optimal|base|30 risk_switch                  met True /True  cost 0.636/0.574 arm 2/2
+final3|impossible_deadline|base|0 hybrid_aware                 met False/False cost 0.841/0.777 arm /
+final3|impossible_deadline|base|0 lp_mpc[s=1.3,d=1.0,probe]    met False/False cost 0.781/0.777 arm /
+final3|impossible_deadline|base|0 risk_switch                  met False/False cost 0.426/0.425 arm 9/9
+final3|impossible_deadline|base|10 hybrid_aware                 met False/False cost 0.655/0.529 arm /
+final3|impossible_deadline|base|10 lp_mpc[s=1.3,d=1.0,probe]    met False/False cost 0.655/0.530 arm /
+final3|impossible_deadline|base|10 risk_switch                  met False/False cost 0.177/0.176 arm 9/9
+final3|impossible_deadline|base|20 hybrid_aware                 met False/False cost 0.846/0.889 arm /
+final3|impossible_deadline|base|20 lp_mpc[s=1.3,d=1.0,probe]    met False/False cost 0.830/0.889 arm /
+final3|impossible_deadline|base|20 risk_switch                  met False/False cost 0.830/0.889 arm 2/2
+final3|impossible_deadline|base|30 hybrid_aware                 met False/False cost 0.533/0.533 arm /
+final3|impossible_deadline|base|30 lp_mpc[s=1.3,d=1.0,probe]    met False/False cost 0.533/0.533 arm /
+final3|impossible_deadline|base|30 risk_switch                  met False/False cost 0.126/0.126 arm 9/9
+final3|unpredictable_failures|base|0 hybrid_aware                 met True /True  cost 0.665/0.662 arm /
+final3|unpredictable_failures|base|0 lp_mpc[s=1.3,d=1.0,probe]    met True /True  cost 0.419/0.427 arm /
+final3|unpredictable_failures|base|0 risk_switch                  met True /True  cost 0.419/0.427 arm 2/2
+hybrid_aware {'n': 40, 'http_success': 0.6, 'sim_success': 0.6, 'agreement': 1.0, 'http_mean_cost': 0.68833, 'sim_mean_cost': 0.6616774999999999, 'arm_agreement': None}
+lp_mpc[s=1.3,d=1.0,probe] {'n': 40, 'http_success': 0.575, 'sim_success': 0.625, 'agreement': 0.95, 'http_mean_cost': 0.630205, 'sim_mean_cost': 0.60946, 'arm_agreement': None}
+risk_switch {'n': 40, 'http_success': 0.6, 'sim_success': 0.625, 'agreement': 0.975, 'http_mean_cost': 0.5866024999999999, 'sim_mean_cost': 0.563095, 'arm_agreement': 1.0}

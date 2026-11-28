@@ -1,0 +1,15 @@
+{
+  "split": "train",
+  "seeds": [
+    0,
+    999
+  ],
+  "n_traces": 1000,
+  "configs": 82,
+  "code_sha256": "c7b6cad8c40997a51f9a0984b8168b4e86f7822911ae603fe2fce7d94e876852",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "prereg_sha256": null,
+  "seconds": 72.5,
+  "log_configs": []
+}

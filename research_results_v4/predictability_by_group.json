@@ -1,0 +1,224 @@
+{
+ "synthetic": {
+  "cdn_gradual_congestion": {
+   "n": 2926,
+   "drop_rate": 0.000683526999316473,
+   "auc": 0.8587551299589603,
+   "last_value_median_abs_log_error": 0.10667388071084427
+  },
+  "cdn_optimal": {
+   "n": 2995,
+   "drop_rate": 0.002337228714524207,
+   "auc": 0.34213042646777586,
+   "last_value_median_abs_log_error": 0.10760995173938892
+  },
+  "cdn_sudden_congestion": {
+   "n": 2969,
+   "drop_rate": 0.0013472549680026945,
+   "auc": 0.5095278246205733,
+   "last_value_median_abs_log_error": 0.08518012430183342
+  },
+  "cheap_reliable": {
+   "n": 3240,
+   "drop_rate": 0.0,
+   "auc": null,
+   "last_value_median_abs_log_error": 0.009878601984423696
+  },
+  "cheap_sudden_congestion": {
+   "n": 2873,
+   "drop_rate": 0.005569091541942221,
+   "auc": 0.5585841792089604,
+   "last_value_median_abs_log_error": 0.10917967096618686
+  },
+  "cheap_unreliable": {
+   "n": 1600,
+   "drop_rate": 0.084375,
+   "auc": 0.6162507900391859,
+   "last_value_median_abs_log_error": 0.3913893990116919
+  },
+  "correlated_congestion": {
+   "n": 2615,
+   "drop_rate": 0.005353728489483747,
+   "auc": 0.6399736365134289,
+   "last_value_median_abs_log_error": 0.2012309386179394
+  },
+  "expensive_reliable": {
+   "n": 2453,
+   "drop_rate": 0.02160619649408887,
+   "auc": 0.6139858490566038,
+   "last_value_median_abs_log_error": 0.21740590235270485
+  },
+  "high_latency": {
+   "n": 3069,
+   "drop_rate": 0.0009775171065493646,
+   "auc": 0.8200695803435529,
+   "last_value_median_abs_log_error": 0.09523959836702334
+  },
+  "impossible_deadline": {
+   "n": 3040,
+   "drop_rate": 0.000986842105263158,
+   "auc": 0.20634397980463176,
+   "last_value_median_abs_log_error": 0.11736164762135926
+  },
+  "independent_congestion": {
+   "n": 2485,
+   "drop_rate": 0.008048289738430584,
+   "auc": 0.644158215010142,
+   "last_value_median_abs_log_error": 0.21822132447555334
+  },
+  "limited_upload": {
+   "n": 3026,
+   "drop_rate": 0.0013218770654329147,
+   "auc": 0.4619457313037723,
+   "last_value_median_abs_log_error": 0.11014911017158857
+  },
+  "mixed": {
+   "n": 2517,
+   "drop_rate": 0.007548669050456893,
+   "auc": 0.5387046479288694,
+   "last_value_median_abs_log_error": 0.14490321083501168
+  },
+  "multi_failure": {
+   "n": 2967,
+   "drop_rate": 0.0016852039096730705,
+   "auc": 0.6024307900067521,
+   "last_value_median_abs_log_error": 0.1192039408048089
+  },
+  "packet_loss": {
+   "n": 2964,
+   "drop_rate": 0.0010121457489878543,
+   "auc": 0.33299560959135427,
+   "last_value_median_abs_log_error": 0.09988539764742099
+  },
+  "partial_availability": {
+   "n": 3025,
+   "drop_rate": 0.0009917355371900827,
+   "auc": 0.6366644606221046,
+   "last_value_median_abs_log_error": 0.09507331422240108
+  },
+  "peer_disconnections": {
+   "n": 1962,
+   "drop_rate": 0.00815494393476045,
+   "auc": 0.663315775950668,
+   "last_value_median_abs_log_error": 0.08176547865676032
+  },
+  "predictable_congestion": {
+   "n": 2479,
+   "drop_rate": 0.0012101653892698668,
+   "auc": 0.4236672051696284,
+   "last_value_median_abs_log_error": 0.24779396054857494
+  },
+  "rapid_flapping": {
+   "n": 3009,
+   "drop_rate": 0.0009970089730807576,
+   "auc": 0.564870259481038,
+   "last_value_median_abs_log_error": 0.09316750019996473
+  },
+  "receiver_bottleneck": {
+   "n": 3011,
+   "drop_rate": 0.00033211557622052476,
+   "auc": 0.8508305647840532,
+   "last_value_median_abs_log_error": 0.09910046051334054
+  },
+  "stable": {
+   "n": 3240,
+   "drop_rate": 0.0,
+   "auc": null,
+   "last_value_median_abs_log_error": 0.01148503459490735
+  },
+  "unavailable_cache": {
+   "n": 3086,
+   "drop_rate": 0.0012961762799740765,
+   "auc": 0.47639519792342633,
+   "last_value_median_abs_log_error": 0.050767763119127673
+  },
+  "unpredictable_failures": {
+   "n": 2404,
+   "drop_rate": 0.027038269550748752,
+   "auc": 0.5808465156049594,
+   "last_value_median_abs_log_error": 0.24515483415339356
+  },
+  "upstream_bottleneck": {
+   "n": 3132,
+   "drop_rate": 0.00031928480204342275,
+   "auc": 0.5519003513254551,
+   "last_value_median_abs_log_error": 0.0668105824551295
+  }
+ },
+ "real_by_mode": {
+  "Long_Island_Rail_Road": {
+   "n": 544,
+   "drop_rate": 0.03676470588235294,
+   "auc": 0.3262404580152672,
+   "last_value_median_abs_log_error": 0.20863886511132823
+  },
+  "QTrain": {
+   "n": 990,
+   "drop_rate": 0.020202020202020204,
+   "auc": 0.289020618556701,
+   "last_value_median_abs_log_error": 0.15415067982725833
+  },
+  "bicycle": {
+   "n": 240,
+   "drop_rate": 0.0,
+   "auc": null,
+   "last_value_median_abs_log_error": 0.20759468968455108
+  },
+  "bus": {
+   "n": 1071,
+   "drop_rate": 0.0056022408963585435,
+   "auc": 0.14147104851330203,
+   "last_value_median_abs_log_error": 0.15323633840862638
+  },
+  "bus57": {
+   "n": 1086,
+   "drop_rate": 0.0055248618784530384,
+   "auc": 0.3439814814814815,
+   "last_value_median_abs_log_error": 0.14760511983618457
+  },
+  "bus62": {
+   "n": 1485,
+   "drop_rate": 0.00404040404040404,
+   "auc": 0.10637818345729096,
+   "last_value_median_abs_log_error": 0.19904085952301265
+  },
+  "car": {
+   "n": 474,
+   "drop_rate": 0.008438818565400843,
+   "auc": 0.061170212765957445,
+   "last_value_median_abs_log_error": 0.14136210664251614
+  },
+  "driving": {
+   "n": 4875,
+   "drop_rate": 0.056205128205128206,
+   "auc": 0.7663230145144582,
+   "last_value_median_abs_log_error": 0.2752181175403783
+  },
+  "foot": {
+   "n": 582,
+   "drop_rate": 0.005154639175257732,
+   "auc": 0.21704087507196315,
+   "last_value_median_abs_log_error": 0.18102224628905095
+  },
+  "static": {
+   "n": 708,
+   "drop_rate": 0.0847457627118644,
+   "auc": 0.7060185185185185,
+   "last_value_median_abs_log_error": 0.285753569683612
+  },
+  "tram": {
+   "n": 728,
+   "drop_rate": 0.01510989010989011,
+   "auc": 0.17611259033853177,
+   "last_value_median_abs_log_error": 0.20165140575895651
+  }
+ },
+ "real_all": {
+  "all_real": {
+   "n": 12783,
+   "drop_rate": 0.03207384807948056,
+   "auc": 0.6275159523194682,
+   "last_value_median_abs_log_error": 0.20462291137491473
+  }
+ }
+}

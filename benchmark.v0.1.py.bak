@@ -1,0 +1,135 @@
+"""IDAL feasibility spike: Python 3.10+, standard library only."""
+import argparse, csv, hashlib, itertools, json, random, statistics, threading, time
+import concurrent.futures as cf
+import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+MIB=1024**2
+CHUNK=MIB//4
+BLOCK=MIB//16
+SOURCES=('cdn','edge','peer')
+PRICE={'cdn':1.,'edge':.25,'peer':.05}
+METHODS=('cdn_only','hybrid_all','cheap_first','idal')
+SCENARIOS=('stable','cheap_slowdown','peer_dropout','cdn_best')
+
+def rate(scenario,s,t):
+    if scenario=='cheap_slowdown' and t>=.4 and s!='cdn': return {'edge':.85,'peer':.65}[s]
+    if scenario=='peer_dropout' and t>=.35 and s=='peer': return 0
+    if scenario=='cdn_best': return {'cdn':12.,'edge':1.5,'peer':.8}[s]
+    return {'cdn':5.,'edge':7.,'peer':4.}[s]
+
+def sha(b): return hashlib.sha256(b).hexdigest()
+def available(s,i): return s!='peer' or i%4!=0
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self,*_): pass
+    def do_GET(self):
+        try:
+            _,s,idx=self.path.split('/'); i=int(idx)
+            if s not in SOURCES or not 0<=i<len(self.server.chunks) or not available(s,i): raise ValueError()
+        except ValueError:
+            self.send_error(404); return
+        elapsed=lambda:time.monotonic()-self.server.start_time
+        if not rate(self.server.scenario,s,elapsed()): self.send_error(503); return
+        data=self.server.chunks[i]
+        time.sleep({'cdn':.012,'edge':.005,'peer':.008}[s])
+        self.send_response(200); self.send_header('Content-Length',str(len(data))); self.end_headers()
+        try:
+            for offset in range(0,len(data),BLOCK):
+                r=rate(self.server.scenario,s,elapsed())
+                if r<=0: return
+                b=data[offset:offset+BLOCK]; time.sleep(len(b)/MIB/r); self.wfile.write(b)
+                with self.server.lock: self.server.sent[s]+=len(b)
+        except (BrokenPipeError,ConnectionResetError): return
+
+def fetch(base,s,i,digest):
+    start=time.monotonic()
+    try:
+        with urllib.request.urlopen(f'{base}/{s}/{i}',timeout=5) as response: data=response.read()
+        if sha(data)!=digest: raise ValueError('hash mismatch')
+        return data,time.monotonic()-start
+    except Exception: return None,time.monotonic()-start
+
+def select(method,missing,inflight,est,blocked,t,deadline):
+    eligible=[s for s in SOURCES if t>=blocked[s]]
+    if method=='cdn_only': return ['cdn'] if 'cdn' in eligible else []
+    if method=='hybrid_all': return eligible
+    if method=='cheap_first':
+        cheap=[s for s in eligible if s!='cdn']
+        return cheap if cheap and all(any(available(s,i) for s in cheap) for i in missing) else eligible
+    # Deadline-aware cost heuristic, no AI or future network information.
+    if not missing: return []
+    work=(len(missing)+len(inflight))*CHUNK/MIB
+    remaining=max(.001,deadline-t)
+    feasible=[]
+    for k in range(1,len(eligible)+1):
+        for subset in itertools.combinations(eligible,k):
+            if not all(any(available(s,i) for s in subset) for i in missing): continue
+            total=sum(est[s] for s in subset)
+            exclusive={s:sum(available(s,i) and sum(available(x,i) for x in subset)==1 for i in missing)*CHUNK/MIB for s in subset}
+            bound=max([work/max(total,.001)]+[exclusive[s]/max(est[s],.001) for s in subset])
+            cost=sum(PRICE[s]*est[s] for s in subset)/max(total,.001)
+            if bound*1.15<=remaining: feasible.append((cost,-total,subset))
+    return list(min(feasible)[2]) if feasible else eligible
+
+def run(chunks,hashes,expected,method,scenario,deadline):
+    server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+    server.chunks=chunks; server.scenario=scenario; server.sent=dict.fromkeys(SOURCES,0); server.lock=threading.Lock()
+    thread=threading.Thread(target=server.serve_forever,kwargs={'poll_interval':.05},daemon=True); thread.start()
+    base=f'http://127.0.0.1:{server.server_port}'
+    missing=set(range(len(chunks))); output={}; inflight={}; est=dict.fromkeys(SOURCES,4.); blocked=dict.fromkeys(SOURCES,0.); received=dict.fromkeys(SOURCES,0); retries=0
+    start=time.monotonic(); server.start_time=start
+    try:
+        with cf.ThreadPoolExecutor(max_workers=3) as pool:
+            while missing or inflight:
+                t=time.monotonic()-start
+                if t>max(30.,deadline*10): raise RuntimeError('Safety timeout')
+                active=select(method,missing,inflight,est,blocked,t,deadline)
+                busy={s for s,i in inflight.values()}
+                for s in sorted(active,key=lambda x:(PRICE[x],-est[x])):
+                    if s in busy: continue
+                    candidates=[i for i in missing if available(s,i)]
+                    if not candidates: continue
+                    i=min(candidates,key=lambda i:(sum(available(x,i) for x in active),i)); missing.remove(i)
+                    inflight[pool.submit(fetch,base,s,i,hashes[i])]=(s,i)
+                if not inflight: time.sleep(.025); continue
+                done,_=cf.wait(inflight,return_when=cf.FIRST_COMPLETED)
+                for f in done:
+                    s,i=inflight.pop(f); data,duration=f.result()
+                    if data is None:
+                        missing.add(i); retries+=1; est[s]*=.5; blocked[s]=time.monotonic()-start+.4
+                    else:
+                        output[i]=data; received[s]+=len(data)
+                        est[s]=.35*est[s]+.65*len(data)/MIB/max(duration,.0001)
+        verified=sha(b''.join(output[i] for i in range(len(chunks))))==expected
+        seconds=time.monotonic()-start
+        assert verified,'File integrity failed'
+        with server.lock: sent=dict(server.sent)
+        return dict(scenario=scenario,method=method,seconds=round(seconds,4),deadline_met=seconds<=deadline,deadline_seconds=deadline,verified=verified,retries=retries,cost_units=round(sum(PRICE[s]*sent[s]/MIB for s in SOURCES),4),**{f'{s}_mib':round(sent[s]/MIB,4) for s in SOURCES},**{f'{s}_verified_mib':round(received[s]/MIB,4) for s in SOURCES})
+    finally:
+        server.shutdown(); server.server_close(); thread.join()
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--size-mib',type=int,default=8); p.add_argument('--deadline',type=float,default=1.5); p.add_argument('--repeats',type=int,default=1); p.add_argument('--scenarios',nargs='+',choices=SCENARIOS,default=list(SCENARIOS)); p.add_argument('--output',type=Path,default=Path('results'))
+    a=p.parse_args()
+    if not 1<=a.size_mib<=128 or a.deadline<=0 or a.repeats<1: p.error('size 1..128 MiB; positive deadline and repeats')
+    rng=random.Random(42); chunks=[rng.randbytes(CHUNK) for _ in range(a.size_mib*4)]; hashes=[sha(c) for c in chunks]; expected=sha(b''.join(chunks)); rows=[]; a.output.mkdir(parents=True,exist_ok=True)
+    print(f'{a.size_mib} MiB, deadline {a.deadline}s; synthetic cost units; real HTTP transfers',flush=True)
+    for scenario in a.scenarios:
+        for repeat in range(a.repeats):
+            methods=list(METHODS); random.Random(100+repeat).shuffle(methods)
+            for method in methods:
+                r=run(chunks,hashes,expected,method,scenario,a.deadline); r['repeat']=repeat+1; rows.append(r)
+                print(f'{scenario:16} {method:12} {r["seconds"]:6.3f}s cost={r["cost_units"]:5.2f} SLA={r["deadline_met"]} hash={r["verified"]}',flush=True)
+    with (a.output/'raw.csv').open('w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    summary=[]
+    for scenario in a.scenarios:
+        for method in METHODS:
+            group=[r for r in rows if r['scenario']==scenario and r['method']==method]
+            summary.append(dict(scenario=scenario,method=method,median_seconds=round(statistics.median(r['seconds'] for r in group),4),median_cost_units=round(statistics.median(r['cost_units'] for r in group),4),deadline_passes=sum(r['deadline_met'] for r in group),runs=len(group),all_verified=all(r['verified'] for r in group)))
+    (a.output/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    print(f'Results written to {a.output.resolve()}')
+
+if __name__=='__main__': main()

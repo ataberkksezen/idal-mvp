@@ -1,0 +1,2270 @@
+{
+  "all": {
+    "reliability": {
+      "lp": 0.7817073170731708,
+      "known": 0.724390243902439,
+      "baseline": 0.6475609756097561
+    },
+    "ceiling": {
+      "lb": 0.5366542855417309,
+      "lb_ci": [
+        0.5217687049473865,
+        0.5517328941018964
+      ],
+      "bk": 0.41706261125463995,
+      "bk_ci": [
+        0.4029737690858559,
+        0.43193938549738364
+      ],
+      "portfolio": 0.3705351854997537,
+      "verdicts": {
+        "10%": "certainly achievable",
+        "20%": "certainly achievable",
+        "30%": "certainly achievable",
+        "40%": "certainly achievable",
+        "50%": "possible, not established"
+      }
+    },
+    "time": {
+      "lb": 0.29540263016555834,
+      "bk": 0.09986555049918444,
+      "fastest_dep": "cheap_deadline[s=1.3,d=0.1,probe]",
+      "dep": 0.0
+    },
+    "matched": {
+      "0.00": {
+        "_best_deployable": {
+          "config": "lp_mpc[s=1.3,d=1.0,probe]",
+          "success": 0.6701219512195122,
+          "feasible_success": 0.9250841750841751,
+          "d_success": 0.022560975609756118,
+          "d_ci": [
+            0.014024390243902451,
+            0.031097560975609784
+          ],
+          "savings": 0.09481048757737576,
+          "savings_ci": [
+            0.0835307060692374,
+            0.10585028112458272
+          ],
+          "vs_conventional": 0.024253615635061343,
+          "vs_conventional_ci": [
+            0.019788846006215555,
+            0.02872611519499868
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "cheap_deadline": {
+          "config": "cheap_deadline[s=1.3,d=0.1,probe]",
+          "success": 0.6603658536585366,
+          "feasible_success": 0.9116161616161617,
+          "d_success": 0.0128048780487805,
+          "d_ci": [
+            0.005487804878048785,
+            0.02073170731707319
+          ],
+          "savings": 0.07231066706768907,
+          "savings_ci": [
+            0.06189969562453401,
+            0.08264300209524156
+          ],
+          "vs_conventional": 0.0,
+          "vs_conventional_ci": [
+            0.0,
+            0.0
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "hybrid_aware": {
+          "config": "hybrid_aware[conn1]",
+          "success": 0.651219512195122,
+          "feasible_success": 0.898989898989899,
+          "d_success": 0.003658536585365857,
+          "d_ci": [
+            -0.004268292682926833,
+            0.011585365853658547
+          ],
+          "savings": 0.011103615045053528,
+          "savings_ci": [
+            0.00730658548117491,
+            0.015159943772458329
+          ],
+          "vs_conventional": -0.06597796250299393,
+          "vs_conventional_ci": [
+            -0.07892303831000147,
+            -0.05351168749459867
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "lp_mpc": {
+          "config": "lp_mpc[s=1.3,d=1.0,probe]",
+          "success": 0.6701219512195122,
+          "feasible_success": 0.9250841750841751,
+          "d_success": 0.022560975609756118,
+          "d_ci": [
+            0.014024390243902451,
+            0.031097560975609784
+          ],
+          "savings": 0.09481048757737576,
+          "savings_ci": [
+            0.0835307060692374,
+            0.10585028112458272
+          ],
+          "vs_conventional": 0.024253615635061343,
+          "vs_conventional_ci": [
+            0.019788846006215555,
+            0.02872611519499868
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "lp_mpc_nowcast": {
+          "config": "lp_mpc_nowcast[s=1.6,d=1.0]",
+          "success": 0.6640243902439025,
+          "feasible_success": 0.9166666666666666,
+          "d_success": 0.016463414634146356,
+          "d_ci": [
+            0.0060975609756097615,
+            0.02682926829268295
+          ],
+          "savings": 0.09652992294363083,
+          "savings_ci": [
+            0.08629339542311287,
+            0.10663911135659143
+          ],
+          "vs_conventional": 0.02610707595331263,
+          "vs_conventional_ci": [
+            0.015890675776211394,
+            0.036234281200812846
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "robust_mpc": {
+          "config": "robust_mpc[z=0.5,s=1.0]",
+          "success": 0.6634146341463415,
+          "feasible_success": 0.9158249158249159,
+          "d_success": 0.01585365853658538,
+          "d_ci": [
+            0.00792682926829269,
+            0.024390243902439046
+          ],
+          "savings": 0.0668068179784449,
+          "savings_ci": [
+            0.058087119230971096,
+            0.07523939564630033
+          ],
+          "vs_conventional": -0.00593285800953125,
+          "vs_conventional_ci": [
+            -0.017369424051588256,
+            0.004961113431519726
+          ],
+          "equivalent": true,
+          "target_met": false
+        }
+      },
+      "0.02": {
+        "_best_deployable": {
+          "config": "lp_mpc[s=1.3,d=1.0]",
+          "success": 0.6335365853658537,
+          "feasible_success": 0.8745791245791246,
+          "d_success": -0.014024390243902451,
+          "d_ci": [
+            -0.022560975609756118,
+            -0.005487804878048785
+          ],
+          "savings": 0.10979284925639299,
+          "savings_ci": [
+            0.10036917535980328,
+            0.11937450947693573
+          ],
+          "vs_conventional": 0.018216214045301715,
+          "vs_conventional_ci": [
+            0.012850249665092961,
+            0.023973116052242616
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "chance": {
+          "config": "chance[q=0.99,s=1.3,probe]",
+          "success": 0.6585365853658537,
+          "feasible_success": 0.9090909090909091,
+          "d_success": 0.01097560975609757,
+          "d_ci": [
+            0.0012195121951219523,
+            0.020121951219512213
+          ],
+          "savings": 0.10174952996277753,
+          "savings_ci": [
+            0.09016959079758047,
+            0.11326087697217913
+          ],
+          "vs_conventional": 0.009345469229185777,
+          "vs_conventional_ci": [
+            -0.000740052521973178,
+            0.019247586892063295
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "cheap_deadline": {
+          "config": "cheap_deadline[s=1.3,d=0.3]",
+          "success": 0.6298780487804878,
+          "feasible_success": 0.8695286195286195,
+          "d_success": -0.01768292682926831,
+          "d_ci": [
+            -0.025000000000000022,
+            -0.010365853658536595
+          ],
+          "savings": 0.09327576653961644,
+          "savings_ci": [
+            0.08504942421804773,
+            0.1018033870817121
+          ],
+          "vs_conventional": 0.0,
+          "vs_conventional_ci": [
+            0.0,
+            0.0
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "hybrid_aware": {
+          "config": "hybrid_aware[conn1]",
+          "success": 0.651219512195122,
+          "feasible_success": 0.898989898989899,
+          "d_success": 0.003658536585365857,
+          "d_ci": [
+            -0.004268292682926833,
+            0.011585365853658547
+          ],
+          "savings": 0.011103615045053528,
+          "savings_ci": [
+            0.00730658548117491,
+            0.015159943772458329
+          ],
+          "vs_conventional": -0.09062529538993869,
+          "vs_conventional_ci": [
+            -0.10196623355476464,
+            -0.07992564531117385
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "idal": {
+          "config": "idal[s=1.3,d=0.3]",
+          "success": 0.6274390243902439,
+          "feasible_success": 0.8661616161616161,
+          "d_success": -0.020121951219512213,
+          "d_ci": [
+            -0.028048780487804903,
+            -0.013414634146341475
+          ],
+          "savings": 0.10187796869188559,
+          "savings_ci": [
+            0.09251757396291183,
+            0.11150185869598217
+          ],
+          "vs_conventional": 0.009487120598332344,
+          "vs_conventional_ci": [
+            0.004829668930730446,
+            0.014010980795855832
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "lp_mpc": {
+          "config": "lp_mpc[s=1.3,d=1.0]",
+          "success": 0.6335365853658537,
+          "feasible_success": 0.8745791245791246,
+          "d_success": -0.014024390243902451,
+          "d_ci": [
+            -0.022560975609756118,
+            -0.005487804878048785
+          ],
+          "savings": 0.10979284925639299,
+          "savings_ci": [
+            0.10036917535980328,
+            0.11937450947693573
+          ],
+          "vs_conventional": 0.018216214045301715,
+          "vs_conventional_ci": [
+            0.012850249665092961,
+            0.023973116052242616
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "lp_mpc_nowcast": {
+          "config": "lp_mpc_nowcast[s=1.3,d=1.0]",
+          "success": 0.6432926829268293,
+          "feasible_success": 0.8880471380471381,
+          "d_success": -0.004268292682926833,
+          "d_ci": [
+            -0.016463414634146356,
+            0.006707317073170738
+          ],
+          "savings": 0.10815515751248173,
+          "savings_ci": [
+            0.09755119003460666,
+            0.11857762551143214
+          ],
+          "vs_conventional": 0.0164100510648979,
+          "vs_conventional_ci": [
+            0.007700740944155182,
+            0.02478249294515611
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "mpc_holt": {
+          "config": "mpc_holt[s=1.3]",
+          "success": 0.6298780487804878,
+          "feasible_success": 0.8695286195286195,
+          "d_success": -0.01768292682926831,
+          "d_ci": [
+            -0.02682926829268295,
+            -0.008536585365853666
+          ],
+          "savings": 0.09171274298997178,
+          "savings_ci": [
+            0.08332253766276099,
+            0.10063367529466916
+          ],
+          "vs_conventional": -0.0017238135829673595,
+          "vs_conventional_ci": [
+            -0.007242571340353443,
+            0.0036499770826758926
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "robust_mpc": {
+          "config": "robust_mpc[z=0.5,s=1.0]",
+          "success": 0.6634146341463415,
+          "feasible_success": 0.9158249158249159,
+          "d_success": 0.01585365853658538,
+          "d_ci": [
+            0.00792682926829269,
+            0.024390243902439046
+          ],
+          "savings": 0.0668068179784449,
+          "savings_ci": [
+            0.058087119230971096,
+            0.07523939564630033
+          ],
+          "vs_conventional": -0.029191839794726393,
+          "vs_conventional_ci": [
+            -0.03783601591558261,
+            -0.02113852888140899
+          ],
+          "equivalent": true,
+          "target_met": false
+        }
+      },
+      "0.05": {
+        "_best_deployable": {
+          "config": "lp_mpc[s=1.3,d=1.0,conn1]",
+          "success": 0.6201219512195122,
+          "feasible_success": 0.8560606060606061,
+          "d_success": -0.027439024390243927,
+          "d_ci": [
+            -0.0384146341463415,
+            -0.017073170731707332
+          ],
+          "savings": 0.13477990381762694,
+          "savings_ci": [
+            0.12500049309420802,
+            0.14475964473805525
+          ],
+          "vs_conventional": 0.03632274186377127,
+          "vs_conventional_ci": [
+            0.028647114293925968,
+            0.04464880502138313
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "chance": {
+          "config": "chance[q=0.99]",
+          "success": 0.6109756097560975,
+          "feasible_success": 0.8434343434343434,
+          "d_success": -0.03658536585365857,
+          "d_ci": [
+            -0.046951219512195164,
+            -0.025609756097561
+          ],
+          "savings": 0.11608579287807941,
+          "savings_ci": [
+            0.1055565345632502,
+            0.12649830022019026
+          ],
+          "vs_conventional": 0.015501346645368508,
+          "vs_conventional_ci": [
+            0.00875872749458484,
+            0.022426234582754057
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "cheap_deadline": {
+          "config": "cheap_deadline[s=1.0,d=0.3]",
+          "success": 0.6109756097560975,
+          "feasible_success": 0.8434343434343434,
+          "d_success": -0.03658536585365857,
+          "d_ci": [
+            -0.04634146341463419,
+            -0.027439024390243927
+          ],
+          "savings": 0.10216819077402928,
+          "savings_ci": [
+            0.09406000308459483,
+            0.11065063389654584
+          ],
+          "vs_conventional": 0.0,
+          "vs_conventional_ci": [
+            0.0,
+            0.0
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "hybrid_aware": {
+          "config": "hybrid_aware[conn1]",
+          "success": 0.651219512195122,
+          "feasible_success": 0.898989898989899,
+          "d_success": 0.003658536585365857,
+          "d_ci": [
+            -0.004268292682926833,
+            0.011585365853658547
+          ],
+          "savings": 0.011103615045053528,
+          "savings_ci": [
+            0.00730658548117491,
+            0.015159943772458329
+          ],
+          "vs_conventional": -0.10142721030065016,
+          "vs_conventional_ci": [
+            -0.11293859130988926,
+            -0.09056917788357977
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "idal": {
+          "config": "idal[s=1.0,d=0.3]",
+          "success": 0.6048780487804878,
+          "feasible_success": 0.835016835016835,
+          "d_success": -0.04268292682926833,
+          "d_ci": [
+            -0.053048780487804925,
+            -0.03353658536585369
+          ],
+          "savings": 0.11273179769827613,
+          "savings_ci": [
+            0.10328585335087337,
+            0.12221302134348022
+          ],
+          "vs_conventional": 0.011765685750601551,
+          "vs_conventional_ci": [
+            0.007013554701209124,
+            0.016563487779436392
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "lp_mpc": {
+          "config": "lp_mpc[s=1.3,d=1.0,conn1]",
+          "success": 0.6201219512195122,
+          "feasible_success": 0.8560606060606061,
+          "d_success": -0.027439024390243927,
+          "d_ci": [
+            -0.0384146341463415,
+            -0.017073170731707332
+          ],
+          "savings": 0.13477990381762694,
+          "savings_ci": [
+            0.12500049309420802,
+            0.14475964473805525
+          ],
+          "vs_conventional": 0.03632274186377127,
+          "vs_conventional_ci": [
+            0.028647114293925968,
+            0.04464880502138313
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "lp_mpc_nowcast": {
+          "config": "lp_mpc_nowcast[s=1.0,d=1.0]",
+          "success": 0.6115853658536585,
+          "feasible_success": 0.8442760942760943,
+          "d_success": -0.03597560975609759,
+          "d_ci": [
+            -0.050000000000000044,
+            -0.022560975609756118
+          ],
+          "savings": 0.11925474510457712,
+          "savings_ci": [
+            0.10840226700408717,
+            0.12971682921594918
+          ],
+          "vs_conventional": 0.01903090774348748,
+          "vs_conventional_ci": [
+            0.010333512950203017,
+            0.027264934291708176
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "mpc_holt": {
+          "config": "mpc_holt[s=1.0]",
+          "success": 0.6085365853658536,
+          "feasible_success": 0.8400673400673401,
+          "d_success": -0.039024390243902474,
+          "d_ci": [
+            -0.051219512195122,
+            -0.028048780487804903
+          ],
+          "savings": 0.10227767320876802,
+          "savings_ci": [
+            0.093769909196177,
+            0.11143124154643314
+          ],
+          "vs_conventional": 0.00012194091767947501,
+          "vs_conventional_ci": [
+            -0.005510102261378824,
+            0.00568354179614039
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "robust_mpc": {
+          "config": "robust_mpc[z=0.5,s=1.0]",
+          "success": 0.6634146341463415,
+          "feasible_success": 0.9158249158249159,
+          "d_success": 0.01585365853658538,
+          "d_ci": [
+            0.00792682926829269,
+            0.024390243902439046
+          ],
+          "savings": 0.0668068179784449,
+          "savings_ci": [
+            0.058087119230971096,
+            0.07523939564630033
+          ],
+          "vs_conventional": -0.039385297371085315,
+          "vs_conventional_ci": [
+            -0.04772844820451039,
+            -0.031524375478724886
+          ],
+          "equivalent": true,
+          "target_met": false
+        }
+      }
+    },
+    "gap": {
+      "lp_mpc[s=1.3,d=1.0,probe]": {
+        "cost": 0.6902988341463414,
+        "opt_lb": 0.3599145335365853,
+        "opt_bk": 0.44963477865853657,
+        "captured": 0.1766695806438374
+      },
+      "robust_mpc[z=0.5,s=1.0]": {
+        "cost": 0.7116544731707316,
+        "opt_lb": 0.3571766780487805,
+        "opt_bk": 0.44796772743902435,
+        "captured": 0.12448762597881073
+      },
+      "cheap_deadline[s=1.3,d=0.1,probe]": {
+        "cost": 0.7074572298780488,
+        "opt_lb": 0.3579862365853659,
+        "opt_bk": 0.4483615347560975,
+        "captured": 0.13474348200665978
+      }
+    }
+  },
+  "final_extended_range": {
+    "reliability": {
+      "lp": 0.6710526315789473,
+      "known": 0.6157894736842106,
+      "baseline": 0.5236842105263158
+    },
+    "ceiling": {
+      "lb": 0.3347653858847137,
+      "lb_ci": [
+        0.3081527614414994,
+        0.3609388393245977
+      ],
+      "bk": 0.2664727357999461,
+      "bk_ci": [
+        0.23907077026514933,
+        0.29217082365315883
+      ],
+      "portfolio": 0.24806089542865095,
+      "verdicts": {
+        "10%": "certainly achievable",
+        "20%": "certainly achievable",
+        "30%": "possible, not established",
+        "40%": "ruled out",
+        "50%": "ruled out"
+      }
+    },
+    "time": {
+      "lb": 0.2921613442148184,
+      "bk": 0.06169653981115031,
+      "fastest_dep": "chance[q=0.8,probe]",
+      "dep": 0.0
+    },
+    "matched": {
+      "0.00": {
+        "_best_deployable": {
+          "config": "lp_mpc[s=1.3,d=1.0,probe]",
+          "success": 0.5815789473684211,
+          "feasible_success": 0.9444444444444444,
+          "d_success": 0.05789473684210533,
+          "d_ci": [
+            0.03421052631578947,
+            0.08421052631578951
+          ],
+          "savings": 0.07744029751586556,
+          "savings_ci": [
+            0.04991114655784701,
+            0.10290971817111849
+          ],
+          "vs_conventional": 0.028984812651530967,
+          "vs_conventional_ci": [
+            0.021267055548313984,
+            0.036681919343089175
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "cheap_deadline": {
+          "config": "cheap_deadline[s=1.3,d=0.1,probe]",
+          "success": 0.5710526315789474,
+          "feasible_success": 0.9273504273504274,
+          "d_success": 0.047368421052631615,
+          "d_ci": [
+            0.023684210526315863,
+            0.07105263157894737
+          ],
+          "savings": 0.04990188155208053,
+          "savings_ci": [
+            0.022039327155314203,
+            0.07525023840180556
+          ],
+          "vs_conventional": 0.0,
+          "vs_conventional_ci": [
+            0.0,
+            0.0
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "lp_mpc": {
+          "config": "lp_mpc[s=1.3,d=1.0,probe]",
+          "success": 0.5815789473684211,
+          "feasible_success": 0.9444444444444444,
+          "d_success": 0.05789473684210533,
+          "d_ci": [
+            0.03421052631578947,
+            0.08421052631578951
+          ],
+          "savings": 0.07744029751586556,
+          "savings_ci": [
+            0.04991114655784701,
+            0.10290971817111849
+          ],
+          "vs_conventional": 0.028984812651530967,
+          "vs_conventional_ci": [
+            0.021267055548313984,
+            0.036681919343089175
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "lp_mpc_nowcast": {
+          "config": "lp_mpc_nowcast[s=1.6,d=1.0]",
+          "success": 0.5578947368421052,
+          "feasible_success": 0.905982905982906,
+          "d_success": 0.03421052631578947,
+          "d_ci": [
+            0.007894736842105288,
+            0.06315789473684208
+          ],
+          "savings": 0.05077368758954082,
+          "savings_ci": [
+            0.028249819910979523,
+            0.07144315812091451
+          ],
+          "vs_conventional": 0.0009175957940895652,
+          "vs_conventional_ci": [
+            -0.026314077971620886,
+            0.02764058989224727
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "robust_mpc": {
+          "config": "robust_mpc[z=0.5,s=1.0]",
+          "success": 0.5473684210526316,
+          "feasible_success": 0.8888888888888888,
+          "d_success": 0.023684210526315863,
+          "d_ci": [
+            0.007894736842105288,
+            0.04210526315789476
+          ],
+          "savings": 0.03702897492136181,
+          "savings_ci": [
+            0.022350252805976578,
+            0.05128316399824129
+          ],
+          "vs_conventional": -0.013549028653743633,
+          "vs_conventional_ci": [
+            -0.04407432674013867,
+            0.015475230568515852
+          ],
+          "equivalent": true,
+          "target_met": false
+        }
+      },
+      "0.02": {
+        "_best_deployable": {
+          "config": "lp_mpc[s=1.3,d=1.0]",
+          "success": 0.5263157894736842,
+          "feasible_success": 0.8547008547008547,
+          "d_success": 0.0026315789473684292,
+          "d_ci": [
+            -0.007894736842105288,
+            0.013157894736842146
+          ],
+          "savings": 0.06545458033022367,
+          "savings_ci": [
+            0.050962024361571934,
+            0.08050859694201717
+          ],
+          "vs_conventional": 0.03275809175223021,
+          "vs_conventional_ci": [
+            0.02383423846407018,
+            0.04182337673390224
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "chance": {
+          "config": "chance[q=0.99,s=1.3,probe]",
+          "success": 0.5736842105263158,
+          "feasible_success": 0.9316239316239316,
+          "d_success": 0.050000000000000044,
+          "d_ci": [
+            0.023684210526315752,
+            0.07631578947368423
+          ],
+          "savings": 0.06824536928943392,
+          "savings_ci": [
+            0.04073146652816384,
+            0.09364058180346035
+          ],
+          "vs_conventional": 0.035646520694910366,
+          "vs_conventional_ci": [
+            0.010566392824612136,
+            0.059727923819965945
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "cheap_deadline": {
+          "config": "cheap_deadline[s=1.3,d=0.3]",
+          "success": 0.5131578947368421,
+          "feasible_success": 0.8333333333333334,
+          "d_success": -0.010526315789473606,
+          "d_ci": [
+            -0.023684210526315808,
+            0.0
+          ],
+          "savings": 0.033803837798163205,
+          "savings_ci": [
+            0.022296197097192882,
+            0.046391778357300795
+          ],
+          "vs_conventional": 0.0,
+          "vs_conventional_ci": [
+            0.0,
+            0.0
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "idal": {
+          "config": "idal[s=1.3,d=0.3]",
+          "success": 0.5210526315789473,
+          "feasible_success": 0.8461538461538461,
+          "d_success": -0.0026315789473684292,
+          "d_ci": [
+            -0.013157894736842035,
+            0.0052631578947368585
+          ],
+          "savings": 0.06332906341088895,
+          "savings_ci": [
+            0.048985250428528526,
+            0.07821119214314087
+          ],
+          "vs_conventional": 0.030558210400506547,
+          "vs_conventional_ci": [
+            0.022031106938433798,
+            0.039224266394028096
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "lp_mpc": {
+          "config": "lp_mpc[s=1.3,d=1.0]",
+          "success": 0.5263157894736842,
+          "feasible_success": 0.8547008547008547,
+          "d_success": 0.0026315789473684292,
+          "d_ci": [
+            -0.007894736842105288,
+            0.013157894736842146
+          ],
+          "savings": 0.06545458033022367,
+          "savings_ci": [
+            0.050962024361571934,
+            0.08050859694201717
+          ],
+          "vs_conventional": 0.03275809175223021,
+          "vs_conventional_ci": [
+            0.02383423846407018,
+            0.04182337673390224
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "lp_mpc_nowcast": {
+          "config": "lp_mpc_nowcast[s=1.3,d=1.0]",
+          "success": 0.55,
+          "feasible_success": 0.8931623931623932,
+          "d_success": 0.026315789473684292,
+          "d_ci": [
+            0.0,
+            0.052631578947368474
+          ],
+          "savings": 0.05206112255939266,
+          "savings_ci": [
+            0.02982786978096741,
+            0.07254318757952205
+          ],
+          "vs_conventional": 0.018896043552505293,
+          "vs_conventional_ci": [
+            -0.003283526491353106,
+            0.038937341775328704
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "robust_mpc": {
+          "config": "robust_mpc[z=0.5,s=1.0]",
+          "success": 0.5473684210526316,
+          "feasible_success": 0.8888888888888888,
+          "d_success": 0.023684210526315863,
+          "d_ci": [
+            0.007894736842105288,
+            0.04210526315789476
+          ],
+          "savings": 0.03702897492136181,
+          "savings_ci": [
+            0.022350252805976578,
+            0.05128316399824129
+          ],
+          "vs_conventional": 0.0033379734357967816,
+          "vs_conventional_ci": [
+            -0.01565612079635481,
+            0.021544667990377353
+          ],
+          "equivalent": true,
+          "target_met": false
+        }
+      },
+      "0.05": {
+        "_best_deployable": {
+          "config": "lp_mpc[s=1.3,d=1.0,conn1]",
+          "success": 0.5263157894736842,
+          "feasible_success": 0.8547008547008547,
+          "d_success": 0.0026315789473684292,
+          "d_ci": [
+            -0.010526315789473717,
+            0.015789473684210575
+          ],
+          "savings": 0.07953714108452137,
+          "savings_ci": [
+            0.06549651537511136,
+            0.09440653763647722
+          ],
+          "vs_conventional": 0.061389211362360085,
+          "vs_conventional_ci": [
+            0.04561713741005846,
+            0.07775251086025181
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "chance": {
+          "config": "chance[q=0.99]",
+          "success": 0.5157894736842106,
+          "feasible_success": 0.8376068376068376,
+          "d_success": -0.007894736842105177,
+          "d_ci": [
+            -0.02631578947368418,
+            0.007894736842105288
+          ],
+          "savings": 0.03668269962416726,
+          "savings_ci": [
+            0.024896279799253462,
+            0.04865455267447727
+          ],
+          "vs_conventional": 0.01768984782354066,
+          "vs_conventional_ci": [
+            0.008886853952859486,
+            0.026889342844078845
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "cheap_deadline": {
+          "config": "cheap_deadline[s=1.0,d=0.3]",
+          "success": 0.5105263157894737,
+          "feasible_success": 0.8290598290598291,
+          "d_success": -0.013157894736842035,
+          "d_ci": [
+            -0.02631578947368418,
+            -0.0026315789473684292
+          ],
+          "savings": 0.01933488293747654,
+          "savings_ci": [
+            0.012274740103999426,
+            0.026958275801404752
+          ],
+          "vs_conventional": 0.0,
+          "vs_conventional_ci": [
+            0.0,
+            0.0
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "idal": {
+          "config": "idal[s=1.0,d=0.3]",
+          "success": 0.5157894736842106,
+          "feasible_success": 0.8376068376068376,
+          "d_success": -0.007894736842105177,
+          "d_ci": [
+            -0.021052631578947323,
+            0.0026315789473684292
+          ],
+          "savings": 0.05050117643053631,
+          "savings_ci": [
+            0.038958643198141685,
+            0.06228083828925157
+          ],
+          "vs_conventional": 0.03178077097961329,
+          "vs_conventional_ci": [
+            0.023065355863739923,
+            0.04068772850577862
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "lp_mpc": {
+          "config": "lp_mpc[s=1.3,d=1.0,conn1]",
+          "success": 0.5263157894736842,
+          "feasible_success": 0.8547008547008547,
+          "d_success": 0.0026315789473684292,
+          "d_ci": [
+            -0.010526315789473717,
+            0.015789473684210575
+          ],
+          "savings": 0.07953714108452137,
+          "savings_ci": [
+            0.06549651537511136,
+            0.09440653763647722
+          ],
+          "vs_conventional": 0.061389211362360085,
+          "vs_conventional_ci": [
+            0.04561713741005846,
+            0.07775251086025181
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "lp_mpc_nowcast": {
+          "config": "lp_mpc_nowcast[s=1.0,d=1.0]",
+          "success": 0.5394736842105263,
+          "feasible_success": 0.8760683760683761,
+          "d_success": 0.015789473684210575,
+          "d_ci": [
+            -0.010526315789473717,
+            0.044736842105263075
+          ],
+          "savings": 0.04929887483902051,
+          "savings_ci": [
+            0.027125106794299025,
+            0.06967009470071128
+          ],
+          "vs_conventional": 0.030554764700204573,
+          "vs_conventional_ci": [
+            0.009195393005575814,
+            0.05028322790752682
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "robust_mpc": {
+          "config": "robust_mpc[z=0.5,s=1.0]",
+          "success": 0.5473684210526316,
+          "feasible_success": 0.8888888888888888,
+          "d_success": 0.023684210526315863,
+          "d_ci": [
+            0.007894736842105288,
+            0.04210526315789476
+          ],
+          "savings": 0.03702897492136181,
+          "savings_ci": [
+            0.022350252805976578,
+            0.05128316399824129
+          ],
+          "vs_conventional": 0.018042950316093598,
+          "vs_conventional_ci": [
+            0.003654774403617611,
+            0.0316613662549079
+          ],
+          "equivalent": true,
+          "target_met": false
+        }
+      }
+    },
+    "gap": {
+      "lp_mpc[s=1.3,d=1.0,probe]": {
+        "cost": 0.9555919526315789,
+        "opt_lb": 0.7063440789473684,
+        "opt_bk": 0.7727829289473684,
+        "captured": 0.23132707496388064
+      },
+      "robust_mpc[z=0.5,s=1.0]": {
+        "cost": 0.9974502026315789,
+        "opt_lb": 0.6911829026315789,
+        "opt_bk": 0.7608710526315788,
+        "captured": 0.11061171937923664
+      },
+      "cheap_deadline[s=1.3,d=0.1,probe]": {
+        "cost": 0.9841163815789473,
+        "opt_lb": 0.7056458078947367,
+        "opt_bk": 0.7730216263157895,
+        "captured": 0.14906523689777681
+      }
+    }
+  },
+  "final_heldout_family": {
+    "reliability": {
+      "lp": 0.812,
+      "known": 0.746,
+      "baseline": 0.692
+    },
+    "ceiling": {
+      "lb": 0.655596702617496,
+      "lb_ci": [
+        0.6332832959734349,
+        0.6780055606547195
+      ],
+      "bk": 0.4988670211034324,
+      "bk_ci": [
+        0.4743220768267923,
+        0.524204151635006
+      ],
+      "portfolio": 0.42998873443002505,
+      "verdicts": {
+        "10%": "certainly achievable",
+        "20%": "certainly achievable",
+        "30%": "certainly achievable",
+        "40%": "certainly achievable",
+        "50%": "possible, not established"
+      }
+    },
+    "time": {
+      "lb": 0.2809257093893664,
+      "bk": 0.0972986111860466,
+      "fastest_dep": "cheap_deadline[s=1.3,d=0.1,probe]",
+      "dep": 0.0
+    },
+    "matched": {
+      "0.00": {
+        "_best_deployable": {
+          "config": "lp_mpc[s=1.3,d=1.0,probe]",
+          "success": 0.706,
+          "feasible_success": 0.9463806970509383,
+          "d_success": 0.014000000000000012,
+          "d_ci": [
+            0.0020000000000000018,
+            0.026000000000000023
+          ],
+          "savings": 0.10854128973190569,
+          "savings_ci": [
+            0.09221300976106517,
+            0.12499545585170635
+          ],
+          "vs_conventional": 0.02014811132124006,
+          "vs_conventional_ci": [
+            0.012442471419129686,
+            0.028070949916478405
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "cheap_deadline": {
+          "config": "cheap_deadline[s=1.3,d=0.1,probe]",
+          "success": 0.698,
+          "feasible_success": 0.935656836461126,
+          "d_success": 0.006000000000000005,
+          "d_ci": [
+            -0.0020000000000000018,
+            0.015999999999999903
+          ],
+          "savings": 0.09021075473953066,
+          "savings_ci": [
+            0.07599617882138177,
+            0.10473958192898036
+          ],
+          "vs_conventional": 0.0,
+          "vs_conventional_ci": [
+            0.0,
+            0.0
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "lp_mpc": {
+          "config": "lp_mpc[s=1.3,d=1.0,probe]",
+          "success": 0.706,
+          "feasible_success": 0.9463806970509383,
+          "d_success": 0.014000000000000012,
+          "d_ci": [
+            0.0020000000000000018,
+            0.026000000000000023
+          ],
+          "savings": 0.10854128973190569,
+          "savings_ci": [
+            0.09221300976106517,
+            0.12499545585170635
+          ],
+          "vs_conventional": 0.02014811132124006,
+          "vs_conventional_ci": [
+            0.012442471419129686,
+            0.028070949916478405
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "lp_mpc_nowcast": {
+          "config": "lp_mpc_nowcast[s=1.6,d=1.0]",
+          "success": 0.694,
+          "feasible_success": 0.9302949061662198,
+          "d_success": 0.0020000000000000018,
+          "d_ci": [
+            -0.013999999999999901,
+            0.019999999999999907
+          ],
+          "savings": 0.1253531788736113,
+          "savings_ci": [
+            0.10803000495294346,
+            0.14370417636311428
+          ],
+          "vs_conventional": 0.038626994457402586,
+          "vs_conventional_ci": [
+            0.027941128107634938,
+            0.049853618407899924
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "robust_mpc": {
+          "config": "robust_mpc[z=0.5,s=1.0]",
+          "success": 0.702,
+          "feasible_success": 0.9410187667560321,
+          "d_success": 0.010000000000000009,
+          "d_ci": [
+            -0.0040000000000000036,
+            0.025999999999999912
+          ],
+          "savings": 0.08927532740583444,
+          "savings_ci": [
+            0.07292767526733468,
+            0.10636850398701991
+          ],
+          "vs_conventional": -0.0010281802500626824,
+          "vs_conventional_ci": [
+            -0.011993259246097399,
+            0.010561457178682176
+          ],
+          "equivalent": true,
+          "target_met": false
+        }
+      },
+      "0.02": {
+        "_best_deployable": {
+          "config": "lp_mpc[s=1.3,d=1.0]",
+          "success": 0.672,
+          "feasible_success": 0.900804289544236,
+          "d_success": -0.019999999999999907,
+          "d_ci": [
+            -0.038000000000000034,
+            -0.0020000000000000018
+          ],
+          "savings": 0.13601150548417074,
+          "savings_ci": [
+            0.11893051041476255,
+            0.15463804415281157
+          ],
+          "vs_conventional": 0.013468406171412317,
+          "vs_conventional_ci": [
+            0.0032819659908986942,
+            0.023550495125245652
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "chance": {
+          "config": "chance[q=0.99,s=1.3,probe]",
+          "success": 0.686,
+          "feasible_success": 0.9195710455764075,
+          "d_success": -0.005999999999999894,
+          "d_ci": [
+            -0.02200000000000002,
+            0.010000000000000009
+          ],
+          "savings": 0.12074779687725445,
+          "savings_ci": [
+            0.1031586775246991,
+            0.13996830218039658
+          ],
+          "vs_conventional": -0.003960218023583151,
+          "vs_conventional_ci": [
+            -0.0164874848791412,
+            0.00842031676084154
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "cheap_deadline": {
+          "config": "cheap_deadline[s=1.3,d=0.3]",
+          "success": 0.678,
+          "feasible_success": 0.9088471849865952,
+          "d_success": -0.013999999999999901,
+          "d_ci": [
+            -0.028000000000000025,
+            -0.0020000000000000018
+          ],
+          "savings": 0.12421609209410733,
+          "savings_ci": [
+            0.10831190662168588,
+            0.14053198459885763
+          ],
+          "vs_conventional": 0.0,
+          "vs_conventional_ci": [
+            0.0,
+            0.0
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "idal": {
+          "config": "idal[s=1.3,d=0.3]",
+          "success": 0.656,
+          "feasible_success": 0.8793565683646113,
+          "d_success": -0.03599999999999992,
+          "d_ci": [
+            -0.05400000000000005,
+            -0.020000000000000018
+          ],
+          "savings": 0.12862575673838839,
+          "savings_ci": [
+            0.11120556615494415,
+            0.14669475701923385
+          ],
+          "vs_conventional": 0.005035105811461049,
+          "vs_conventional_ci": [
+            -0.001964594252142904,
+            0.01265323086805259
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "lp_mpc": {
+          "config": "lp_mpc[s=1.3,d=1.0]",
+          "success": 0.672,
+          "feasible_success": 0.900804289544236,
+          "d_success": -0.019999999999999907,
+          "d_ci": [
+            -0.038000000000000034,
+            -0.0020000000000000018
+          ],
+          "savings": 0.13601150548417074,
+          "savings_ci": [
+            0.11893051041476255,
+            0.15463804415281157
+          ],
+          "vs_conventional": 0.013468406171412317,
+          "vs_conventional_ci": [
+            0.0032819659908986942,
+            0.023550495125245652
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "lp_mpc_nowcast": {
+          "config": "lp_mpc_nowcast[s=1.3,d=1.0]",
+          "success": 0.68,
+          "feasible_success": 0.9115281501340483,
+          "d_success": -0.0119999999999999,
+          "d_ci": [
+            -0.030000000000000027,
+            0.008000000000000007
+          ],
+          "savings": 0.13817829774408696,
+          "savings_ci": [
+            0.11996018901019456,
+            0.15747113988541628
+          ],
+          "vs_conventional": 0.015942523633900696,
+          "vs_conventional_ci": [
+            0.005955350109567492,
+            0.025908751835135302
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "robust_mpc": {
+          "config": "robust_mpc[z=0.5,s=1.0]",
+          "success": 0.702,
+          "feasible_success": 0.9410187667560321,
+          "d_success": 0.010000000000000009,
+          "d_ci": [
+            -0.0040000000000000036,
+            0.025999999999999912
+          ],
+          "savings": 0.08927532740583444,
+          "savings_ci": [
+            0.07292767526733468,
+            0.10636850398701991
+          ],
+          "vs_conventional": -0.03989655938280556,
+          "vs_conventional_ci": [
+            -0.05114041793471569,
+            -0.028301823885059196
+          ],
+          "equivalent": true,
+          "target_met": false
+        }
+      },
+      "0.05": {
+        "_best_deployable": {
+          "config": "lp_mpc[s=1.3,d=1.0,conn1]",
+          "success": 0.644,
+          "feasible_success": 0.8632707774798928,
+          "d_success": -0.04799999999999993,
+          "d_ci": [
+            -0.06999999999999995,
+            -0.027999999999999914
+          ],
+          "savings": 0.1715725734635356,
+          "savings_ci": [
+            0.1517419717981432,
+            0.19247633602413894
+          ],
+          "vs_conventional": 0.033406005634190716,
+          "vs_conventional_ci": [
+            0.01952293525845228,
+            0.04769527789811012
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "chance": {
+          "config": "chance[q=0.99]",
+          "success": 0.64,
+          "feasible_success": 0.8579088471849866,
+          "d_success": -0.051999999999999935,
+          "d_ci": [
+            -0.07399999999999995,
+            -0.030000000000000027
+          ],
+          "savings": 0.16313481477299352,
+          "savings_ci": [
+            0.1418395083519256,
+            0.1859471994362104
+          ],
+          "vs_conventional": 0.023560982865830082,
+          "vs_conventional_ci": [
+            0.010005739283919346,
+            0.037356370196720445
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "cheap_deadline": {
+          "config": "cheap_deadline[s=1.0,d=0.3]",
+          "success": 0.66,
+          "feasible_success": 0.8847184986595175,
+          "d_success": -0.03199999999999992,
+          "d_ci": [
+            -0.04999999999999993,
+            -0.016000000000000014
+          ],
+          "savings": 0.1429416783413776,
+          "savings_ci": [
+            0.12542986602128658,
+            0.16086563130131537
+          ],
+          "vs_conventional": 0.0,
+          "vs_conventional_ci": [
+            0.0,
+            0.0
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "idal": {
+          "config": "idal[s=1.0,d=0.3]",
+          "success": 0.632,
+          "feasible_success": 0.8471849865951743,
+          "d_success": -0.05999999999999994,
+          "d_ci": [
+            -0.08199999999999996,
+            -0.039999999999999925
+          ],
+          "savings": 0.1480654806395506,
+          "savings_ci": [
+            0.12938212541287208,
+            0.16774129152295425
+          ],
+          "vs_conventional": 0.005978358961916563,
+          "vs_conventional_ci": [
+            -0.002514624369664542,
+            0.015246356994076393
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "lp_mpc": {
+          "config": "lp_mpc[s=1.3,d=1.0,conn1]",
+          "success": 0.644,
+          "feasible_success": 0.8632707774798928,
+          "d_success": -0.04799999999999993,
+          "d_ci": [
+            -0.06999999999999995,
+            -0.027999999999999914
+          ],
+          "savings": 0.1715725734635356,
+          "savings_ci": [
+            0.1517419717981432,
+            0.19247633602413894
+          ],
+          "vs_conventional": 0.033406005634190716,
+          "vs_conventional_ci": [
+            0.01952293525845228,
+            0.04769527789811012
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "lp_mpc_nowcast": {
+          "config": "lp_mpc_nowcast[s=1.0,d=1.0]",
+          "success": 0.638,
+          "feasible_success": 0.8552278820375335,
+          "d_success": -0.05399999999999994,
+          "d_ci": [
+            -0.07999999999999996,
+            -0.029999999999999916
+          ],
+          "savings": 0.1564639788620995,
+          "savings_ci": [
+            0.1369280161579547,
+            0.1766045776659474
+          ],
+          "vs_conventional": 0.015777573333110917,
+          "vs_conventional_ci": [
+            0.005024521330013854,
+            0.025897938233651385
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "robust_mpc": {
+          "config": "robust_mpc[z=0.5,s=1.0]",
+          "success": 0.702,
+          "feasible_success": 0.9410187667560321,
+          "d_success": 0.010000000000000009,
+          "d_ci": [
+            -0.0040000000000000036,
+            0.025999999999999912
+          ],
+          "savings": 0.08927532740583444,
+          "savings_ci": [
+            0.07292767526733468,
+            0.10636850398701991
+          ],
+          "vs_conventional": -0.06261691833489857,
+          "vs_conventional_ci": [
+            -0.07615887774140928,
+            -0.049113291299639705
+          ],
+          "equivalent": true,
+          "target_met": false
+        }
+      }
+    },
+    "gap": {
+      "lp_mpc[s=1.3,d=1.0,probe]": {
+        "cost": 0.6187003919999999,
+        "opt_lb": 0.242861354,
+        "opt_bk": 0.352430764,
+        "captured": 0.1655610671904697
+      },
+      "robust_mpc[z=0.5,s=1.0]": {
+        "cost": 0.6320715760000001,
+        "opt_lb": 0.243603604,
+        "opt_bk": 0.352723146,
+        "captured": 0.13617415561945184
+      },
+      "cheap_deadline[s=1.3,d=0.1,probe]": {
+        "cost": 0.6314223600000001,
+        "opt_lb": 0.24128075599999999,
+        "opt_bk": 0.350543048,
+        "captured": 0.1376009891132165
+      }
+    }
+  },
+  "final_iid": {
+    "reliability": {
+      "lp": 0.8171052631578948,
+      "known": 0.7644736842105263,
+      "baseline": 0.6802631578947368
+    },
+    "ceiling": {
+      "lb": 0.6115296225402154,
+      "lb_ci": [
+        0.5903363701095361,
+        0.6322520990005689
+      ],
+      "bk": 0.4776173892790182,
+      "bk_ci": [
+        0.45538372012882666,
+        0.49936335282469113
+      ],
+      "portfolio": 0.42459963110765964,
+      "verdicts": {
+        "10%": "certainly achievable",
+        "20%": "certainly achievable",
+        "30%": "certainly achievable",
+        "40%": "certainly achievable",
+        "50%": "possible, not established"
+      }
+    },
+    "time": {
+      "lb": 0.30393827431902726,
+      "bk": 0.11425770484512626,
+      "fastest_dep": "chance[q=0.999,s=1.6,probe]",
+      "dep": 0.0
+    },
+    "matched": {
+      "0.00": {
+        "_best_deployable": {
+          "config": "lp_mpc[s=1.3,d=1.0,probe]",
+          "success": 0.6907894736842105,
+          "feasible_success": 0.9036144578313253,
+          "d_success": 0.010526315789473717,
+          "d_ci": [
+            0.001315789473684159,
+            0.021052631578947323
+          ],
+          "savings": 0.09887327807117519,
+          "savings_ci": [
+            0.08593734217515869,
+            0.11185421009357377
+          ],
+          "vs_conventional": 0.023248110720244464,
+          "vs_conventional_ci": [
+            0.016014767756285853,
+            0.030604860475495377
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "cheap_deadline": {
+          "config": "cheap_deadline[s=1.3,d=0.1,probe]",
+          "success": 0.6802631578947368,
+          "feasible_success": 0.8898450946643718,
+          "d_success": 0.0,
+          "d_ci": [
+            -0.009210526315789447,
+            0.009210526315789558
+          ],
+          "savings": 0.0774251559489646,
+          "savings_ci": [
+            0.06570361937557545,
+            0.08929099010394004
+          ],
+          "vs_conventional": 0.0,
+          "vs_conventional_ci": [
+            0.0,
+            0.0
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "lp_mpc": {
+          "config": "lp_mpc[s=1.3,d=1.0,probe]",
+          "success": 0.6907894736842105,
+          "feasible_success": 0.9036144578313253,
+          "d_success": 0.010526315789473717,
+          "d_ci": [
+            0.001315789473684159,
+            0.021052631578947323
+          ],
+          "savings": 0.09887327807117519,
+          "savings_ci": [
+            0.08593734217515869,
+            0.11185421009357377
+          ],
+          "vs_conventional": 0.023248110720244464,
+          "vs_conventional_ci": [
+            0.016014767756285853,
+            0.030604860475495377
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "lp_mpc_nowcast": {
+          "config": "lp_mpc_nowcast[s=1.6,d=1.0]",
+          "success": 0.6973684210526315,
+          "feasible_success": 0.9122203098106713,
+          "d_success": 0.017105263157894735,
+          "d_ci": [
+            0.003947368421052588,
+            0.03157894736842104
+          ],
+          "savings": 0.11223011598280441,
+          "savings_ci": [
+            0.09732595563570179,
+            0.127822614087291
+          ],
+          "vs_conventional": 0.037725893198009786,
+          "vs_conventional_ci": [
+            0.027183822806898128,
+            0.04838241245813979
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "robust_mpc": {
+          "config": "robust_mpc[z=0.5,s=1.0]",
+          "success": 0.6960526315789474,
+          "feasible_success": 0.9104991394148021,
+          "d_success": 0.015789473684210575,
+          "d_ci": [
+            0.0026315789473684292,
+            0.02894736842105261
+          ],
+          "savings": 0.0744998851532136,
+          "savings_ci": [
+            0.06086237625958946,
+            0.08796145508620068
+          ],
+          "vs_conventional": -0.0031707680028496554,
+          "vs_conventional_ci": [
+            -0.013498886194810877,
+            0.007734526120231289
+          ],
+          "equivalent": true,
+          "target_met": false
+        }
+      },
+      "0.02": {
+        "_best_deployable": {
+          "config": "lp_mpc[s=1.3,d=1.0]",
+          "success": 0.6618421052631579,
+          "feasible_success": 0.8657487091222031,
+          "d_success": -0.018421052631578894,
+          "d_ci": [
+            -0.03157894736842104,
+            -0.007894736842105177
+          ],
+          "savings": 0.1261708595269012,
+          "savings_ci": [
+            0.11116428519788624,
+            0.14153671623595643
+          ],
+          "vs_conventional": 0.00912908703911719,
+          "vs_conventional_ci": [
+            -0.0003381632085395214,
+            0.01833593199629191
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "chance": {
+          "config": "chance[q=0.99,s=1.3,probe]",
+          "success": 0.6828947368421052,
+          "feasible_success": 0.8932874354561101,
+          "d_success": 0.0026315789473684292,
+          "d_ci": [
+            -0.007894736842105288,
+            0.014473684210526305
+          ],
+          "savings": 0.11467925404333057,
+          "savings_ci": [
+            0.10058722095152672,
+            0.13025204348516162
+          ],
+          "vs_conventional": -0.0039017185148462197,
+          "vs_conventional_ci": [
+            -0.015949171907948978,
+            0.007409338280540578
+          ],
+          "equivalent": true,
+          "target_met": false
+        },
+        "cheap_deadline": {
+          "config": "cheap_deadline[s=1.3,d=0.3]",
+          "success": 0.656578947368421,
+          "feasible_success": 0.8588640275387264,
+          "d_success": -0.023684210526315752,
+          "d_ci": [
+            -0.0368421052631579,
+            -0.013157894736842035
+          ],
+          "savings": 0.11812010117245675,
+          "savings_ci": [
+            0.10521235694266362,
+            0.13199902997915536
+          ],
+          "vs_conventional": 0.0,
+          "vs_conventional_ci": [
+            0.0,
+            0.0
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "idal": {
+          "config": "idal[s=1.3,d=0.3]",
+          "success": 0.6618421052631579,
+          "feasible_success": 0.8657487091222031,
+          "d_success": -0.018421052631578894,
+          "d_ci": [
+            -0.03026315789473677,
+            -0.007894736842105288
+          ],
+          "savings": 0.11342827556545398,
+          "savings_ci": [
+            0.0992585556953246,
+            0.12817870116631092
+          ],
+          "vs_conventional": -0.005320254621111742,
+          "vs_conventional_ci": [
+            -0.01258552864590512,
+            0.0016830857615622863
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "lp_mpc": {
+          "config": "lp_mpc[s=1.3,d=1.0]",
+          "success": 0.6618421052631579,
+          "feasible_success": 0.8657487091222031,
+          "d_success": -0.018421052631578894,
+          "d_ci": [
+            -0.03157894736842104,
+            -0.007894736842105177
+          ],
+          "savings": 0.1261708595269012,
+          "savings_ci": [
+            0.11116428519788624,
+            0.14153671623595643
+          ],
+          "vs_conventional": 0.00912908703911719,
+          "vs_conventional_ci": [
+            -0.0003381632085395214,
+            0.01833593199629191
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "lp_mpc_nowcast": {
+          "config": "lp_mpc_nowcast[s=1.3,d=1.0]",
+          "success": 0.6657894736842105,
+          "feasible_success": 0.8709122203098106,
+          "d_success": -0.014473684210526305,
+          "d_ci": [
+            -0.0328947368421052,
+            0.0026315789473684292
+          ],
+          "savings": 0.13101676181171762,
+          "savings_ci": [
+            0.11509519739762897,
+            0.14730988829611047
+          ],
+          "vs_conventional": 0.0146240555617686,
+          "vs_conventional_ci": [
+            0.0038099968752982605,
+            0.025403257642672594
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "robust_mpc": {
+          "config": "robust_mpc[z=0.5,s=1.0]",
+          "success": 0.6960526315789474,
+          "feasible_success": 0.9104991394148021,
+          "d_success": 0.015789473684210575,
+          "d_ci": [
+            0.0026315789473684292,
+            0.02894736842105261
+          ],
+          "savings": 0.0744998851532136,
+          "savings_ci": [
+            0.06086237625958946,
+            0.08796145508620068
+          ],
+          "vs_conventional": -0.049462762534032256,
+          "vs_conventional_ci": [
+            -0.061894680338631325,
+            -0.03702654331972077
+          ],
+          "equivalent": true,
+          "target_met": false
+        }
+      },
+      "0.05": {
+        "_best_deployable": {
+          "config": "lp_mpc[s=1.3,d=1.0,conn1]",
+          "success": 0.6513157894736842,
+          "feasible_success": 0.8519793459552496,
+          "d_success": -0.02894736842105261,
+          "d_ci": [
+            -0.044736842105263186,
+            -0.014473684210526305
+          ],
+          "savings": 0.15237883462091384,
+          "savings_ci": [
+            0.1372503192170107,
+            0.16821848480247492
+          ],
+          "vs_conventional": 0.016280699707308388,
+          "vs_conventional_ci": [
+            0.006154553995910916,
+            0.026914306092628237
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "chance": {
+          "config": "chance[q=0.99]",
+          "success": 0.6394736842105263,
+          "feasible_success": 0.8364888123924269,
+          "d_success": -0.04078947368421049,
+          "d_ci": [
+            -0.05789473684210533,
+            -0.025000000000000022
+          ],
+          "savings": 0.14535141197199974,
+          "savings_ci": [
+            0.12860686009697198,
+            0.16321621162135735
+          ],
+          "vs_conventional": 0.008124920246611489,
+          "vs_conventional_ci": [
+            -0.0046450110049856,
+            0.02047885192103771
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "cheap_deadline": {
+          "config": "cheap_deadline[s=1.0,d=0.3]",
+          "success": 0.6289473684210526,
+          "feasible_success": 0.8227194492254734,
+          "d_success": -0.051315789473684204,
+          "d_ci": [
+            -0.06842105263157894,
+            -0.03552631578947374
+          ],
+          "savings": 0.13835057914703042,
+          "savings_ci": [
+            0.12435673578866169,
+            0.15313712123278655
+          ],
+          "vs_conventional": 0.0,
+          "vs_conventional_ci": [
+            0.0,
+            0.0
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "idal": {
+          "config": "idal[s=1.0,d=0.3]",
+          "success": 0.631578947368421,
+          "feasible_success": 0.8261617900172117,
+          "d_success": -0.048684210526315774,
+          "d_ci": [
+            -0.06447368421052635,
+            -0.03421052631578947
+          ],
+          "savings": 0.1367159598189449,
+          "savings_ci": [
+            0.12129985307228608,
+            0.15304483177013894
+          ],
+          "vs_conventional": -0.0018970816767536203,
+          "vs_conventional_ci": [
+            -0.009275300010499032,
+            0.005256835358742884
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "lp_mpc": {
+          "config": "lp_mpc[s=1.3,d=1.0,conn1]",
+          "success": 0.6513157894736842,
+          "feasible_success": 0.8519793459552496,
+          "d_success": -0.02894736842105261,
+          "d_ci": [
+            -0.044736842105263186,
+            -0.014473684210526305
+          ],
+          "savings": 0.15237883462091384,
+          "savings_ci": [
+            0.1372503192170107,
+            0.16821848480247492
+          ],
+          "vs_conventional": 0.016280699707308388,
+          "vs_conventional_ci": [
+            0.006154553995910916,
+            0.026914306092628237
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "lp_mpc_nowcast": {
+          "config": "lp_mpc_nowcast[s=1.0,d=1.0]",
+          "success": 0.6302631578947369,
+          "feasible_success": 0.8244406196213425,
+          "d_success": -0.04999999999999993,
+          "d_ci": [
+            -0.07236842105263164,
+            -0.02763157894736845
+          ],
+          "savings": 0.14792449209936576,
+          "savings_ci": [
+            0.13194681308802136,
+            0.16471816936938388
+          ],
+          "vs_conventional": 0.011111146506496694,
+          "vs_conventional_ci": [
+            0.000730869242527632,
+            0.021582487478016166
+          ],
+          "equivalent": false,
+          "target_met": false
+        },
+        "robust_mpc": {
+          "config": "robust_mpc[z=0.5,s=1.0]",
+          "success": 0.6960526315789474,
+          "feasible_success": 0.9104991394148021,
+          "d_success": 0.015789473684210575,
+          "d_ci": [
+            0.0026315789473684292,
+            0.02894736842105261
+          ],
+          "savings": 0.0744998851532136,
+          "savings_ci": [
+            0.06086237625958946,
+            0.08796145508620068
+          ],
+          "vs_conventional": -0.0741028688101586,
+          "vs_conventional_ci": [
+            -0.08778512308477371,
+            -0.06044105831971458
+          ],
+          "equivalent": true,
+          "target_met": false
+        }
+      }
+    },
+    "gap": {
+      "lp_mpc[s=1.3,d=1.0,probe]": {
+        "cost": 0.6047565131578948,
+        "opt_lb": 0.26370843157894736,
+        "opt_bk": 0.35201071315789473,
+        "captured": 0.16168191110754107
+      },
+      "robust_mpc[z=0.5,s=1.0]": {
+        "cost": 0.6211137776315789,
+        "opt_lb": 0.2648926934210526,
+        "opt_bk": 0.3541769736842106,
+        "captured": 0.12182547240107629
+      },
+      "cheap_deadline[s=1.3,d=0.1,probe]": {
+        "cost": 0.6191505947368421,
+        "opt_lb": 0.26093637236842104,
+        "opt_bk": 0.3503857565789474,
+        "captured": 0.12660900321941954
+      }
+    }
+  },
+  "families": {
+    "cdn_gradual_congestion": {
+      "n": 100,
+      "baseline_success": 0.78,
+      "best_success": 0.79,
+      "best_savings": 0.16477167169801032,
+      "known_feasible": 0.86,
+      "headroom_bk": 0.574388014298793,
+      "headroom_lb": 0.6205343466449769,
+      "opportunity": "high"
+    },
+    "cdn_optimal": {
+      "n": 60,
+      "baseline_success": 0.6166666666666667,
+      "best_success": 0.6666666666666666,
+      "best_savings": 0.05549577614970058,
+      "known_feasible": 0.6833333333333333,
+      "headroom_bk": 0.2829354070569841,
+      "headroom_lb": 0.3470931754922508,
+      "opportunity": "moderate"
+    },
+    "cdn_sudden_congestion": {
+      "n": 60,
+      "baseline_success": 0.6333333333333333,
+      "best_success": 0.6666666666666666,
+      "best_savings": 0.13194852864204165,
+      "known_feasible": 0.75,
+      "headroom_bk": 0.48692104919689266,
+      "headroom_lb": 0.5114598725628777,
+      "opportunity": "high"
+    },
+    "cheap_reliable": {
+      "n": 60,
+      "baseline_success": 0.8,
+      "best_success": 0.8166666666666667,
+      "best_savings": 0.15283828138313882,
+      "known_feasible": 0.8166666666666667,
+      "headroom_bk": 0.49715760338956133,
+      "headroom_lb": 0.5240089648833332,
+      "opportunity": "high"
+    },
+    "cheap_sudden_congestion": {
+      "n": 60,
+      "baseline_success": 0.48333333333333334,
+      "best_success": 0.5333333333333333,
+      "best_savings": 0.0790138399339202,
+      "known_feasible": 0.5666666666666667,
+      "headroom_bk": 0.3556353560689281,
+      "headroom_lb": 0.4273751804729604,
+      "opportunity": "moderate"
+    },
+    "cheap_unreliable": {
+      "n": 60,
+      "baseline_success": 0.6833333333333333,
+      "best_success": 0.7,
+      "best_savings": 0.06755613744590927,
+      "known_feasible": 0.7333333333333333,
+      "headroom_bk": 0.30461403294344735,
+      "headroom_lb": 0.4420312668626457,
+      "opportunity": "moderate"
+    },
+    "correlated_congestion": {
+      "n": 60,
+      "baseline_success": 0.7166666666666667,
+      "best_success": 0.7666666666666667,
+      "best_savings": 0.05825590784865997,
+      "known_feasible": 0.85,
+      "headroom_bk": 0.4320960468377787,
+      "headroom_lb": 0.45329793466451646,
+      "opportunity": "high"
+    },
+    "expensive_reliable": {
+      "n": 60,
+      "baseline_success": 0.7166666666666667,
+      "best_success": 0.7166666666666667,
+      "best_savings": 0.06897847216632613,
+      "known_feasible": 0.8,
+      "headroom_bk": 0.40512807430766257,
+      "headroom_lb": 0.4990638467610854,
+      "opportunity": "high"
+    },
+    "high_latency": {
+      "n": 60,
+      "baseline_success": 0.6833333333333333,
+      "best_success": 0.7166666666666667,
+      "best_savings": 0.1279561586408824,
+      "known_feasible": 0.8,
+      "headroom_bk": 0.5389024529522575,
+      "headroom_lb": 0.5770434592558586,
+      "opportunity": "high"
+    },
+    "impossible_deadline": {
+      "n": 60,
+      "baseline_success": 0.0,
+      "best_success": 0.03333333333333333,
+      "best_savings": 0.09318490509817068,
+      "known_feasible": 0.1,
+      "headroom_bk": null,
+      "headroom_lb": null,
+      "opportunity": "\u2014"
+    },
+    "independent_congestion": {
+      "n": 60,
+      "baseline_success": 0.65,
+      "best_success": 0.6666666666666666,
+      "best_savings": 0.11426852023726142,
+      "known_feasible": 0.7333333333333333,
+      "headroom_bk": 0.5032484720540576,
+      "headroom_lb": 0.5462826534532937,
+      "opportunity": "high"
+    },
+    "limited_upload": {
+      "n": 60,
+      "baseline_success": 0.65,
+      "best_success": 0.6666666666666666,
+      "best_savings": 0.10992116837594101,
+      "known_feasible": 0.75,
+      "headroom_bk": 0.47030281909074606,
+      "headroom_lb": 0.5081315622746787,
+      "opportunity": "high"
+    },
+    "mixed": {
+      "n": 60,
+      "baseline_success": 0.5666666666666667,
+      "best_success": 0.6,
+      "best_savings": 0.09511123125572896,
+      "known_feasible": 0.6666666666666666,
+      "headroom_bk": 0.3435881573047643,
+      "headroom_lb": 0.44280730605494734,
+      "opportunity": "moderate"
+    },
+    "multi_failure": {
+      "n": 100,
+      "baseline_success": 0.56,
+      "best_success": 0.55,
+      "best_savings": 0.10428925826958046,
+      "known_feasible": 0.61,
+      "headroom_bk": 0.5267164584554753,
+      "headroom_lb": 0.6071063754579916,
+      "opportunity": "high"
+    },
+    "packet_loss": {
+      "n": 60,
+      "baseline_success": 0.5833333333333334,
+      "best_success": 0.65,
+      "best_savings": 0.07195643717693578,
+      "known_feasible": 0.7333333333333333,
+      "headroom_bk": 0.3508675438750939,
+      "headroom_lb": 0.5049519833377102,
+      "opportunity": "moderate"
+    },
+    "partial_availability": {
+      "n": 60,
+      "baseline_success": 0.6666666666666666,
+      "best_success": 0.6666666666666666,
+      "best_savings": 0.03403645206792805,
+      "known_feasible": 0.7,
+      "headroom_bk": 0.19014912249627933,
+      "headroom_lb": 0.20033391398872227,
+      "opportunity": "low"
+    },
+    "peer_disconnections": {
+      "n": 60,
+      "baseline_success": 0.8333333333333334,
+      "best_success": 0.8333333333333334,
+      "best_savings": 0.07682463914615889,
+      "known_feasible": 0.8666666666666667,
+      "headroom_bk": 0.36578505090961394,
+      "headroom_lb": 0.4146294812426998,
+      "opportunity": "moderate"
+    },
+    "predictable_congestion": {
+      "n": 100,
+      "baseline_success": 0.72,
+      "best_success": 0.74,
+      "best_savings": 0.08913936381458165,
+      "known_feasible": 0.77,
+      "headroom_bk": 0.4840289043859094,
+      "headroom_lb": 0.5389690419276676,
+      "opportunity": "high"
+    },
+    "rapid_flapping": {
+      "n": 100,
+      "baseline_success": 0.68,
+      "best_success": 0.7,
+      "best_savings": 0.054719262417537884,
+      "known_feasible": 0.74,
+      "headroom_bk": 0.39723998332689386,
+      "headroom_lb": 0.5722226291676633,
+      "opportunity": "moderate"
+    },
+    "receiver_bottleneck": {
+      "n": 60,
+      "baseline_success": 0.6666666666666666,
+      "best_success": 0.7,
+      "best_savings": 0.11627051251439757,
+      "known_feasible": 0.7833333333333333,
+      "headroom_bk": 0.5691102236955001,
+      "headroom_lb": 0.6105092883895241,
+      "opportunity": "high"
+    },
+    "stable": {
+      "n": 60,
+      "baseline_success": 0.7666666666666667,
+      "best_success": 0.7666666666666667,
+      "best_savings": 0.21524380023388523,
+      "known_feasible": 0.8,
+      "headroom_bk": 0.5187531618993166,
+      "headroom_lb": 0.548311713907051,
+      "opportunity": "high"
+    },
+    "unavailable_cache": {
+      "n": 60,
+      "baseline_success": 0.6166666666666667,
+      "best_success": 0.65,
+      "best_savings": 0.05602052793799028,
+      "known_feasible": 0.7,
+      "headroom_bk": 0.3275038557902034,
+      "headroom_lb": 0.3923444028539363,
+      "opportunity": "moderate"
+    },
+    "unpredictable_failures": {
+      "n": 60,
+      "baseline_success": 0.6,
+      "best_success": 0.6166666666666667,
+      "best_savings": 0.019090607693949657,
+      "known_feasible": 0.75,
+      "headroom_bk": 0.4374240747128006,
+      "headroom_lb": 0.5320748266357208,
+      "opportunity": "high"
+    },
+    "upstream_bottleneck": {
+      "n": 100,
+      "baseline_success": 0.72,
+      "best_success": 0.75,
+      "best_savings": 0.1487050051746821,
+      "known_feasible": 0.75,
+      "headroom_bk": 0.5703635864157532,
+      "headroom_lb": 0.6428379237794729,
+      "opportunity": "high"
+    }
+  }
+}

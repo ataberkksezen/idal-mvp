@@ -1,0 +1,20 @@
+proxy on http://127.0.0.1:8810/ method=cdn_single
+{"method": "cdn_single", "fixed": null, "startup": 0.2561, "stalls": 0, "stall_s": 0.0, "mean_mbit": 2.9867, "segments": 30, "integrity": 1.0, "edge_fill": 0, "cost_usd": 0.0004, "cost_per_gb": 0.01, "played_mib": 45.5416, "deadline_met": 1.0, "peer_c_bytes": 0, "cdn_share": 1.0, "wall_s": 101.8636, "repeat": 0}
+proxy on http://127.0.0.1:8811/ method=multicdn
+{"method": "multicdn", "fixed": null, "startup": 0.2504, "stalls": 0, "stall_s": 0.0, "mean_mbit": 2.9867, "segments": 30, "integrity": 1.0, "edge_fill": 0, "cost_usd": 0.0006, "cost_per_gb": 0.0129, "played_mib": 45.5416, "deadline_met": 1.0, "peer_c_bytes": 0, "cdn_share": 1.0, "wall_s": 102.0408, "repeat": 0}
+proxy on http://127.0.0.1:8812/ method=p2p_hybrid
+{"method": "p2p_hybrid", "fixed": null, "startup": 0.2499, "stalls": 0, "stall_s": 0.0, "mean_mbit": 2.9867, "segments": 30, "integrity": 1.0, "edge_fill": 45923324, "cost_usd": 0.001, "cost_per_gb": 0.0223, "played_mib": 45.5416, "deadline_met": 1.0, "peer_c_bytes": 0, "cdn_share": 0.0383, "wall_s": 101.5373, "repeat": 0}
+proxy on http://127.0.0.1:8813/ method=hybrid_aware
+{"method": "hybrid_aware", "fixed": null, "startup": 0.4832, "stalls": 0, "stall_s": 0.0, "mean_mbit": 2.9867, "segments": 30, "integrity": 1.0, "edge_fill": 47753880, "cost_usd": 0.0016, "cost_per_gb": 0.0367, "played_mib": 45.5416, "deadline_met": 1.0, "peer_c_bytes": 0, "cdn_share": 0.5984, "wall_s": 101.4637, "repeat": 0}
+proxy on http://127.0.0.1:8814/ method=lp_mpc
+{"method": "lp_mpc", "fixed": null, "startup": 0.4685, "stalls": 0, "stall_s": 0.0, "mean_mbit": 2.9867, "segments": 30, "integrity": 1.0, "edge_fill": 5088972, "cost_usd": 0.0003, "cost_per_gb": 0.0072, "played_mib": 45.5416, "deadline_met": 1.0, "peer_c_bytes": 0, "cdn_share": 0.4646, "wall_s": 102.032, "repeat": 0}
+proxy on http://127.0.0.1:8830/ method=cdn_single
+{"method": "cdn_single", "fixed": null, "startup": 0.2496, "stalls": 0, "stall_s": 0.0, "mean_mbit": 2.9867, "segments": 30, "integrity": 1.0, "edge_fill": 0, "cost_usd": 0.0004, "cost_per_gb": 0.01, "played_mib": 45.5416, "deadline_met": 1.0, "peer_c_bytes": 0, "cdn_share": 1.0, "wall_s": 102.0422, "repeat": 1}
+proxy on http://127.0.0.1:8831/ method=multicdn
+{"method": "multicdn", "fixed": null, "startup": 0.2508, "stalls": 0, "stall_s": 0.0, "mean_mbit": 2.9867, "segments": 30, "integrity": 1.0, "edge_fill": 0, "cost_usd": 0.0006, "cost_per_gb": 0.0129, "played_mib": 45.5416, "deadline_met": 1.0, "peer_c_bytes": 0, "cdn_share": 1.0, "wall_s": 102.0096, "repeat": 1}
+proxy on http://127.0.0.1:8832/ method=p2p_hybrid
+{"method": "p2p_hybrid", "fixed": null, "startup": 0.2502, "stalls": 0, "stall_s": 0.0, "mean_mbit": 2.9867, "segments": 30, "integrity": 1.0, "edge_fill": 45923324, "cost_usd": 0.001, "cost_per_gb": 0.0223, "played_mib": 45.5416, "deadline_met": 1.0, "peer_c_bytes": 0, "cdn_share": 0.0383, "wall_s": 101.4817, "repeat": 1}
+proxy on http://127.0.0.1:8833/ method=hybrid_aware
+{"method": "hybrid_aware", "fixed": null, "startup": 0.4698, "stalls": 0, "stall_s": 0.0, "mean_mbit": 2.9867, "segments": 30, "integrity": 1.0, "edge_fill": 47753880, "cost_usd": 0.0016, "cost_per_gb": 0.0367, "played_mib": 45.5416, "deadline_met": 1.0, "peer_c_bytes": 0, "cdn_share": 0.5984, "wall_s": 101.3996, "repeat": 1}
+proxy on http://127.0.0.1:8834/ method=lp_mpc
+{"method": "lp_mpc", "fixed": null, "startup": 0.4675, "stalls": 0, "stall_s": 0.0, "mean_mbit": 2.9867, "segments": 30, "integrity": 1.0, "edge_fill": 5088972, "cost_usd": 0.0003, "cost_per_gb": 0.0072, "played_mib": 45.5416, "deadline_met": 1.0, "peer_c_bytes": 0, "cdn_share": 0.4646, "wall_s": 102.2685, "repeat": 1}

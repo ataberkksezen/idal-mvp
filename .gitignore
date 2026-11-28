@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# Third-party real network traces (GPL-3.0 / ODbL / unlicensed): not redistributed.
+# Download instructions and sources: ITERATION_4_REPORT.md section 4 (research_data/real_traces/).
+research_data/
+
+# Generated proof-of-concept video (regenerate: py -3 poc/make_media.py)
+poc/media/
+
+# Per-source detail tables: committed gzip-compressed as sources.csv.gz
+research_results*/**/sources.csv
+
+# Transient run logs and scratch output
+research_results_v5_dev.log
+research_results_v4_tmp_check.txt
+research_results_v4/rollout_fit.log
+
+# Local tool settings
+.claude/settings.local.json

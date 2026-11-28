@@ -1,0 +1,122 @@
+[
+ {
+  "method": "cdn_single",
+  "fixed": "540p",
+  "startup": 0.45281610009260476,
+  "stalls": 0,
+  "stall_s": 0.0,
+  "mean_mbit": 1.6,
+  "segments": 30,
+  "integrity": 1.0,
+  "bytes": {
+   "cdn_b": 26529996
+  },
+  "edge_fill": 0,
+  "cost_usd": 0.0002470798417925835,
+  "cost_per_gb": 0.01,
+  "played_mib": 25.300975799560547,
+  "deadline_met": 1.0,
+  "peer_c_bytes": 0,
+  "cdn_share": 1.0,
+  "wall_s": 101.78202009992674,
+  "repeat": 0
+ },
+ {
+  "method": "multicdn",
+  "fixed": "540p",
+  "startup": 0.42909280001185834,
+  "stalls": 0,
+  "stall_s": 0.0,
+  "mean_mbit": 1.6,
+  "segments": 30,
+  "integrity": 1.0,
+  "bytes": {
+   "cdn_b": 24397844,
+   "cdn": 2132152
+  },
+  "edge_fill": 0,
+  "cost_usd": 0.00030665148049592974,
+  "cost_per_gb": 0.01241102787953681,
+  "played_mib": 25.300975799560547,
+  "deadline_met": 1.0,
+  "peer_c_bytes": 0,
+  "cdn_share": 1.0,
+  "wall_s": 101.65011309995316,
+  "repeat": 0
+ },
+ {
+  "method": "p2p_hybrid",
+  "fixed": "540p",
+  "startup": 0.4381663000676781,
+  "stalls": 0,
+  "stall_s": 0.0,
+  "mean_mbit": 1.6,
+  "segments": 30,
+  "integrity": 1.0,
+  "bytes": {
+   "cdn_b": 2648544,
+   "edge": 14444268,
+   "peer_b": 5505024,
+   "peer_a": 3932160
+  },
+  "edge_fill": 23881452,
+  "cost_usd": 0.0005124867327511311,
+  "cost_per_gb": 0.020741746029663933,
+  "played_mib": 25.300975799560547,
+  "deadline_met": 1.0,
+  "peer_c_bytes": 0,
+  "cdn_share": 0.09983205425285402,
+  "wall_s": 102.10968400002457,
+  "repeat": 0
+ },
+ {
+  "method": "hybrid_aware",
+  "fixed": "540p",
+  "startup": 0.5811397999059409,
+  "stalls": 0,
+  "stall_s": 0.0,
+  "mean_mbit": 1.6,
+  "segments": 30,
+  "integrity": 1.0,
+  "bytes": {
+   "edge": 14062428,
+   "peer_a": 4456448,
+   "peer_b": 6291456,
+   "cdn_b": 1635844,
+   "cdn": 83820
+  },
+  "edge_fill": 26529996,
+  "cost_usd": 0.000554810106009245,
+  "cost_per_gb": 0.022454689220458235,
+  "played_mib": 25.300975799560547,
+  "deadline_met": 1.0,
+  "peer_c_bytes": 0,
+  "cdn_share": 0.06481961022534644,
+  "wall_s": 102.30623130011372,
+  "repeat": 0
+ },
+ {
+  "method": "lp_mpc",
+  "fixed": "540p",
+  "startup": 0.5725767998956144,
+  "stalls": 0,
+  "stall_s": 0.0,
+  "mean_mbit": 1.6,
+  "segments": 30,
+  "integrity": 1.0,
+  "bytes": {
+   "cdn_b": 3548876,
+   "peer_a": 12647396,
+   "peer_b": 10333724
+  },
+  "edge_fill": 0,
+  "cost_usd": 3.947233408689499e-05,
+  "cost_per_gb": 0.0015975538028727935,
+  "played_mib": 25.300975799560547,
+  "deadline_met": 1.0,
+  "peer_c_bytes": 0,
+  "cdn_share": 0.133768433285855,
+  "wall_s": 102.94702079985291,
+  "repeat": 0
+ }
+]

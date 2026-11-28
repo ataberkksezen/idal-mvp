@@ -1,0 +1,18 @@
+eval final: 250/2040 51s
+eval final: 500/2040 101s
+eval final: 750/2040 149s
+eval final: 1000/2040 196s
+eval final: 1250/2040 253s
+eval final: 1500/2040 310s
+eval final: 1750/2040 450s
+eval final: 2000/2040 615s
+eval final: 2040 traces in 663s
+wrote C:\Users\atase\OneDrive\Desktop\idal-mvp\research_results_v4\final\report.md
+100 sessions 33s
+200 sessions 61s
+300 sessions 91s
+400 sessions 119s
+500 sessions 148s
+508 sessions in 150s
+wrote C:\Users\atase\OneDrive\Desktop\idal-mvp\research_results_v4\stream_final\report.md
+FINAL_DONE

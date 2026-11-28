@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "random",
+    "method": "cheap_deadline",
+    "median_seconds": 1.3385,
+    "max_seconds": 1.7594,
+    "median_cost_units": 3.7875,
+    "mean_cost_units": 4.0023,
+    "median_wasted_mib": 0.0,
+    "deadline_passes": 19,
+    "runs": 24,
+    "all_verified": true
+  },
+  {
+    "scenario": "random",
+    "method": "idal",
+    "median_seconds": 1.3734,
+    "max_seconds": 1.7551,
+    "median_cost_units": 3.775,
+    "mean_cost_units": 3.9223,
+    "median_wasted_mib": 0.0,
+    "deadline_passes": 17,
+    "runs": 24,
+    "all_verified": true
+  }
+]

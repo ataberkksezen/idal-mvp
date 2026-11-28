@@ -1,0 +1,84 @@
+{
+  "rules": {
+    "rule_plain[k=0.0]": {
+      "theta_c": 4.0,
+      "theta_t": 1.15,
+      "theta_h": 0.5,
+      "post": "cheap",
+      "forecast_z": null
+    },
+    "rule_forecast[k=0.0]": {
+      "theta_c": 4.0,
+      "theta_t": 1.15,
+      "theta_h": 0.5,
+      "post": "cheap",
+      "forecast_z": 1.0
+    },
+    "rule_plain[k=0.5]": {
+      "theta_c": 4.0,
+      "theta_t": 1.15,
+      "theta_h": 0.0,
+      "post": "lp1.3",
+      "forecast_z": null
+    },
+    "rule_forecast[k=0.5]": {
+      "theta_c": 4.0,
+      "theta_t": 1.15,
+      "theta_h": 0.0,
+      "post": "lp1.3",
+      "forecast_z": 1.0
+    },
+    "rule_plain[k=2.0]": {
+      "theta_c": 4.0,
+      "theta_t": 1.15,
+      "theta_h": 0.0,
+      "post": "lp1.3",
+      "forecast_z": null
+    },
+    "rule_forecast[k=2.0]": {
+      "theta_c": 4.0,
+      "theta_t": 1.15,
+      "theta_h": 0.0,
+      "post": "lp1.3",
+      "forecast_z": 1.0
+    }
+  },
+  "train_baseline_success": 0.7058333333333333,
+  "table": {
+    "rule_plain[k=0.0]": {
+      "config": "rule[c=4.0,t=1.15,h=0.5,post=cheap,z=None]",
+      "train_J": 0.52710139125,
+      "train_success": 0.70375
+    },
+    "rule_forecast[k=0.0]": {
+      "config": "rule[c=4.0,t=1.15,h=0.5,post=cheap,z=1.0]",
+      "train_J": 0.522087515,
+      "train_success": 0.7041666666666667
+    },
+    "rule_plain[k=0.5]": {
+      "config": "rule[c=4.0,t=1.15,h=0.0,post=lp1.3,z=None]",
+      "train_J": 0.6791530829166667,
+      "train_success": 0.7041666666666667
+    },
+    "rule_forecast[k=0.5]": {
+      "config": "rule[c=4.0,t=1.15,h=0.0,post=lp1.3,z=1.0]",
+      "train_J": 0.6799312233333333,
+      "train_success": 0.7075
+    },
+    "rule_plain[k=2.0]": {
+      "config": "rule[c=4.0,t=1.15,h=0.0,post=lp1.3,z=None]",
+      "train_J": 1.0086321191666667,
+      "train_success": 0.7041666666666667
+    },
+    "rule_forecast[k=2.0]": {
+      "config": "rule[c=4.0,t=1.15,h=0.0,post=lp1.3,z=1.0]",
+      "train_J": 1.0084281583333334,
+      "train_success": 0.7075
+    }
+  },
+  "strongest_competitor": {
+    "0.0": "lp_mpc+giveup",
+    "0.5": "lp_mpc",
+    "2.0": "lp_mpc"
+  }
+}

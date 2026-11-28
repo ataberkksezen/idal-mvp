@@ -1,0 +1,74 @@
+[
+  {
+    "scenario": "random",
+    "method": "cdn_only",
+    "median_seconds": 1.8902,
+    "max_seconds": 2.7286,
+    "median_cost_units": 8.0,
+    "mean_cost_units": 8.0,
+    "median_wasted_mib": 0.0,
+    "deadline_passes": 0,
+    "runs": 24,
+    "all_verified": true
+  },
+  {
+    "scenario": "random",
+    "method": "hybrid_all",
+    "median_seconds": 1.0651,
+    "max_seconds": 1.9532,
+    "median_cost_units": 4.4813,
+    "mean_cost_units": 4.652,
+    "median_wasted_mib": 0.0,
+    "deadline_passes": 21,
+    "runs": 24,
+    "all_verified": true
+  },
+  {
+    "scenario": "random",
+    "method": "cheap_first",
+    "median_seconds": 2.3363,
+    "max_seconds": 14.3296,
+    "median_cost_units": 1.3969,
+    "mean_cost_units": 1.3331,
+    "median_wasted_mib": 0.0,
+    "deadline_passes": 7,
+    "runs": 24,
+    "all_verified": true
+  },
+  {
+    "scenario": "random",
+    "method": "cheap_deadline",
+    "median_seconds": 1.3973,
+    "max_seconds": 1.847,
+    "median_cost_units": 3.7125,
+    "mean_cost_units": 3.7898,
+    "median_wasted_mib": 0.0,
+    "deadline_passes": 17,
+    "runs": 24,
+    "all_verified": true
+  },
+  {
+    "scenario": "random",
+    "method": "idal_basic",
+    "median_seconds": 1.4447,
+    "max_seconds": 2.9722,
+    "median_cost_units": 3.5125,
+    "mean_cost_units": 3.3905,
+    "median_wasted_mib": 0.0,
+    "deadline_passes": 13,
+    "runs": 24,
+    "all_verified": true
+  },
+  {
+    "scenario": "random",
+    "method": "idal",
+    "median_seconds": 1.4101,
+    "max_seconds": 1.8622,
+    "median_cost_units": 3.6,
+    "mean_cost_units": 3.7574,
+    "median_wasted_mib": 0.0312,
+    "deadline_passes": 18,
+    "runs": 24,
+    "all_verified": true
+  }
+]

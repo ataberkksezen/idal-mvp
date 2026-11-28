@@ -1,0 +1,21 @@
+{
+  "split": "final",
+  "seeds": [
+    200000,
+    200999
+  ],
+  "n_traces": 1000,
+  "configs": 82,
+  "code_sha256": "81bfd3567abe19a434d91e2ce2e29e3f7304e70a10fe584dd97c3ac86473df71",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "prereg_sha256": "a0460434988bcd18ca1733f0bd47b7f4f76d8e6a9b90fc09777fea57def976bb",
+  "seconds": 64.2,
+  "log_configs": [
+    "hybrid_aware",
+    "cheap_deadline[s=1.6,d=0.1]",
+    "idal[s=1.6,d=0.1]",
+    "lp_mpc[s=1.15,d=0.3]",
+    "lp_mpc_nowcast[s=1.6,d=1.0]"
+  ]
+}

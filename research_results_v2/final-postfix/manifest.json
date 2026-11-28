@@ -1,0 +1,11 @@
+{
+  "split": "final",
+  "n_traces": 1640,
+  "configs": 92,
+  "code_sha256": "580ae8a99fc502061af043e23bf917a8d1e77fa6c5e85f881011affcf856fe94",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "prereg_sha256": "ff121c8e8bdd4ed7678e02c87f9e2479156a3fd6f9a6de9770b6dbb1fe473660",
+  "seconds": 328.3,
+  "log_configs": []
+}

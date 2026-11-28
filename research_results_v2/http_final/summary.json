@@ -1,0 +1,47 @@
+{
+  "hybrid_aware": {
+    "n": 40,
+    "http_success": 0.7,
+    "sim_success": 0.85,
+    "agreement": 0.85,
+    "http_mean_cost": 0.7058025,
+    "sim_mean_cost": 0.667305,
+    "median_time_ratio": 1.055835624809044
+  },
+  "cheap_deadline[s=1.3,d=0.1,probe]": {
+    "n": 40,
+    "http_success": 0.7,
+    "sim_success": 0.85,
+    "agreement": 0.85,
+    "http_mean_cost": 0.6851525,
+    "sim_mean_cost": 0.6212424999999999,
+    "median_time_ratio": 1.0534487906837864
+  },
+  "lp_mpc[s=1.3,d=1.0,probe]": {
+    "n": 40,
+    "http_success": 0.7,
+    "sim_success": 0.9,
+    "agreement": 0.8,
+    "http_mean_cost": 0.62724,
+    "sim_mean_cost": 0.602085,
+    "median_time_ratio": 1.0644843226188128
+  },
+  "robust_mpc[z=0.5,s=1.0]": {
+    "n": 40,
+    "http_success": 0.75,
+    "sim_success": 0.825,
+    "agreement": 0.875,
+    "http_mean_cost": 0.68025,
+    "sim_mean_cost": 0.6243425,
+    "median_time_ratio": 1.0574136008918618
+  },
+  "chance[q=0.999,s=1.6,probe]": {
+    "n": 40,
+    "http_success": 0.675,
+    "sim_success": 0.85,
+    "agreement": 0.775,
+    "http_mean_cost": 0.69065,
+    "sim_mean_cost": 0.6117275,
+    "median_time_ratio": 1.044990844886215
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "hybrid_aware": {
+    "n": 30,
+    "http_success": 0.6333333333333333,
+    "sim_success": 0.7333333333333333,
+    "agreement": 0.9,
+    "http_mean_cost": 0.66216,
+    "sim_mean_cost": 0.6418066666666667,
+    "median_time_ratio": 1.118232044198895
+  },
+  "cheap_deadline[s=1.6,d=0.1]": {
+    "n": 30,
+    "http_success": 0.6333333333333333,
+    "sim_success": 0.7,
+    "agreement": 0.9333333333333333,
+    "http_mean_cost": 0.5921133333333334,
+    "sim_mean_cost": 0.5506333333333333,
+    "median_time_ratio": 1.1255793093137987
+  },
+  "idal[s=1.6,d=0.1]": {
+    "n": 30,
+    "http_success": 0.6333333333333333,
+    "sim_success": 0.7,
+    "agreement": 0.9333333333333333,
+    "http_mean_cost": 0.5949433333333333,
+    "sim_mean_cost": 0.5532033333333334,
+    "median_time_ratio": 1.0978428351309708
+  },
+  "lp_mpc[s=1.15,d=0.3]": {
+    "n": 30,
+    "http_success": 0.6333333333333333,
+    "sim_success": 0.7666666666666667,
+    "agreement": 0.8666666666666667,
+    "http_mean_cost": 0.6457133333333334,
+    "sim_mean_cost": 0.6116833333333334,
+    "median_time_ratio": 1.144475710900474
+  }
+}

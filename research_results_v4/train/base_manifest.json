@@ -1,0 +1,9 @@
+{
+  "stage": "base",
+  "split": "train",
+  "n": 2400,
+  "code_sha256": "3472c2c6b6b88c2ac6a210a4b1d4d41433169c42bec8f0348fb80c46b99b65ba",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "seconds": 298.2
+}

@@ -1,0 +1,417 @@
+{
+  "selected_on": "train",
+  "baseline": "hybrid_aware",
+  "baseline_success": 0.6717105263157894,
+  "baseline_cost": 0.6716680335526316,
+  "targets": {
+    "0.00": 0.6717105263157894,
+    "0.02": 0.6517105263157894,
+    "0.05": 0.6217105263157894
+  },
+  "selection": {
+    "0.00": {
+      "cdn_only": null,
+      "chance": null,
+      "cheap_deadline": "cheap_deadline[s=1.3,d=0.1,probe]",
+      "cheap_first": null,
+      "hybrid_all": null,
+      "hybrid_aware": "hybrid_aware[conn1]",
+      "idal": null,
+      "idal_basic": null,
+      "lp_mpc": "lp_mpc[s=1.3,d=1.0,probe]",
+      "lp_mpc_nowcast": "lp_mpc_nowcast[s=1.6,d=1.0]",
+      "mpc_holt": null,
+      "robust_mpc": "robust_mpc[z=0.5,s=1.0]",
+      "_best_deployable": "lp_mpc[s=1.3,d=1.0,probe]"
+    },
+    "0.02": {
+      "cdn_only": null,
+      "chance": "chance[q=0.99,s=1.3,probe]",
+      "cheap_deadline": "cheap_deadline[s=1.3,d=0.3]",
+      "cheap_first": null,
+      "hybrid_all": null,
+      "hybrid_aware": "hybrid_aware[conn1]",
+      "idal": "idal[s=1.3,d=0.3]",
+      "idal_basic": null,
+      "lp_mpc": "lp_mpc[s=1.3,d=1.0]",
+      "lp_mpc_nowcast": "lp_mpc_nowcast[s=1.3,d=1.0]",
+      "mpc_holt": "mpc_holt[s=1.3]",
+      "robust_mpc": "robust_mpc[z=0.5,s=1.0]",
+      "_best_deployable": "lp_mpc[s=1.3,d=1.0]"
+    },
+    "0.05": {
+      "cdn_only": null,
+      "chance": "chance[q=0.99]",
+      "cheap_deadline": "cheap_deadline[s=1.0,d=0.3]",
+      "cheap_first": null,
+      "hybrid_all": null,
+      "hybrid_aware": "hybrid_aware[conn1]",
+      "idal": "idal[s=1.0,d=0.3]",
+      "idal_basic": null,
+      "lp_mpc": "lp_mpc[s=1.3,d=1.0,conn1]",
+      "lp_mpc_nowcast": "lp_mpc_nowcast[s=1.0,d=1.0]",
+      "mpc_holt": "mpc_holt[s=1.0]",
+      "robust_mpc": "robust_mpc[z=0.5,s=1.0]",
+      "_best_deployable": "lp_mpc[s=1.3,d=1.0,conn1]"
+    }
+  },
+  "strongest_conventional": {
+    "0.00": "cheap_deadline[s=1.3,d=0.1,probe]",
+    "0.02": "cheap_deadline[s=1.3,d=0.3]",
+    "0.05": "cheap_deadline[s=1.0,d=0.3]"
+  },
+  "train_stats": {
+    "cdn_only": {
+      "success": 0.4961,
+      "cost": 1.0015
+    },
+    "chance[q=0.8,probe]": {
+      "success": 0.5961,
+      "cost": 0.5592
+    },
+    "chance[q=0.8]": {
+      "success": 0.5618,
+      "cost": 0.5365
+    },
+    "chance[q=0.9,probe]": {
+      "success": 0.6138,
+      "cost": 0.5636
+    },
+    "chance[q=0.95,probe]": {
+      "success": 0.6283,
+      "cost": 0.57
+    },
+    "chance[q=0.95]": {
+      "success": 0.6092,
+      "cost": 0.5564
+    },
+    "chance[q=0.99,probe]": {
+      "success": 0.6362,
+      "cost": 0.5776
+    },
+    "chance[q=0.99,s=1.3,probe]": {
+      "success": 0.6658,
+      "cost": 0.5902
+    },
+    "chance[q=0.999,s=1.0,probe]": {
+      "success": 0.6362,
+      "cost": 0.5776
+    },
+    "chance[q=0.999,s=1.3,probe]": {
+      "success": 0.6658,
+      "cost": 0.5902
+    },
+    "chance[q=0.999,s=1.6,probe]": {
+      "success": 0.6704,
+      "cost": 0.601
+    },
+    "chance[q=0.99]": {
+      "success": 0.6289,
+      "cost": 0.5695
+    },
+    "chance[q=0.9]": {
+      "success": 0.5855,
+      "cost": 0.5441
+    },
+    "cheap_deadline[s=1.0,d=0.1]": {
+      "success": 0.6447,
+      "cost": 0.5833
+    },
+    "cheap_deadline[s=1.0,d=0.3]": {
+      "success": 0.6309,
+      "cost": 0.5761
+    },
+    "cheap_deadline[s=1.0,d=1.0]": {
+      "success": 0.6211,
+      "cost": 0.5719
+    },
+    "cheap_deadline[s=1.3,d=0.1,probe]": {
+      "success": 0.6724,
+      "cost": 0.6117
+    },
+    "cheap_deadline[s=1.3,d=0.1]": {
+      "success": 0.6645,
+      "cost": 0.5974
+    },
+    "cheap_deadline[s=1.3,d=0.3,probe]": {
+      "success": 0.6678,
+      "cost": 0.6063
+    },
+    "cheap_deadline[s=1.3,d=0.3]": {
+      "success": 0.6566,
+      "cost": 0.5895
+    },
+    "cheap_deadline[s=1.3,d=1.0]": {
+      "success": 0.6434,
+      "cost": 0.5836
+    },
+    "cheap_deadline[s=1.6,d=0.1,probe]": {
+      "success": 0.6717,
+      "cost": 0.6204
+    },
+    "cheap_deadline[s=1.6,d=0.1]": {
+      "success": 0.6697,
+      "cost": 0.6072
+    },
+    "cheap_deadline[s=1.6,d=0.3,probe]": {
+      "success": 0.6684,
+      "cost": 0.6145
+    },
+    "cheap_deadline[s=1.6,d=0.3]": {
+      "success": 0.6605,
+      "cost": 0.5996
+    },
+    "cheap_deadline[s=1.6,d=1.0]": {
+      "success": 0.6474,
+      "cost": 0.5937
+    },
+    "cheap_deadline[s=2.2,d=0.1]": {
+      "success": 0.6645,
+      "cost": 0.6213
+    },
+    "cheap_deadline[s=2.2,d=0.3]": {
+      "success": 0.6612,
+      "cost": 0.6135
+    },
+    "cheap_deadline[s=2.2,d=1.0]": {
+      "success": 0.6546,
+      "cost": 0.6066
+    },
+    "cheap_first": {
+      "success": 0.3671,
+      "cost": 0.3082
+    },
+    "hybrid_all": {
+      "success": 0.55,
+      "cost": 0.5693
+    },
+    "hybrid_aware": {
+      "success": 0.6717,
+      "cost": 0.6717
+    },
+    "hybrid_aware[conn1]": {
+      "success": 0.673,
+      "cost": 0.6643
+    },
+    "idal[s=1.0,d=0.1]": {
+      "success": 0.6487,
+      "cost": 0.5834
+    },
+    "idal[s=1.0,d=0.3]": {
+      "success": 0.6329,
+      "cost": 0.5761
+    },
+    "idal[s=1.0,d=1.0]": {
+      "success": 0.6197,
+      "cost": 0.5723
+    },
+    "idal[s=1.3,d=0.1]": {
+      "success": 0.6632,
+      "cost": 0.5956
+    },
+    "idal[s=1.3,d=0.3]": {
+      "success": 0.6605,
+      "cost": 0.5895
+    },
+    "idal[s=1.3,d=1.0]": {
+      "success": 0.6487,
+      "cost": 0.584
+    },
+    "idal[s=1.6,d=0.1]": {
+      "success": 0.6711,
+      "cost": 0.6057
+    },
+    "idal[s=1.6,d=0.3]": {
+      "success": 0.6632,
+      "cost": 0.5989
+    },
+    "idal[s=1.6,d=1.0]": {
+      "success": 0.6559,
+      "cost": 0.5939
+    },
+    "idal[s=2.2,d=0.1]": {
+      "success": 0.6645,
+      "cost": 0.6217
+    },
+    "idal[s=2.2,d=0.3]": {
+      "success": 0.6618,
+      "cost": 0.6139
+    },
+    "idal[s=2.2,d=1.0]": {
+      "success": 0.6566,
+      "cost": 0.6077
+    },
+    "idal_basic[s=1.0]": {
+      "success": 0.3934,
+      "cost": 0.4351
+    },
+    "idal_basic[s=1.3]": {
+      "success": 0.4329,
+      "cost": 0.4448
+    },
+    "idal_basic[s=1.6]": {
+      "success": 0.4526,
+      "cost": 0.454
+    },
+    "lp_mpc[s=1.0,d=0.1]": {
+      "success": 0.6684,
+      "cost": 0.6658
+    },
+    "lp_mpc[s=1.0,d=0.3,probe]": {
+      "success": 0.6737,
+      "cost": 0.6401
+    },
+    "lp_mpc[s=1.0,d=0.3]": {
+      "success": 0.6711,
+      "cost": 0.6301
+    },
+    "lp_mpc[s=1.0,d=1.0,probe]": {
+      "success": 0.6572,
+      "cost": 0.5866
+    },
+    "lp_mpc[s=1.0,d=1.0]": {
+      "success": 0.6349,
+      "cost": 0.5666
+    },
+    "lp_mpc[s=1.3,d=0.1]": {
+      "success": 0.6757,
+      "cost": 0.6687
+    },
+    "lp_mpc[s=1.3,d=0.3,probe]": {
+      "success": 0.6757,
+      "cost": 0.6489
+    },
+    "lp_mpc[s=1.3,d=0.3]": {
+      "success": 0.6763,
+      "cost": 0.6406
+    },
+    "lp_mpc[s=1.3,d=1.0,conn1]": {
+      "success": 0.6487,
+      "cost": 0.5621
+    },
+    "lp_mpc[s=1.3,d=1.0,probe]": {
+      "success": 0.6737,
+      "cost": 0.5967
+    },
+    "lp_mpc[s=1.3,d=1.0]": {
+      "success": 0.6566,
+      "cost": 0.5808
+    },
+    "lp_mpc[s=1.6,d=0.1]": {
+      "success": 0.6743,
+      "cost": 0.6698
+    },
+    "lp_mpc[s=1.6,d=0.3,probe]": {
+      "success": 0.6743,
+      "cost": 0.6547
+    },
+    "lp_mpc[s=1.6,d=0.3]": {
+      "success": 0.677,
+      "cost": 0.6488
+    },
+    "lp_mpc[s=1.6,d=1.0,probe]": {
+      "success": 0.6724,
+      "cost": 0.6064
+    },
+    "lp_mpc[s=1.6,d=1.0]": {
+      "success": 0.6599,
+      "cost": 0.592
+    },
+    "lp_mpc[s=2.2,d=0.1]": {
+      "success": 0.6638,
+      "cost": 0.6686
+    },
+    "lp_mpc[s=2.2,d=0.3]": {
+      "success": 0.6638,
+      "cost": 0.655
+    },
+    "lp_mpc[s=2.2,d=1.0]": {
+      "success": 0.6586,
+      "cost": 0.6069
+    },
+    "lp_mpc_nowcast[s=1.0,d=0.3]": {
+      "success": 0.6934,
+      "cost": 0.6209
+    },
+    "lp_mpc_nowcast[s=1.0,d=1.0]": {
+      "success": 0.6243,
+      "cost": 0.564
+    },
+    "lp_mpc_nowcast[s=1.3,d=0.3]": {
+      "success": 0.6974,
+      "cost": 0.6368
+    },
+    "lp_mpc_nowcast[s=1.3,d=1.0]": {
+      "success": 0.6612,
+      "cost": 0.5754
+    },
+    "lp_mpc_nowcast[s=1.6,d=0.3]": {
+      "success": 0.6954,
+      "cost": 0.6453
+    },
+    "lp_mpc_nowcast[s=1.6,d=1.0]": {
+      "success": 0.6842,
+      "cost": 0.5858
+    },
+    "mpc_holt[s=1.0]": {
+      "success": 0.6309,
+      "cost": 0.58
+    },
+    "mpc_holt[s=1.3]": {
+      "success": 0.652,
+      "cost": 0.5944
+    },
+    "mpc_holt[s=1.6]": {
+      "success": 0.6533,
+      "cost": 0.6045
+    },
+    "robust_mpc[z=0.5,s=1.0,probe]": {
+      "success": 0.698,
+      "cost": 0.6288
+    },
+    "robust_mpc[z=0.5,s=1.0]": {
+      "success": 0.6914,
+      "cost": 0.614
+    },
+    "robust_mpc[z=0.5,s=1.3,probe]": {
+      "success": 0.6954,
+      "cost": 0.641
+    },
+    "robust_mpc[z=0.5,s=1.3]": {
+      "success": 0.6941,
+      "cost": 0.6287
+    },
+    "robust_mpc[z=1.0,s=1.0,probe]": {
+      "success": 0.7,
+      "cost": 0.6369
+    },
+    "robust_mpc[z=1.0,s=1.0]": {
+      "success": 0.6967,
+      "cost": 0.6247
+    },
+    "robust_mpc[z=1.0,s=1.3,probe]": {
+      "success": 0.6967,
+      "cost": 0.6498
+    },
+    "robust_mpc[z=1.0,s=1.3]": {
+      "success": 0.6987,
+      "cost": 0.6392
+    },
+    "robust_mpc[z=2.0,s=1.0,probe]": {
+      "success": 0.7,
+      "cost": 0.6598
+    },
+    "robust_mpc[z=2.0,s=1.0]": {
+      "success": 0.6993,
+      "cost": 0.6494
+    },
+    "robust_mpc[z=2.0,s=1.3,probe]": {
+      "success": 0.6967,
+      "cost": 0.6691
+    },
+    "robust_mpc[z=2.0,s=1.3]": {
+      "success": 0.6941,
+      "cost": 0.6623
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "scenario": "random",
+    "method": "hybrid_all",
+    "median_seconds": 0.9626,
+    "max_seconds": 2.4978,
+    "median_cost_units": 4.4563,
+    "mean_cost_units": 4.3812,
+    "median_wasted_mib": 0.0,
+    "deadline_passes": 11,
+    "runs": 12,
+    "all_verified": true
+  }
+]
