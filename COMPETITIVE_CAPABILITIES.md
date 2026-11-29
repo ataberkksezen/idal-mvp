@@ -10,7 +10,8 @@ Status: Phase 1 deliverable of the network-wide program (branch `network-wide-v6
   - Microsoft eCDN technical overview and "Set up peering groups"
   - IETF RFC 10069, Multipath QUIC (Proposed Standard, November 2026)
   - BitTorrent BEP 19 (WebSeed)
-- **From the published literature and public product descriptions, not re-checked this session:** everything else. The web search tool failed during this session, so these entries rely on well-known papers and specifications, cited by name. A claim in this group that a reviewer finds stale should be corrected before Phase 6 baselines are frozen.
+- **Bibliographic and product facts checked on 2026-11-29:** every citation and product named in the notes below. Sources: Crossref metadata, USENIX, the RFC Editor, arXiv and vendor pages (see "Verification log"). Two citations were corrected.
+- **Not checked against sources:** characterisations of each system's capabilities beyond what the cited sources state. In particular, the matrix cells for non-Microsoft systems summarise the cited designs from the papers' known content. They were not re-read page by page.
 - **Not done:** no paid API was used, no vendor was contacted, and nothing was purchased.
 
 ## Capability dimensions
@@ -70,25 +71,25 @@ Legend: **Yes** = documented, built-in capability. **Partial** = limited, rule-b
 
 **Microsoft Connected Cache (verified).** Software-only pull-through cache for Microsoft content. Enterprise/education version on Windows (WSL) or Ubuntu hosts, managed in Azure. The ISP version is in public preview, with Microsoft routing consumer devices to the cache. Sized for branch offices (tens of devices) up to large sites (thousands).
 
-**Microsoft eCDN (verified).** WebRTC peer mesh for HLS/DASH on top of any HTTP CDN. The client SDK decides per resource, from real-time measurements, whether to fetch from P2P, HTTP or both concurrently. Manifests, DRM licences and keys always come from HTTP, which keeps the provider's authorization intact. Peering groups are defined by subnet mappings, with a "leech" consume-only mode. eCDN is the closest existing product to "buffer-aware peer-assisted streaming" and must be the template for that baseline. (Lineage: built on Peer5, acquired by Microsoft in 2021; not re-checked this session.)
+**Microsoft eCDN (verified).** WebRTC peer mesh for HLS/DASH on top of any HTTP CDN. The client SDK decides per resource, from real-time measurements, whether to fetch from P2P, HTTP or both concurrently. Manifests, DRM licences and keys always come from HTTP, which keeps the provider's authorization intact. Peering groups are defined by subnet mappings, with a "leech" consume-only mode. eCDN is the closest existing product to "buffer-aware peer-assisted streaming" and must be the template for that baseline. (Lineage: built on Peer5, which Microsoft acquired in August 2021 to extend Teams live streaming; Microsoft Teams blog and Times of Israel, 2021-08-11.)
 
-**Peer-assisted CDNs (literature).** Akamai NetSession (Zhao et al., IMC 2013) measured peer-assisted delivery at scale; Peer5, Streamroot (acquired by CenturyLink/Lumen) and SwarmCloud-type SDKs sell video offload. Phase 6 work already priced SwarmCloud at $0.09–0.41 per P2P TB (`research/population.py`, PRICE_SOURCES).
+**Peer-assisted CDNs (citations checked).** Akamai NetSession (Zhao et al., IMC 2013) measured peer-assisted delivery at scale; Peer5 (now Microsoft eCDN), Streamroot (acquired by CenturyLink in 2019) and SwarmCloud-type SDKs sell video offload. Phase 6 work already priced SwarmCloud at $0.09–0.41 per P2P TB (`research/population.py`, PRICE_SOURCES).
 
-**Multi-CDN orchestration (literature).** Content multihoming with cost/performance optimisation (Liu et al., SIGCOMM 2012); Conviva C3 control plane with global view and local decisions (Ganjam et al., NSDI 2015); VDX brokered CDN marketplace (Mukerjee et al., SIGCOMM 2017). These already implement "centralised view, decentralised data path" and cost-aware source choice across providers. They do not use peers or household caches.
+**Multi-CDN orchestration (citations checked).** Content multihoming with cost/performance optimisation (Liu et al., SIGCOMM 2012); Conviva C3 control plane with global view and local decisions (Ganjam et al., NSDI 2015); VDX brokered CDN marketplace (Mukerjee et al., "Redesigning CDN-Broker Interactions for Improved Content Delivery", CoNEXT 2017). These already implement "centralised view, decentralised data path" and cost-aware source choice across providers. They do not use peers or household caches.
 
 **BitTorrent + web seeds (verified BEP 19).** HTTP/FTP servers act as permanently unchoked seeds, so a client mixes mirrors and peers with per-piece hash verification. Strong integrity and source-agnosticism; no cost or deadline model.
 
-**ICN / NDN (literature).** CCN (Jacobson et al., CoNEXT 2009), NDN (Zhang et al., CCR 2014). Name-based retrieval with caching at every forwarder and adaptive forwarding strategies. These give content-level reuse "for free" inside the network but need network-layer deployment that does not exist on commodity paths. An overlay (application-level) version of the same idea is what DO, eCDN and IPFS already are.
+**ICN / NDN (citations checked).** CCN (Jacobson et al., CoNEXT 2009), NDN (Zhang et al., CCR 2014). Name-based retrieval with caching at every forwarder and adaptive forwarding strategies. These give content-level reuse "for free" inside the network but need network-layer deployment that does not exist on commodity paths. An overlay (application-level) version of the same idea is what DO, eCDN and IPFS already are.
 
-**Cooperative edge caching (literature).** FemtoCaching (Golrezaei et al., 2013), distributed caching for CDNs (Borst, Gupta, Walid, INFOCOM 2010), coded caching (Maddah-Ali & Niesen, 2014). Placement theory with known demand; coded caching shows multicast gains that require a shared broadcast medium IDAL does not have.
+**Cooperative edge caching (citations checked).** FemtoCaching (Golrezaei et al., INFOCOM 2012; journal version Shanmugam, Golrezaei et al., IEEE Trans. Information Theory 2013), distributed caching for CDNs (Borst, Gupta, Walid, INFOCOM 2010), coded caching (Maddah-Ali & Niesen, "Fundamental limits of caching", ISIT 2013). Placement theory with known demand; coded caching shows multicast gains that require a shared broadcast medium IDAL does not have.
 
-**Joint caching and routing (literature).** Dehghan et al. (INFOCOM 2015) show joint optimal routing and caching is NP-hard in general; Ioannidis & Yeh (ICN 2017 / JSAC 2018) give distributed algorithms with approximation guarantees. This is the theoretical template for the Phase 3 coordinator and the Phase 8 bounds. Novelty from "joint caching and routing" alone is therefore not available.
+**Joint caching and routing (citations checked).** Dehghan et al. (INFOCOM 2015) show joint optimal routing and caching is NP-hard in general; Ioannidis & Yeh (ICN 2017 / JSAC 2018) give distributed algorithms with approximation guarantees. This is the theoretical template for the Phase 3 coordinator and the Phase 8 bounds. Novelty from "joint caching and routing" alone is therefore not available.
 
 **MPTCP / MPQUIC (verified RFC 10069).** RFC 10069 standardises path management for one QUIC connection and explicitly leaves address discovery and scheduling to implementations. Multipath transports aggregate interfaces to one server; they do not select among different content sources, and coupled congestion control already addresses shared bottlenecks.
 
-**Content-addressed distribution (literature/product).** IPFS/Bitswap (Benet, 2014), Uber Kraken and Dragonfly for container images, and chunk-deduplicated model/dataset stores. Relevant to AI model and large-object workloads: version-to-version chunk dedup can cut bytes far more than scheduling does. Any IDAL large-object result must be compared against chunk-level dedup, not just against whole-file transfer.
+**Content-addressed distribution (citations and products checked).** IPFS/Bitswap (Benet, arXiv:1407.3561, 2014), Uber Kraken and Dragonfly for container images, and chunk-deduplicated model/dataset stores. Relevant to AI model and large-object workloads: version-to-version chunk dedup can cut bytes far more than scheduling does. Any IDAL large-object result must be compared against chunk-level dedup, not just against whole-file transfer.
 
-**Network-wide TE (literature).** B4 and SWAN (SIGCOMM 2013) central TE; Tempus (SIGCOMM 2014) and Amoeba (EuroSys 2015) deadline-aware bulk transfer scheduling; Pretium (SIGCOMM 2016) price-aware; NetStitcher (SIGCOMM 2011) store-and-forward through idle capacity. These are the precedent for "postpone nonurgent transfers within service constraints" and for minimum-cost flow over a time-expanded network. They work inside one operator's WAN, where the operator controls every link.
+**Network-wide TE (citations checked).** B4 and SWAN (SIGCOMM 2013) central TE; Tempus (SIGCOMM 2014) and Amoeba (EuroSys 2015) deadline-aware bulk transfer scheduling; Pretium (SIGCOMM 2016) price-aware; NetStitcher (SIGCOMM 2011) store-and-forward through idle capacity. These are the precedent for "postpone nonurgent transfers within service constraints" and for minimum-cost flow over a time-expanded network. They work inside one operator's WAN, where the operator controls every link.
 
 **Other systems with equivalent capabilities (added; must be considered as baselines).** Apple Content Caching (macOS caches Apple software and iCloud content for the LAN), Steam local network game transfers and LanCache-style game caches, and ISP cache programmes (Netflix Open Connect, Google Global Cache, Akamai embedded). Each delivers cross-device reuse and caching for one vendor's content.
 
@@ -132,3 +133,34 @@ Each gap below is stated with the evidence that it is a gap, the reason it may n
 ## Prior result that bounds expectations
 
 Phase 6 (`research_results_phase6/beachhead.md`) found that in every priced segment, a simple alternative (budget CDN, zero-egress storage, public model hosting, commercial P2P SDK) was cheaper than IDAL could save. The network-wide program must beat those simple alternatives on the same footing, not only conventional schedulers.
+
+## Verification log (2026-11-29)
+
+The web search tool failed in both sessions (model error), so the facts were checked in the built-in browser against primary sources. dblp was not used: it sits behind a bot-check page.
+
+| claim | result | source |
+|---|---|---|
+| Microsoft acquired Peer5 (eCDN lineage) | confirmed, August 2021 | Microsoft Teams blog; Times of Israel, 2021-08-11 |
+| CenturyLink acquired Streamroot | confirmed, 2019 | CenturyLink investor relations / PR Newswire |
+| Zhao et al., Akamai NetSession | confirmed, IMC 2013 | Crossref |
+| Liu, Wang, Yang, content multihoming | confirmed, SIGCOMM 2012 | Crossref |
+| Ganjam et al., C3 | confirmed, NSDI 2015 | USENIX |
+| Mukerjee et al., VDX | **corrected:** CoNEXT 2017, not SIGCOMM 2017 | Crossref |
+| Jacobson et al., CCN | confirmed, CoNEXT 2009 | Crossref |
+| Zhang et al., NDN | confirmed, CCR 2014 | Crossref |
+| FemtoCaching | **corrected:** Golrezaei et al., INFOCOM 2012; journal version first-authored by Shanmugam, IEEE Trans. IT 2013 | Crossref |
+| Maddah-Ali & Niesen, coded caching | conference version ISIT 2013 (cited as such) | Crossref |
+| Borst, Gupta, Walid | confirmed, INFOCOM 2010 | Crossref |
+| Dehghan et al. | confirmed, INFOCOM 2015 (journal: ToN 2017) | Crossref |
+| Ioannidis & Yeh | confirmed, ICN 2017; JSAC 2018 | Crossref |
+| B4 (Jain et al.), SWAN (Hong et al.) | confirmed, SIGCOMM 2013 | Crossref |
+| Tempus (Kandula et al.) | confirmed, SIGCOMM 2014 | Crossref |
+| Amoeba (Zhang et al.) | confirmed, EuroSys 2015 | Crossref |
+| Pretium (Jalaparti et al.) | confirmed, SIGCOMM 2016 | Crossref |
+| NetStitcher (Laoutaris et al.) | confirmed, SIGCOMM 2011 | Crossref |
+| RFC 8684 (MPTCP), RFC 6356 (coupled congestion control) | confirmed | RFC Editor |
+| IPFS (Benet) | confirmed, arXiv:1407.3561 (2014) | arXiv |
+| Uber Kraken, CNCF Dragonfly | confirmed: P2P container-image distribution projects | GitHub, CNCF |
+| Apple content caching | confirmed: caches Apple software updates and apps, and iCloud content | Apple Support |
+| Steam Local Network Game Transfers | confirmed (beta from February 2023) | Steam Support FAQ; press coverage |
+| Netflix Open Connect, Google Global Cache, LanCache | confirmed to exist as described (ISP and LAN caches) | vendor/project pages |
