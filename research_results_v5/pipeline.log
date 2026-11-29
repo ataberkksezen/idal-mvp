@@ -1,3 +1,7 @@
 2026-11-28 16:33:24  pipeline start (resumes from checkpoints)
 dev: 0 jobs already checkpointed, 576 to run
 25/576 jobs 534s
+50/576 jobs 2569s
+75/576 jobs 2993s
+100/576 jobs 3217s
+125/576 jobs 3966s
