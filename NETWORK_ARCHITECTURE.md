@@ -29,6 +29,55 @@ The new simulator is **flow-level with a chunk-level calibration**:
   - Before any experiment, run 50 small instances (10 users, one household link) both ways: flow-level, and chunk-level with `sim.py` per transfer and the link shares imposed.
   - Pass if median per-transfer completion-time error is ≤ 10% and total cost error is ≤ 3%.
   - If it fails, fix the model, or limit all claims to sizes where chunk-level simulation is affordable. Either way, the outcome is reported.
+- **First gate result (2026-11-29, `research_results_v6/calibration/calibration.json`): FAIL.**
+  - Run: `python -m research.netsim.calibrate 50`, on 50 `v6cal` traces with LP-MPC in both simulators.
+  - Fluid LP-MPC cost is 27% lower than chunk LP-MPC. Median completion-time error is 15%, against the 10% limit, and the deadline outcome agrees on 84% of traces.
+  - During diagnosis, two fluid-model defects and one harness bug were fixed:
+    - holder-pattern bookkeeping for partial sources;
+    - a request-pipelining efficiency factor;
+    - a source-name collision in the calibration harness.
+  - The remaining error was separated by running identical trivial policies in both simulators:
+    - single CDN source: 3.8% median time error, −0.6% cost;
+    - all sources in parallel: 22% early finish (median), −1.4% cost. The fluid model has no last-chunk stragglers, which dominate these 2–32 MiB downloads.
+  - The 27% cost gap is therefore mostly a planner difference: the fluid planner buys less CDN than chunk LP-MPC (185 vs 271 MiB over the 50 traces). It is not mostly a network-model error.
+  - Until the gate passes, `lpmpc_indep` in this simulator must not be described as identical to iteration 4–5 LP-MPC.
+  - The `v6cal` seeds have now been used for diagnosis. Any re-run of the gate uses a new seed string (`v6cal2`).
+- **Fixes after the first result (tuned on `v6cal` only):**
+  - **LP-MPC ports:** the fluid planner is now a port of `policies.LpMpc` (`planner='lpmpc'`) and of v5 `ReceiverAwareLpMpc` (`'lpmpc_rx'`, used by `lpmpc_indep`). The port covers:
+    - the exact pattern LP (HiGHS);
+    - the cheapest-holder rule;
+    - a work-conserving fallback when the plan is infeasible;
+    - straggler-capped planning estimates;
+    - estimate updates per completed piece, with request latency counted;
+    - blocked sources excluded from the plan for 0.4 s after a failure (this was the largest single cause of the cost gap).
+  - **Reservation-based transfer model:**
+    - pieces are reserved at request time (concurrency × piece, plus the slot's expected pieces) and credited on completion;
+    - timeouts, outages and loss-burst resets waste in-flight bytes and return the pieces to the pool;
+    - endgame duplicates race the straggler;
+    - pieces are requested in the policy's price order.
+  - **Allocation bug:** infinite-capacity links counted as saturated, which froze every flow at the smallest cap.
+  - **Timeouts:** the multi-user world uses stall timeouts (no progress for the timeout period). Completion timeouts (`sim.py` semantics) livelocked large pieces on congested household links. Calibration keeps completion timeouts.
+- **Gate on fresh `v6cal2` (2026-11-29, `research_results_v6/calibration/calibration_v6cal2.json`): FAIL on the pre-defined small-file gate.**
+
+  | check (v6cal2) | median time error | total cost error | within 10% / 3%? |
+  |---|---|---|---|
+  | LP-MPC, 2–32 MiB (the gate) | 19.2% | −10.3% | no |
+  | single CDN, 2–32 MiB | 2.5% | 0.0% | yes |
+  | all sources in parallel, 2–32 MiB | 26.7% | −5.0% | no |
+  | LP-MPC, 256 MiB (diagnostic) | 4.2% | −3.7% | time yes, cost no (by 0.7 pp) |
+  | all sources in parallel, 256 MiB (diagnostic) | 2.0% | −1.0% | yes |
+
+  - **Reading:** the flow-level model matches the chunk simulator closely for large transfers, which is the size range of every v6 workload except sync and small files. It does not match for 2–32 MiB downloads lasting 0.3–5 s, where single 0.25 MiB chunk events dominate.
+  - **Residual bias:** at 256 MiB the fluid LP-MPC is still 3.7% cheaper than the chunk LP-MPC. Any IDAL-vs-baseline saving below about 4% is inside the simulator's own bias for LP-MPC-based arms.
+  - **Status:** the gate as defined has not passed. Using the 256 MiB check as the gate instead would be a change made after seeing results, and it is the user's decision.
+- **Decision (user, 2026-11-29): the 256 MiB check replaces the small-file gate.**
+  - **Logged as post hoc:** the change was made after the `v6cal2` results were seen. It is recorded in `PREREGISTRATION_V6.md` §8.
+  - **Outcome under the adopted gate:**
+    - the network model passes (single source and all-parallel);
+    - LP-MPC passes on time (4.2%) but misses on cost by 0.7 pp (−3.7% against the 3% limit).
+    - After the planning LP solver was replaced by an exact greedy (equal cost per plan; ties among sources split differently), the same `v6cal2` check gives 3.9% time and −3.3% cost. This is the code the experiments run. `linprog` and greedy results are both in `research_results_v6/calibration/`.
+  - **Stated bias:** the fluid LP-MPC is ~4% cheaper than the chunk LP-MPC. For every comparison between an LP-MPC-based arm (`lpmpc_indep`, `idal_joint`, ablation arms A–G) and a non-LP-MPC arm, the report states this bias next to the saving. Savings whose CI lower bound is below 4% are reported as within simulator bias.
+  - **Out of scope:** results for small transfers (sync, small files) are not covered by the calibration. They are reported separately and not used for claims.
 
 ### 2.2 Topology
 
@@ -261,9 +310,21 @@ Incremental contributions are reported in two ways. One is in the A→G order. T
 - **Statistics:** paired cluster bootstrap over workloads (2,000 resamples), ratio-of-sums statistics, two-sided 95% CIs. No multiple-comparison correction on the single primary contrast; Holm correction on the secondary contrasts.
 - **Charts:** scalability (solve time, control bytes, saving vs users) and cost–service Pareto frontiers. SVG if no plotting library is approved.
 
-## 10. Questions for review
+## 10. Review decisions (user, 2026-11-28)
 
-1. **Solver dependency.** Install SciPy (HiGHS) for the coordinator, oracle and bounds, and matplotlib for charts? Both are free, but installing them downloads packages. Alternatively, stay stdlib, which limits the oracle to tiny instances.
-2. **Flow-level simulation.** Accept flow-level simulation with the §2.1 calibration gate, instead of chunk-level for every transfer?
-3. **Compute budget.** At 8 cores, a 1,000-user, 6-hour workload is estimated at 5–20 min per arm. Dev is about 16 workloads × 9 arms × 3 sizes plus 32 Shapley runs. A rough total is 1–3 days of compute for dev plus final, to be measured during the first dev run. Is that acceptable?
-4. **Phase 6 gap.** Phase 6 found that simple alternatives (budget CDN, zero-egress storage, public hosting) beat IDAL's savings in every priced segment. Include those as cost-only reference arms here too?
+1. **Solver dependency: approved.** SciPy 1.18.1 (HiGHS LP/MILP) and matplotlib 3.11.2 are installed. They are used only in `research/netsim/` (coordinator, oracle, bounds, charts). The SDK stays standard library only.
+2. **Flow-level simulation: approved,** subject to the §2.1 calibration gate.
+3. **Compute budget: 1–3 days rejected.** The machine cannot be promised continuous connectivity or uptime for that long. The constraints that follow:
+   - **No network access:** experiment runs need none.
+   - **Resumable jobs:** every run is a checkpointed job (one workload × one arm × one user count), appended to a `jobs.jsonl`, as in `research/stream5_pipeline.py`.
+   - **Sleep and restart:** a sleep pauses the process and a restart resumes from the last checkpoint. No result depends on wall-clock continuity: compute-time metrics are CPU time per job, not elapsed time.
+   - **Budget:** dev plus final must fit in about 8 h of compute on this machine (8 cores, shared with the iteration-5 pipeline while that runs).
+   - **Reductions to fit the budget,** applied in this order and before any final workload is generated:
+     1. shorter workload horizon (6 h, then 3 h, then 2 h)
+     2. Shapley runs on dev only (A→G ladder on final)
+     3. fewer 100-user workloads
+     4. final at 3 workloads per family (minimum)
+
+     Each reduction is logged in `PREREGISTRATION_V6.md` §8.
+   - **Measured, not guessed:** the per-job runtime is measured on calibration and dev jobs before the final size is fixed.
+4. **Simple-alternative reference arms: approved.** The Phase 6 simple alternatives become cost-only reference arms: budget CDN at volume price, zero-egress storage served direct, and public model hosting for the AI-model family. They change prices, not architecture, so they are not candidates for "strongest conventional" (§6). They are reported next to every result, including `idal_joint` under the same prices, so a reader can see whether switching provider beats switching delivery system.

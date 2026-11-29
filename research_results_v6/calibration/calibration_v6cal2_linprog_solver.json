@@ -1,0 +1,546 @@
+{
+ "summary": {
+  "n": 50,
+  "both_finished": 50,
+  "median_time_err": 0.19178921848351027,
+  "p90_time_err": 0.9548276559833891,
+  "total_cost_err": 0.10336035303894889,
+  "signed_cost": -0.10336035303894886,
+  "met_agree": 0.72,
+  "gate_pass": false
+ },
+ "network_model": {
+  "cdn_only": {
+   "n": 50,
+   "median_time_err": 0.025151774968713222,
+   "median_signed": 0.0203531613742167,
+   "p90_time_err": 0.09985557970978527,
+   "total_cost_err": 1.3480281993327736e-05
+  },
+  "hybrid_all": {
+   "n": 50,
+   "median_time_err": 0.2673732315908529,
+   "median_signed": 0.2673732315908529,
+   "p90_time_err": 1.003873325849791,
+   "total_cost_err": -0.04976545039213798
+  }
+ },
+ "large": {
+  "lpmpc": {
+   "n": 20,
+   "median_time_err": 0.041633638683561035,
+   "median_signed": 0.011989510516693178,
+   "p90_time_err": 0.23039798430647077,
+   "total_cost_err": -0.037407540308933784
+  },
+  "hybrid_all": {
+   "n": 19,
+   "median_time_err": 0.019964300344033296,
+   "median_signed": -0.004878335660072756,
+   "p90_time_err": 0.26476805230395895,
+   "total_cost_err": -0.010261176552141427
+  }
+ },
+ "rows": [
+  {
+   "i": 0,
+   "family": "stable",
+   "chunk_s": 0.5010253606162911,
+   "fluid_s": 0.9500000000000001,
+   "chunk_cost": 1.2441094572398779,
+   "fluid_cost": 0.8895195713167701,
+   "chunk_met": false,
+   "fluid_met": false
+  },
+  {
+   "i": 1,
+   "family": "cdn_sudden_congestion",
+   "chunk_s": 5.7657576642165855,
+   "fluid_s": 5.95,
+   "chunk_cost": 19.397360981617524,
+   "fluid_cost": 17.656175235723087,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 2,
+   "family": "cheap_sudden_congestion",
+   "chunk_s": 0.6086449477542847,
+   "fluid_s": 0.9000000000000001,
+   "chunk_cost": 1.8191872637079758,
+   "fluid_cost": 1.7202030639385013,
+   "chunk_met": false,
+   "fluid_met": false
+  },
+  {
+   "i": 3,
+   "family": "peer_disconnections",
+   "chunk_s": 3.2492224727429813,
+   "fluid_s": 3.95,
+   "chunk_cost": 12.727272628542853,
+   "fluid_cost": 10.278511342515804,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 4,
+   "family": "correlated_congestion",
+   "chunk_s": 0.5416805981494168,
+   "fluid_s": 1.35,
+   "chunk_cost": 1.2837111422386553,
+   "fluid_cost": 0.4567686993814334,
+   "chunk_met": true,
+   "fluid_met": false
+  },
+  {
+   "i": 5,
+   "family": "independent_congestion",
+   "chunk_s": 2.1627990520110334,
+   "fluid_s": 2.55,
+   "chunk_cost": 7.202910942769335,
+   "fluid_cost": 6.231883207515723,
+   "chunk_met": true,
+   "fluid_met": false
+  },
+  {
+   "i": 6,
+   "family": "limited_upload",
+   "chunk_s": 2.546235687821084,
+   "fluid_s": 5.25,
+   "chunk_cost": 6.354200228205895,
+   "fluid_cost": 6.868438798264798,
+   "chunk_met": true,
+   "fluid_met": false
+  },
+  {
+   "i": 7,
+   "family": "receiver_bottleneck",
+   "chunk_s": 2.3772109431527304,
+   "fluid_s": 2.95,
+   "chunk_cost": 3.2710233292798425,
+   "fluid_cost": 2.2581875727706286,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 8,
+   "family": "unavailable_cache",
+   "chunk_s": 1.3022568480767707,
+   "fluid_s": 1.5000000000000002,
+   "chunk_cost": 3.7500000000000004,
+   "fluid_cost": 3.162263357162476,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 9,
+   "family": "partial_availability",
+   "chunk_s": 1.236625880191474,
+   "fluid_s": 1.4000000000000001,
+   "chunk_cost": 1.9620521711991112,
+   "fluid_cost": 1.9620521711991115,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 10,
+   "family": "high_latency",
+   "chunk_s": 4.411817559190622,
+   "fluid_s": 4.95,
+   "chunk_cost": 5.740487595407881,
+   "fluid_cost": 4.383799306217407,
+   "chunk_met": true,
+   "fluid_met": false
+  },
+  {
+   "i": 11,
+   "family": "packet_loss",
+   "chunk_s": 4.07228579730763,
+   "fluid_s": 4.8500000000000005,
+   "chunk_cost": 7.747984713718277,
+   "fluid_cost": 8.58028230650988,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 12,
+   "family": "expensive_reliable",
+   "chunk_s": 3.4836135307177583,
+   "fluid_s": 3.85,
+   "chunk_cost": 3.6060371538437517,
+   "fluid_cost": 3.4233672322531756,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 13,
+   "family": "cheap_unreliable",
+   "chunk_s": 0.42478638969274596,
+   "fluid_s": 0.7500000000000001,
+   "chunk_cost": 0.8985285204432977,
+   "fluid_cost": 1.0286779843692364,
+   "chunk_met": true,
+   "fluid_met": false
+  },
+  {
+   "i": 14,
+   "family": "cheap_reliable",
+   "chunk_s": 2.168604969469261,
+   "fluid_s": 1.7000000000000002,
+   "chunk_cost": 1.229846251947576,
+   "fluid_cost": 0.671370665188555,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 15,
+   "family": "cdn_optimal",
+   "chunk_s": 0.47825929144544227,
+   "fluid_s": 1.1500000000000001,
+   "chunk_cost": 2.063735149982114,
+   "fluid_cost": 2.2009780431117876,
+   "chunk_met": false,
+   "fluid_met": false
+  },
+  {
+   "i": 16,
+   "family": "impossible_deadline",
+   "chunk_s": 1.7764430437444996,
+   "fluid_s": 1.7500000000000002,
+   "chunk_cost": 9.700507268728638,
+   "fluid_cost": 9.494546024802055,
+   "chunk_met": false,
+   "fluid_met": false
+  },
+  {
+   "i": 17,
+   "family": "unpredictable_failures",
+   "chunk_s": 1.5334498470860805,
+   "fluid_s": 1.7000000000000002,
+   "chunk_cost": 4.590329202198497,
+   "fluid_cost": 5.095733270512629,
+   "chunk_met": false,
+   "fluid_met": false
+  },
+  {
+   "i": 18,
+   "family": "mixed",
+   "chunk_s": 0.3099853691692574,
+   "fluid_s": 0.5,
+   "chunk_cost": 1.1324801802658904,
+   "fluid_cost": 0.9504203445740346,
+   "chunk_met": false,
+   "fluid_met": false
+  },
+  {
+   "i": 19,
+   "family": "stable",
+   "chunk_s": 0.5371779743386715,
+   "fluid_s": 1.1,
+   "chunk_cost": 3.1251371822405574,
+   "fluid_cost": 2.874624516493533,
+   "chunk_met": true,
+   "fluid_met": false
+  },
+  {
+   "i": 20,
+   "family": "cdn_sudden_congestion",
+   "chunk_s": 1.1146108570464242,
+   "fluid_s": 1.5000000000000002,
+   "chunk_cost": 2.619019704915951,
+   "fluid_cost": 2.5437986743917897,
+   "chunk_met": true,
+   "fluid_met": false
+  },
+  {
+   "i": 21,
+   "family": "cheap_sudden_congestion",
+   "chunk_s": 3.620503881184725,
+   "fluid_s": 6.7,
+   "chunk_cost": 27.972823694578196,
+   "fluid_cost": 23.65821335755084,
+   "chunk_met": true,
+   "fluid_met": false
+  },
+  {
+   "i": 22,
+   "family": "peer_disconnections",
+   "chunk_s": 1.1894478461362135,
+   "fluid_s": 1.0,
+   "chunk_cost": 0.8491522200000223,
+   "fluid_cost": 0.7163919394583826,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 23,
+   "family": "correlated_congestion",
+   "chunk_s": 0.8696418811124318,
+   "fluid_s": 1.7000000000000002,
+   "chunk_cost": 2.1889364334372963,
+   "fluid_cost": 1.2137887082335308,
+   "chunk_met": true,
+   "fluid_met": false
+  },
+  {
+   "i": 24,
+   "family": "independent_congestion",
+   "chunk_s": 1.2837952161290471,
+   "fluid_s": 1.3,
+   "chunk_cost": 1.5525608837581895,
+   "fluid_cost": 1.4728292059546357,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 25,
+   "family": "limited_upload",
+   "chunk_s": 5.459126322825869,
+   "fluid_s": 6.15,
+   "chunk_cost": 19.388322035633657,
+   "fluid_cost": 16.6495590575551,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 26,
+   "family": "receiver_bottleneck",
+   "chunk_s": 7.855379218184673,
+   "fluid_s": 6.15,
+   "chunk_cost": 2.496932283511148,
+   "fluid_cost": 2.3848521722325557,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 27,
+   "family": "unavailable_cache",
+   "chunk_s": 10.487190597377477,
+   "fluid_s": 10.600000000000001,
+   "chunk_cost": 24.494891642226577,
+   "fluid_cost": 24.51851895881779,
+   "chunk_met": false,
+   "fluid_met": false
+  },
+  {
+   "i": 28,
+   "family": "partial_availability",
+   "chunk_s": 0.45698401229064134,
+   "fluid_s": 0.6000000000000001,
+   "chunk_cost": 0.8512222398030177,
+   "fluid_cost": 0.478245087088577,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 29,
+   "family": "high_latency",
+   "chunk_s": 4.0456223403937726,
+   "fluid_s": 6.15,
+   "chunk_cost": 5.433392685815175,
+   "fluid_cost": 5.754699067836737,
+   "chunk_met": false,
+   "fluid_met": false
+  },
+  {
+   "i": 30,
+   "family": "packet_loss",
+   "chunk_s": 0.740976773356636,
+   "fluid_s": 1.1500000000000001,
+   "chunk_cost": 2.4258699449668337,
+   "fluid_cost": 1.51427093077637,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 31,
+   "family": "expensive_reliable",
+   "chunk_s": 1.1186340586680035,
+   "fluid_s": 1.1500000000000001,
+   "chunk_cost": 6.109872245397873,
+   "fluid_cost": 5.774357728558065,
+   "chunk_met": false,
+   "fluid_met": false
+  },
+  {
+   "i": 32,
+   "family": "cheap_unreliable",
+   "chunk_s": 1.0204847424967824,
+   "fluid_s": 1.1,
+   "chunk_cost": 5.609004337995261,
+   "fluid_cost": 5.841579570627063,
+   "chunk_met": false,
+   "fluid_met": false
+  },
+  {
+   "i": 33,
+   "family": "cheap_reliable",
+   "chunk_s": 1.5884274634554076,
+   "fluid_s": 1.6500000000000001,
+   "chunk_cost": 0.3231273941994224,
+   "fluid_cost": 0.30536460775694063,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 34,
+   "family": "cdn_optimal",
+   "chunk_s": 0.7289503470548697,
+   "fluid_s": 1.05,
+   "chunk_cost": 16.06793876086873,
+   "fluid_cost": 15.139080162974569,
+   "chunk_met": true,
+   "fluid_met": false
+  },
+  {
+   "i": 35,
+   "family": "impossible_deadline",
+   "chunk_s": 1.7695000599871835,
+   "fluid_s": 2.75,
+   "chunk_cost": 3.9456386152202594,
+   "fluid_cost": 1.9181294292013547,
+   "chunk_met": false,
+   "fluid_met": false
+  },
+  {
+   "i": 36,
+   "family": "unpredictable_failures",
+   "chunk_s": 2.989435431110684,
+   "fluid_s": 3.1,
+   "chunk_cost": 12.145307351057728,
+   "fluid_cost": 12.028564896642353,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 37,
+   "family": "mixed",
+   "chunk_s": 3.994271474957964,
+   "fluid_s": 4.05,
+   "chunk_cost": 7.8493275959428,
+   "fluid_cost": 7.721604353357412,
+   "chunk_met": false,
+   "fluid_met": false
+  },
+  {
+   "i": 38,
+   "family": "stable",
+   "chunk_s": 0.8417811413642002,
+   "fluid_s": 1.3,
+   "chunk_cost": 2.768468382415993,
+   "fluid_cost": 1.0048785398593458,
+   "chunk_met": true,
+   "fluid_met": false
+  },
+  {
+   "i": 39,
+   "family": "cdn_sudden_congestion",
+   "chunk_s": 0.5506783799051789,
+   "fluid_s": 0.9000000000000001,
+   "chunk_cost": 1.6662599365501816,
+   "fluid_cost": 0.9750962692836351,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 40,
+   "family": "cheap_sudden_congestion",
+   "chunk_s": 3.8422208667839133,
+   "fluid_s": 5.2,
+   "chunk_cost": 9.476374452811628,
+   "fluid_cost": 5.7613528957059925,
+   "chunk_met": true,
+   "fluid_met": false
+  },
+  {
+   "i": 41,
+   "family": "peer_disconnections",
+   "chunk_s": 1.928557633702372,
+   "fluid_s": 2.3,
+   "chunk_cost": 9.418354864324959,
+   "fluid_cost": 7.5361197190057325,
+   "chunk_met": true,
+   "fluid_met": false
+  },
+  {
+   "i": 42,
+   "family": "correlated_congestion",
+   "chunk_s": 1.6514059837092647,
+   "fluid_s": 1.6,
+   "chunk_cost": 0.4930940494061904,
+   "fluid_cost": 0.40644114929914443,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 43,
+   "family": "independent_congestion",
+   "chunk_s": 1.0161891003492292,
+   "fluid_s": 1.1500000000000001,
+   "chunk_cost": 3.574744934234338,
+   "fluid_cost": 3.2674035991119865,
+   "chunk_met": false,
+   "fluid_met": false
+  },
+  {
+   "i": 44,
+   "family": "limited_upload",
+   "chunk_s": 1.748955276515118,
+   "fluid_s": 1.9000000000000001,
+   "chunk_cost": 4.974507987275189,
+   "fluid_cost": 6.235860206629506,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 45,
+   "family": "receiver_bottleneck",
+   "chunk_s": 1.559089531522452,
+   "fluid_s": 1.4000000000000001,
+   "chunk_cost": 2.2274184625202564,
+   "fluid_cost": 0.9765587446856157,
+   "chunk_met": false,
+   "fluid_met": false
+  },
+  {
+   "i": 46,
+   "family": "unavailable_cache",
+   "chunk_s": 9.906855034638493,
+   "fluid_s": 10.850000000000001,
+   "chunk_cost": 11.500000000000002,
+   "fluid_cost": 10.692432440560982,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 47,
+   "family": "partial_availability",
+   "chunk_s": 0.9545376391396823,
+   "fluid_s": 1.1,
+   "chunk_cost": 3.1648587706352456,
+   "fluid_cost": 2.8415879011485696,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 48,
+   "family": "high_latency",
+   "chunk_s": 6.66829686873303,
+   "fluid_s": 7.45,
+   "chunk_cost": 2.9530703774595786,
+   "fluid_cost": 3.2590993944836275,
+   "chunk_met": true,
+   "fluid_met": true
+  },
+  {
+   "i": 49,
+   "family": "packet_loss",
+   "chunk_s": 1.1591580520056375,
+   "fluid_s": 1.6,
+   "chunk_cost": 6.202760218978859,
+   "fluid_cost": 5.845928315962989,
+   "chunk_met": true,
+   "fluid_met": false
+  }
+ ]
+}

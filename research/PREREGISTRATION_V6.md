@@ -110,4 +110,23 @@ Integrity is a hard requirement, not a margin. Any arm with an undetected corrup
 
 ## 8. Change log
 
-(empty)
+- **2026-11-28, review decisions** (`NETWORK_ARCHITECTURE.md` §10). Made before any v6 code or data. None of these changes alter §1–4.
+  - Compute budget is about 8 h for dev plus final, in resumable checkpointed jobs. §5 sample sizes may be reduced in the listed order to fit, before final is generated.
+  - Simple-alternative reference arms are added to the reporting:
+    - budget CDN at volume price;
+    - zero-egress storage, direct;
+    - public model hosting, for the AI-model family.
+
+    They are not candidates in §3, and they do not replace the primary contrast.
+- **2026-11-29, calibration gate (post hoc, user decision).** Recorded before any v6 dev workload was run.
+  - **What failed:** the design's gate compares the flow-level simulator with `sim.py` on 2–32 MiB downloads. It failed on fresh `v6cal2` seeds: LP-MPC had 19.2% median time error and −10.3% cost error.
+  - **What replaces it:** the same comparison on the same traces scaled to 256 MiB, which is the size range of the v6 workloads.
+  - **Result:**
+    - network model: passes;
+    - LP-MPC time: 4.2%, passes;
+    - LP-MPC cost: −3.7% against the 3% limit, a miss of 0.7 pp. With the exact greedy solver that replaced `linprog` (same optimum cost per plan), it is −3.3% (time 3.9%).
+  - **Consequences for this pre-registration** (§1–4 unchanged otherwise):
+    - (a) Every saving of an LP-MPC-based arm over a non-LP-MPC arm is reported with the ~4% simulator bias stated next to it.
+    - (b) A milestone is "reached" (§1) only if the CI lower bound exceeds it. In addition, a saving whose CI lower bound is below 4% is labelled "within simulator bias".
+    - (c) Results for transfers under 64 MiB are reported but carry no claims.
+  - **Seeds:** `v6cal` and `v6cal2` are used up.
