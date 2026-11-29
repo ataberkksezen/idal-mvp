@@ -49,9 +49,20 @@ class LpMpcIndep(Arm):
     peers and household devices."""
     name = 'lpmpc_indep'; cdn_set = 'all'; edge = True; gw = True; peers = True; lan_reuse = True; planner = 'lpmpc_rx'
     cache_policy = 'gdsf'
+    pull_through = True      # equal infrastructure access: the same in-path ISP/site cache as cdn_cache and do_like
+
+class LpMpcBA(LpMpcIndep):
+    """lpmpc_indep with bottleneck-aware capacity purchasing (engine._ba_filter), deployable
+    receiver-side marginal-capacity estimate."""
+    name = 'lpmpc_ba'; ba = 'deploy'
+
+class LpMpcBAPerfect(LpMpcIndep):
+    """Diagnostic only (not deployable): bottleneck-aware purchasing with perfect knowledge of
+    link capacities and every other flow (counterfactual max-min allocation)."""
+    name = 'lpmpc_ba_perfect'; ba = 'perfect'
 
 # helpers ----------------------------------------------------------------------------------------
-ARMS = {a.name: a for a in (CdnOnly, CdnCache, P2PAssisted, DoLike, SharedFair, LpMpcIndep)}
+ARMS = {a.name: a for a in (CdnOnly, CdnCache, P2PAssisted, DoLike, SharedFair, LpMpcIndep, LpMpcBA, LpMpcBAPerfect)}
 def make_arm(name, **kw):
     a = ARMS[name]()
     for k, v in kw.items(): setattr(a, k, v)

@@ -184,7 +184,34 @@ The project is standard library only. `lp.py` is a dense simplex that is fine fo
 
 **Recommendation: option 2.** It is a free open-source download that needs the user's approval. Plots would need matplotlib (also free), or hand-written SVG with no extra dependency.
 
-## 4. Gateway acquisition (Phase 4)
+### 3.4 First implementation (2026-11-29, `research/netsim/coordinator.py`)
+
+The first coordinator implements three rule-based mechanisms on top of LP-MPC execution. It does not yet implement the rolling-horizon time-expanded min-cost flow of §3.1. That is the next step, and it is needed both as a stronger coordinator and for the Phase 8 bounds.
+
+| mechanism | decides | rule |
+|---|---|---|
+| dedup (leader–follower) | which concurrent downloads of one object skip the CDN | within an authorization scope (household/site; ISP when the publisher allows peers), the most advanced download leads; another follows (no CDN or mobile sources; pulls the leader's bytes) only if it can still meet its deadline after 1.2× the leader's ETA |
+| shaping | rate reservations on household/site downlinks | while urgent or streaming traffic is active, each non-urgent transfer is capped at 1.25× its deadline-meeting rate |
+| placement | which objects to fill into ISP edge caches | place if (bytes still needed by active requesters + ½ object per arrival in the last 30 min) × (cheapest CDN − edge serve price) exceeds fill + 1 h storage, with ≥ 2 distinct devices |
+
+**Variants (`VARIANTS`):**
+
+| variant | dedup + shaping | placement | control messages |
+|---|---|---|---|
+| centralized | central coordinator, 30 s period, 200 ms delay | central, 300 s | every active transfer reports externally |
+| hierarchical | household/site gateway, 5 s period, 20 ms delay | regional, 300 s, 200 ms | LAN for local; one aggregate report per gateway for placement |
+| decentralized | each device asks the tracker for concurrent downloaders every 10 s, 1 s delay | none | one tracker query per transfer per period |
+
+**Rules for all variants:**
+- Decisions apply after the control delay and stay in force until the next decision. Transfers that start in between run uncoordinated (stale information).
+- Data never passes through a coordinator. Control bytes are priced at the premium CDN price; coordinator CPU time is priced at `COMPUTE_VCPU_H`.
+- **Ablation toggles:** `dedup`, `shape` and `place` can each be switched off (`make_joint(variant, dedup=False, ...)`).
+
+**Known limitations:**
+- No ISP-aggregation shaping (household and site links only).
+- The placement fill does not load the simulated links.
+- The demand estimate is a fixed rule, not tuned.
+- Placement and dedup interact: bytes already served from a leader are excluded from the placement estimate.
 
 The gateway can be a router-class box, a PC or a phone. It receives a manifest request from another device (for example a console) on the LAN and acquires the content itself.
 

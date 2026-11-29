@@ -130,3 +130,11 @@ Integrity is a hard requirement, not a margin. Any arm with an undetected corrup
     - (b) A milestone is "reached" (§1) only if the CI lower bound exceeds it. In addition, a saving whose CI lower bound is below 4% is labelled "within simulator bias".
     - (c) Results for transfers under 64 MiB are reported but carry no claims.
   - **Seeds:** `v6cal` and `v6cal2` are used up.
+- **2026-11-29, engine and pricing corrections after interim smoke runs** (seed `test` only; recorded before any `v6dev` workload was run). None of these change §1–4.
+  - **Bottleneck-aware capacity purchasing:** added as `lpmpc_ba` (deployable estimate) and `lpmpc_ba_perfect` (diagnostic, not deployable). The original `lpmpc_indep` is kept unchanged as an arm. Reason: about 75% of `lpmpc_indep`'s premium and mid spend in game_release went to flows bound by a saturated ISP aggregation link.
+  - **Equal infrastructure access:** LP-MPC-based arms (`lpmpc_indep`, `lpmpc_ba*`, `idal_joint`) now use the same in-path (pull-through) ISP/site cache as `cdn_cache` and `do_like`. Before this they could read the edge cache but never filled it.
+  - **Edge billing** (`params.EDGE_BILL`):
+    - primary `'hits'`: the edge-serve price is charged only on bytes served from cache;
+    - sensitivity `'all'`: it is also charged on forwarded misses. This is the model of the interim report, where `do_like`'s edge charges exceeded its CDN spend.
+    - Both are reported for every arm.
+  - **World seed:** `hours` is normalised to float, so `hours=2` and `hours=2.0` give the same world. Every logged run used the float form, so no result changes.

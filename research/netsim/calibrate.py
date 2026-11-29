@@ -46,7 +46,7 @@ def fluid_world(tr):
                  src_resets={N(s): list(v) for s, v in (tr.resets or {}).items()}, timeout_mode='completion')
     return Wd.World(f'cal|{tr.seed}', 'calibration', 1, tr.slot, n, tr.slot, 0., links, [hh], [dev], [obj], [req],
                     1, 1, tuple(N(s) for s in tr.sources), price, [L('agg', INF)], [L('aggu', INF)], peering, [L('edge', INF)],
-                    cdn_flow, [0.], feats)
+                    cdn_flow, [0.], feats, res=tr.slot)
 
 def run(n=50, seed='v6cal'):
     rows = []

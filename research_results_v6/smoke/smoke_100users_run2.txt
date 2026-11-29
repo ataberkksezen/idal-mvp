@@ -1,0 +1,9 @@
+# 100 users, 2 h, seed 'test', index 0. Run 2026-11-29 AFTER the MAX_PARTIAL=4 pattern cap.
+patch_day 258
+  do_like                      $   1.73 ext   194GB met 230/258 unf 0 stall     0 msgs 0 wall    4s {}
+  shared_fair                  $   1.73 ext   194GB met 232/258 unf 0 stall     0 msgs 0 wall    5s {}
+  lpmpc_indep                  $   1.90 ext   194GB met 254/258 unf 0 stall     0 msgs 0 wall   34s {}
+  idal_joint[centralized]      $   1.87 ext   191GB met 255/258 unf 0 stall     0 msgs 11464 wall   31s {'shape_decisions': 821, 'follow_decisions': 3280}
+  idal_joint                   $   1.87 ext   191GB met 255/258 unf 0 stall     0 msgs 405 wall   30s {'shape_decisions': 5596, 'follow_decisions': 19424}
+  idal_joint[decentralized]    $   1.87 ext   191GB met 255/258 unf 0 stall     0 msgs 33573 wall   26s {'shape_decisions': 2799, 'follow_decisions': 9696}
+model_sites 271

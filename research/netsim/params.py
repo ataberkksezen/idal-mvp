@@ -16,6 +16,12 @@ CDN_TIERS = [dict(premium=.085, mid=.030, budget=.010),
              dict(premium=.040, mid=.015, budget=.004),
              dict(premium=.020, mid=.010, budget=.002)]
 EDGE_SERVE = (.001, .006)          # amortised own edge hardware + colocation (assumption, as v5)
+# What the edge-serve price is charged on for a pull-through (in-path) ISP/site cache:
+#   'hits' (primary): bytes the cache serves from storage; a miss is forwarded and costs only the CDN
+#           egress that already pays for it (the box is sized and amortised for its hits);
+#   'all'  (sensitivity): every byte the box forwards, hits and misses (the v6 interim-report model).
+# Decided 2026-11-29 after the interim smoke runs, before any v6dev run; PREREGISTRATION_V6 sec. 8.
+EDGE_BILL = 'hits'
 STORAGE_GB_MONTH = .015            # Cloudflare R2 standard, retrieved 2026-11-28
 P2P_FEE = (.00009, .00041)         # SwarmCloud-type P2P SaaS, $0.09-0.41 per TB, retrieved 2026-11-28
 MOBILE_METERED = (2., 10.)         # assumption: prepaid/overage mobile data, USD/GB; 0 on unlimited plans

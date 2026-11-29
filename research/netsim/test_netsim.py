@@ -90,6 +90,34 @@ class TestEngine(unittest.TestCase):
         a = make_world('test', 'household_mixed', 3, 30, hours=.5); b = make_world('test', 'household_mixed', 3, 30, hours=.5)
         self.assertEqual([(q.t, q.dev, q.obj) for q in a.requests], [(q.t, q.dev, q.obj) for q in b.requests])
 
+    def test_hours_int_float_same_world(self):
+        a = make_world('test', 'patch_day', 0, 20, hours=1); b = make_world('test', 'patch_day', 0, 20, hours=1.)
+        self.assertEqual([(q.t, q.dev, q.obj) for q in a.requests], [(q.t, q.dev, q.obj) for q in b.requests])
+
+    def test_edge_bill_all_costs_at_least_hits(self):
+        # same bytes; 'all' adds edge serve on forwarded misses, 'hits' does not
+        sh, _ = simulate(self.w, make_arm('do_like', edge_bill='hits'))
+        sa, _ = simulate(self.w, make_arm('do_like', edge_bill='all'))
+        self.assertAlmostEqual(sum(sh['mib'].values()), sum(sa['mib'].values()), places=3)
+        self.assertGreaterEqual(sa['cost_total'], sh['cost_total'] - 1e-9)
+
+    def test_ba_never_buys_when_cheap_is_enough_and_drops_saturated(self):
+        # perfect-knowledge filter: a purchase whose path is behind a saturated shared link adds no
+        # total rate and must be dropped
+        from .engine import Engine
+        e = Engine(self.w, make_arm('lpmpc_ba_perfect'))
+        class S:                                             # minimal Src stand-ins
+            def __init__(s, key, path, cap): s.key = key; s.path = path; s.cap_fn = (lambda k, c=cap: c); s.avail = math.inf
+        class Q: id = 10 ** 6
+        class T: q = Q(); size = 1e4; got = 0.; weight = 1.
+        tr = T()
+        link = self.w.agg_down[0]; L = self.w.links[link]
+        other = [(link, 1)]
+        cheap = S(('cdn', 'budget'), ((link, 1),), math.inf); buy = S(('cdn', 'premium'), ((link, 1),), math.inf)
+        e._slot = ([other], [1.], [math.inf], {link: L.cap(0)}, [(object(), type('F', (), {'src': cheap})(), 1.)])
+        m = e._m_perfect(tr, 0, [cheap], [buy])
+        self.assertAlmostEqual(m[buy.key], 0., places=6)
+
     def test_splits_differ(self):
         a = make_world('v6dev', 'household_mixed', 0, 30, hours=.5); b = make_world('v6final', 'household_mixed', 0, 30, hours=.5)
         self.assertNotEqual([q.t for q in a.requests], [q.t for q in b.requests])
@@ -130,6 +158,48 @@ class TestEngine(unittest.TestCase):
     def test_cdn_only_uses_only_cdn(self):
         s, _ = simulate(self.w, make_arm('cdn_only'))
         self.assertEqual(set(k for k, v in s['mib'].items() if v > 0), {'cdn'})
+
+class TestCoordinator(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from .coordinator import make_joint
+        cls.make_joint = staticmethod(make_joint)
+        cls.w = make_world('test', 'game_release', 0, 40, hours=.5)
+
+    def test_variants_run_and_deliver(self):
+        for v in ('centralized', 'hierarchical', 'decentralized'):
+            s, rows = simulate(self.w, self.make_joint(v))
+            useful = sum(r['size'] for r in rows if r['kind'] == 'file')
+            paid = sum(v2 for k, v2 in s['mib'].items() if k != 'lost')
+            self.assertLessEqual(useful, paid + 1e-6, v)
+            self.assertLessEqual(paid, useful * 1.001 + 1., v)
+
+    def test_dedup_reduces_external_bytes(self):
+        base, _ = simulate(self.w, self.make_joint('hierarchical', dedup=False, shape=False, place=False))
+        dd, _ = simulate(self.w, self.make_joint('hierarchical', dedup=True, shape=False, place=False))
+        self.assertLessEqual(dd['ext_mib'], base['ext_mib'] + 1e-6)
+
+    def test_decentralized_never_places(self):
+        a = self.make_joint('decentralized'); simulate(self.w, a)
+        self.assertEqual(a.stats.get('placed', 0), 0)
+
+    def test_follower_filter_keeps_noncdn_only(self):
+        from .engine import Src
+        a = self.make_joint('hierarchical')
+        class Q: id = 7
+        class T: q = Q()
+        a.applied = {7: {'follow': True}}
+        srcs = [Src(('cdn', 'x'), 'cdn', 1., (), None, math.inf, True, 'c'), Src(('peer', 1), 'lanpeer', 0., (), None, 5., False, 'l', 1)]
+        self.assertEqual([s.cls for s in a.filter(None, T(), srcs, 0.)], ['lanpeer'])
+        self.assertEqual(len(a.filter(None, T(), srcs[:1], 0.)), 1)          # never strands a transfer
+
+    def test_control_delay_applies_later(self):
+        a = self.make_joint('centralized')
+        a._enqueue(10., 'local', {1: {'cap': 2.}})
+        class E: active = []; w = None
+        a.next_local = a.next_place = 1e9
+        a.on_slot(E(), 5.); self.assertEqual(a.applied, {})
+        a.on_slot(E(), 10.); self.assertEqual(a.applied, {1: {'cap': 2.}})
 
 if __name__ == '__main__':
     unittest.main()

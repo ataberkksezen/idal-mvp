@@ -1,0 +1,16 @@
+# 100 users, 2 h arrival window, seed string 'test', index 0. Run 2026-11-29 BEFORE the MAX_PARTIAL=4 pattern cap (patch_day/model_sites lines of this run were aborted).
+household_mixed 401
+  do_like                      $   6.89 ext  1011GB met 375/384 unf 1 stall  1100 msgs 0 wall    7s {}
+  shared_fair                  $   6.89 ext  1011GB met 377/384 unf 1 stall  1100 msgs 0 wall    8s {}
+  lpmpc_indep                  $   9.57 ext   980GB met 378/384 unf 1 stall     0 msgs 0 wall   12s {}
+  idal_joint[centralized]      $   9.57 ext   961GB met 378/384 unf 1 stall     0 msgs 10403 wall   15s {'shape_decisions': 1682, 'placed': 8, 'placed_mib': 82945.39770821281, 'follow_decisions': 60}
+  idal_joint                   $   9.83 ext   961GB met 378/384 unf 1 stall     0 msgs 452 wall   16s {'shape_decisions': 11724, 'placed': 8, 'placed_mib': 82945.39770821281, 'follow_decisions': 367}
+  idal_joint[decentralized]    $  10.06 ext   980GB met 378/384 unf 1 stall     0 msgs 32106 wall   16s {'shape_decisions': 5849, 'follow_decisions': 183}
+game_release 137
+  do_like                      $   6.10 ext  1294GB met 100/137 unf 4 stall     0 msgs 0 wall   18s {}
+  shared_fair                  $   6.08 ext  1300GB met 103/137 unf 4 stall     0 msgs 0 wall   18s {}
+  lpmpc_indep                  $  14.38 ext  1626GB met 93/137 unf 4 stall     0 msgs 0 wall   30s {}
+  idal_joint[centralized]      $  14.38 ext  1626GB met 93/137 unf 4 stall     0 msgs 19834 wall   36s {'shape_decisions': 2803, 'follow_decisions': 41}
+  idal_joint                   $  14.38 ext  1626GB met 93/137 unf 4 stall     0 msgs 1075 wall   38s {'shape_decisions': 18126, 'follow_decisions': 247}
+  idal_joint[decentralized]    $  14.37 ext  1626GB met 93/137 unf 4 stall     0 msgs 57369 wall   37s {'shape_decisions': 8959, 'follow_decisions': 124}
+patch_day 258

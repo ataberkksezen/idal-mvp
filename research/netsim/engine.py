@@ -42,7 +42,10 @@ CONC = {'cdn': 4, 'edge': 4, 'gw': 4, 'peer': 4, 'lanpeer': 4, 'mob': 4}
 PIECE = {'cdn': 8., 'edge': 8., 'gw': 8., 'peer': 1., 'lanpeer': 1., 'mob': 8.}
 def _eff(rate, lat, conc, piece):
     return rate / (1. + lat * rate / (conc * piece)) if rate > 0 else 0.
-LOST_ON_LEAVE_MIB = .5      # half a 1 MiB piece in flight is wasted when a serving peer leaves
+LOST_ON_LEAVE_MIB = .5
+K_PEERS = 6                # active peer sources per transfer
+MAX_PARTIAL = 4            # partial holders tracked per transfer (2^4 = 16 holder patterns)
+EDGE_FILL_MIB_S = 120.     # ~1 Gbit/s edge fill from the CDN (assumption)      # half a 1 MiB piece in flight is wasted when a serving peer leaves
 
 # --- rate allocation -----------------------------------------------------------------------------
 def allocate(paths, weights, caps, link_cap):
@@ -127,18 +130,26 @@ class Arm:
     edge = False; gw = False; peers = False; lan_reuse = False; mobile = False
     p2p_fee = False; cache_policy = 'lru'; planner = 'lpmpc'; safety = 1.15; peer_derate = .5
     aware = True             # deadline-aware transfer features (adaptive timeouts, endgame duplicates), as Policy.aware
-    pull_through = False     # every CDN byte passes the edge cache (charged edge serve; misses fill the edge)
+    pull_through = False     # every CDN byte passes the edge cache (misses fill it; edge serve billed per edge_bill)
+    edge_bill = None         # None: world feature 'edge_bill', else params.EDGE_BILL ('hits' | 'all')
+    # Bottleneck-aware capacity purchasing (marginal capacity estimation before buying a source
+    # dearer than the cheapest CDN): None (off) | 'perfect' (diagnostic: counterfactual rate
+    # allocation with the true link capacities and every other flow) | 'deploy' (receiver-side
+    # estimate from the transfer's own per-source goodput and the device's history; probing).
+    ba = None; ba_theta = .25; ba_alpha = .4; ba_probe_s = 60.; ba_hopeless = False; ba_ref = 'telemetry'
     def order_key(self, s): return (s.price, s.key)                 # source preference for the planner
     def start_time(self, eng, q): return q.t
     def weight(self, eng, tr): return 1.
     def filter(self, eng, tr, srcs, t): return srcs   # drop sources the method would not use now
     def on_slot(self, eng, t): pass          # coordination hook (coordinators)
+    def rate_cap(self, eng, tr, t): return math.inf   # coordinator rate reservation for a transfer (MiB/s)
     def control_messages(self, eng): return 0
 
 # --- transfer state ------------------------------------------------------------------------------
 class Transfer:
     __slots__ = ('q', 'obj', 'size', 'got', 'start', 'done_t', 'est', 'quota', 'srcs', 'next_plan', 'flows',
-                 'by_src', 'stream', 'hh', 'isp', 'dev', 'weight', 'all_in', 'paid', 'agg', 'agg_n', 'aggh', 'pat', 'partial', 'alloc', 'free', 'dup', 'blocked')
+                 'by_src', 'stream', 'hh', 'isp', 'dev', 'weight', 'all_in', 'paid', 'agg', 'agg_n', 'aggh', 'pat', 'partial', 'alloc', 'free', 'dup', 'blocked', 'nh',
+                 'probe', 'nobs')
     def __init__(self, q, obj, start, dev, hh):
         self.q = q; self.obj = obj; self.size = obj.size; self.got = 0.; self.start = start; self.done_t = None
         self.est = {}; self.quota = {}; self.srcs = {}; self.next_plan = start; self.flows = {}; self.by_src = Counter()
@@ -146,6 +157,8 @@ class Transfer:
         self.agg = None; self.agg_n = 0; self.aggh = []   # observed total goodput (recent plan-period values)
         self.pat = None; self.partial = set(); self.alloc = {}; self.free = {}   # files: holder patterns; plan
         self.dup = None; self.blocked = {}                   # endgame duplicate (dup key, original key); blocked until
+        self.nh = None                                       # cache: pattern -> number of discovered holders
+        self.probe = {}; self.nobs = Counter()               # bottleneck-aware: next probe time; credited pieces per source
 
 class Stream:
     __slots__ = ('title', 'rung', 'buffer', 'pos_dl', 'played', 'playing', 't_play', 'stall', 'segs', 'seg_left',
@@ -185,6 +198,8 @@ class Engine:
         self.gwc = [Cache(arm.cache_policy, h.gw_cache_mib, 0.) if (arm.gw and h.gw_cache_mib > 0) else None for h in W.households]
         self.edc = [Cache(arm.cache_policy, c, fill_cdn) if (arm.edge and c > 0) else None for c in W.edge_cache_mib]
         self.cache_mib_s = 0.                      # integral of cached MiB x seconds (storage cost)
+        self.edge_ready = {}                       # (isp, obj) -> time a coordinator-placed copy is filled
+        self.coord_cpu_s = 0.                      # coordinator compute (process time), priced
         self.warm = {}                             # (dev, src key) -> last use time
         self.titles = defaultdict(dict)
         for o in W.objs:
@@ -195,6 +210,10 @@ class Engine:
         self.stall_timeouts = W.features.get('timeout_mode', 'stall') == 'stall'
         self.lat = {('cdn', c): v for c, v in W.features.get('src_lat', {}).items()}
         self.setup = {('cdn', c): v for c, v in W.features.get('src_setup', {}).items()}
+        self.edge_bill = arm.edge_bill or W.features.get('edge_bill', P.EDGE_BILL)
+        self._slot = None                          # last slot's rate allocation (perfect-knowledge estimator only)
+        self.exp = {}                              # (device, source key) -> best goodput this device has seen
+        self.ba_stats = Counter()
 
     # -- discovery ------------------------------------------------------------------------------
     def _cdn_src(self, tr, c, k):
@@ -205,7 +224,7 @@ class Engine:
         lat = W.features.get('src_lat', {}).get(c, LAT['cdn']); conc = W.features.get('src_conc', {}).get(c, CONC['cdn'])
         piece = W.features.get('piece_mib', PIECE['cdn'])
         return Src(('cdn', c), 'cdn', P.per_mib(W.price[c]), path,
-                   lambda k, b=base, s=ser, l=lat, n=conc, p=piece: _eff(b * s[min(k, len(s) - 1)], l, n, p),
+                   lambda k, b=base, s=ser, l=lat, n=conc, p=piece, f=W.dt / W.res: _eff(b * s[min(int(k * f + 1e-9), len(s) - 1)], l, n, p),
                    avail, True, 'cdn_' + c)
 
     def discover(self, tr, t, k):
@@ -218,6 +237,7 @@ class Engine:
             if a > EPS: out.append(Src(('gw', hh.id), 'gw', 0., ((hh.lan, 1),), None, a, False, 'gw'))
         if arm.edge and self.edc[hh.isp] is not None:
             a = self._cached(self.edc[hh.isp], tr)
+            if self.edge_ready.get((hh.isp, o.id), 0.) > t: a = 0.          # placed copy still filling
             if a > EPS: out.append(Src(('edge', hh.isp), 'edge', P.per_mib(W.price['edge']),
                                        ((W.edge_out[hh.isp], 1), (hh.down, 1), (hh.lan, 1)), None, a, False, 'edge'))
         if arm.peers or arm.lan_reuse:
@@ -276,7 +296,15 @@ class Engine:
                 if scope == 'isp' and h2.isp != hh.isp: continue
             if not dv.is_online(t): continue
             out.append(d2)
-        return out[:16]
+        # Keep K_PEERS active peers (BitTorrent unchokes ~4-8; iteration 5 used 6): same household or
+        # site first, then same ISP, then most bytes held.
+        if len(out) > K_PEERS:
+            def pref(d2):
+                h2 = W.households[W.devices[d2].hh]
+                held = self.held[d2].get(o.id, 0.) if o.cls != 'stream' else self.spos[o.family_id].get(d2, (0., None))[0]
+                return (h2.id != hh.id, h2.isp != hh.isp, -held, d2)
+            out = sorted(out, key=pref)[:K_PEERS]
+        return out
 
     def _peer_avail(self, tr, d2):
         o = tr.obj
@@ -292,7 +320,7 @@ class Engine:
     # -- planning -------------------------------------------------------------------------------
     def plan(self, tr, t, k):
         srcs = self.discover(tr, t, k)
-        tr.srcs = {s.key: s for s in srcs}
+        tr.srcs = {s.key: s for s in srcs}; tr.nh = None
         for key in list(tr.flows):
             if key in tr.srcs: tr.flows[key].src = tr.srcs[key]; tr.flows[key].bytes = 0.
             else: self._fail(tr, key, 'gone')
@@ -304,6 +332,7 @@ class Engine:
         if tr.stream is not None:
             self._plan_stream(tr, order); return
         self._patterns(tr, srcs)
+        order = [x for x in order if x.key in tr.srcs]          # partial sources beyond the tracked set are dropped
         if not order: return
         tr.alloc = {}; tr.free = {}
         need = tr.size - tr.got; T = max(1e-3, tr.q.deadline - t)
@@ -313,6 +342,8 @@ class Engine:
         if mode == 'parallel':
             self._free_all(tr, order); return
         view = self._view(tr, t)
+        if self.arm.ba:
+            order, cheap = self._ba_filter(tr, t, k, order, view, need, T)
         alloc = self._lp(tr, order, T, 1., None, view)
         if alloc is None and mode == 'lpmpc_rx' and tr.aggh:
             # v5 ReceiverAwareLpMpc: re-check an infeasible plan against the observed aggregate
@@ -323,6 +354,10 @@ class Engine:
                 T2 = max(T, need / max(agg, 1e-3) * self.arm.safety * 1.05)
                 alloc = self._lp(tr, order, T2, scale, agg * T2, view)
         if alloc is None:                                   # deadline at risk: work-conserving (as LpMpc)
+            if self.arm.ba and self.arm.ba_hopeless and not tr.q.urgent and len(cheap) < len(order):
+                # still infeasible with every purchase that adds capacity: a background request
+                # misses its deadline either way, so it buys nothing
+                self.ba_stats['hopeless_skip'] += 1; order = cheap
             self._free_all(tr, order); return
         tr.alloc = alloc
         for p, m in tr.pat.items():                         # the cheapest eligible holder may always fetch
@@ -330,6 +365,102 @@ class Engine:
             hs = [s for s in order if self._holds(tr, s.key, p)]
             if hs:
                 c = min(hs, key=lambda s: (s.price, s.key)); tr.free.setdefault(c.key, set()).add(p)
+
+    # -- bottleneck-aware capacity purchasing ---------------------------------------------------
+    def _ba_filter(self, tr, t, k, order, view, need, T):
+        """Marginal capacity estimation. A 'purchase' is a source dearer than the cheapest CDN the
+        transfer can use (mid/premium CDN, metered mobile). If the cheap sources alone can meet the
+        deadline the LP buys nothing anyway. Otherwise each purchase gets an estimate m_s of the
+        receiver throughput it adds; sources with m_s < ba_theta x (their own goodput estimate)
+        mostly compete with existing transfers on a saturated element and are dropped; the rest
+        enter the plan capped at m_s. Returns (filtered order, cheap order)."""
+        cdn = [s.price for s in order if s.cls == 'cdn']
+        if not cdn: return order, order
+        p0 = min(cdn)
+        buy = [s for s in order if s.cls in ('cdn', 'mob') and s.price > p0 * (1 + 1e-9) + 1e-15]
+        if not buy: return order, order
+        cheap = [s for s in order if s not in buy]
+        if self._lp(tr, cheap, T, 1., None, view) is not None:
+            return order, cheap                              # no purchase needed (the LP would buy none)
+        m = self._m_perfect(tr, k, cheap, buy) if self.arm.ba == 'perfect' else self._m_deploy(tr, t, cheap, buy, view)
+        keep = []
+        for s in buy:
+            v = max(view.get(s.key, .05), .05)
+            if m[s.key] >= self.arm.ba_theta * v and m[s.key] > .01:
+                keep.append(s); view[s.key] = min(view[s.key], m[s.key]); self.ba_stats['buy'] += 1
+            else: self.ba_stats['skip'] += 1
+        keys = {s.key for s in cheap + keep}
+        return [s for s in order if s.key in keys], cheap
+
+    def _m_perfect(self, tr, k, cheap, buy):
+        """Diagnostic estimator with perfect knowledge: re-run last slot's weighted max-min
+        allocation (true capacities, every other transfer's flows as they were) with this
+        transfer on its cheap sources only, then with each purchase added; m_s is the increase of
+        the *total* rate over all flows, so bytes taken from other transfers count as zero."""
+        if self._slot is None: return {s.key: math.inf for s in buy}
+        paths, wts, caps, lc, fl = self._slot
+        bk = {s.key for s in buy}; links = self.w.links
+        base = [i for i, (x, f, _) in enumerate(fl) if not (x is tr and f.src.key in bk)]
+        P0 = [paths[i] for i in base]; W0 = [wts[i] for i in base]; C0 = [caps[i] for i in base]
+        lc = dict(lc); vk = ('tr', tr.q.id); lc.setdefault(vk, math.inf)
+        have = {f.src.key for x, f, _ in fl if x is tr}
+        left = max(tr.size - tr.got, EPS)
+        def cap_of(s):
+            c = left / self.w.dt
+            return min(c, s.cap_fn(k)) if s.cap_fn is not None else min(c, s.avail / self.w.dt)
+        for s in cheap:                                      # the transfer's cheap sources are on
+            if s.key in have: continue
+            P0.append(s.path + ((vk, 1),)); W0.append(tr.weight); C0.append(cap_of(s))
+        for p in P0:
+            for l, _ in p:
+                if l not in lc: lc[l] = links[l].cap(k)
+        r0 = allocate(P0, W0, C0, lc).sum(); out = {}
+        for s in buy:
+            p = s.path + ((vk, 1),)
+            for l, _ in p:
+                if l not in lc: lc[l] = links[l].cap(k)
+            r1 = allocate(P0 + [p], W0 + [tr.weight], C0 + [cap_of(s)], lc).sum()
+            out[s.key] = max(0., r1 - r0)
+        return out
+
+    def _m_deploy(self, tr, t, cheap, buy, view):
+        """Deployable receiver-side estimate (no ground truth, no other transfer's data):
+        - the receiver's own link is full (aggregate >= 90% of access/LAN line rate): m_s = 0;
+        - a purchase already measured: m_s = its goodput if it runs at >= ba_alpha of the best
+          goodput this device has seen from it (not held back by the network), else 0;
+        - an unmeasured purchase while a cheap CDN flow runs well below its own best (a network
+          bottleneck that the purchase probably shares): 0, except a one-plan-period probe every
+          ba_probe_s; with no such sign: m_s = its estimate."""
+        W = self.w; hh = tr.hh; acc = min(W.links[hh.down].base, W.links[hh.lan].base)
+        out = {}
+        if (tr.agg or 0.) >= .9 * acc:
+            self.ba_stats['rx_full'] += 1
+            return {s.key: 0. for s in buy}
+        a = self.arm.ba_alpha; dev = tr.dev.id; ref = self.arm.ba_ref
+        def expect(key):
+            # 'telemetry': the source's typical per-client goodput in this region (a multi-CDN
+            # steering service's RUM median; here the CDN's base throughput) capped by the line
+            # rate; 'self': the best goodput this device has measured from the source
+            if ref == 'telemetry' and key[0] == 'cdn':
+                c = key[1]; base = W.cdn_flow[(c, hh.region)][0]
+                return min(acc, _eff(base, self.lat.get(key, LAT['cdn']), self._conc(tr.srcs[key]) if key in tr.srcs else CONC['cdn'], PIECE['cdn']))
+            return self.exp.get((dev, key), PRIOR['cdn'])
+        def held_back(key):
+            return tr.nobs[key] >= 2 and tr.est.get(key, 0.) < a * expect(key)
+        shared = any(c.cls == 'cdn' and c.key in tr.flows and held_back(c.key) for c in cheap)
+        for s in buy:
+            measured = tr.nobs[s.key] >= 2
+            if measured and not held_back(s.key): out[s.key] = view.get(s.key, 0.)
+            elif measured or shared:
+                due = tr.probe.get(s.key)
+                if due is None or t >= due:                   # (re-)probe for one plan period
+                    tr.probe[s.key] = t + self.arm.ba_probe_s; tr.nobs[s.key] = 0
+                    out[s.key] = view.get(s.key, 0.); self.ba_stats['probe'] += 1
+                elif not measured and t < due - self.arm.ba_probe_s + 3 * self.plan_s:
+                    out[s.key] = view.get(s.key, 0.)          # probe still being measured
+                else: out[s.key] = 0.
+            else: out[s.key] = view.get(s.key, 0.)
+        return out
 
     def _free_all(self, tr, order):
         for s in order:
@@ -391,8 +522,16 @@ class Engine:
         if tr.stream is not None:
             return {kk: min(q, (tr.srcs[kk].avail - (tr.flows[kk].bytes if kk in tr.flows else 0.)) if kk in tr.srcs else 0.)
                     for kk, q in tr.quota.items()}
-        al = {kk: self._drawable(tr, kk) for kk in tr.srcs if tr.blocked.get(kk, -1.) <= t}
-        al = {kk: v for kk, v in al.items() if v > EPS}
+        rem = tr.size - tr.got; pat = tr.pat; dr = defaultdict(float)
+        for (p, kk), v in tr.alloc.items():
+            if v > EPS: dr[kk] += min(v, pat.get(p, 0.))
+        for kk, ps in tr.free.items():
+            for p in ps:
+                if (p, kk) not in tr.alloc: dr[kk] += pat.get(p, 0.)
+        al = {}
+        for kk, v in dr.items():
+            if v <= EPS or kk not in tr.srcs or tr.blocked.get(kk, -1.) > t: continue
+            al[kk] = min(v, rem)
         for kk, f in tr.flows.items():
             if f.res > EPS and kk not in al: al[kk] = 0.
         # sources request pieces in the policy's order (price, then estimate), as Policy.decide
@@ -420,6 +559,9 @@ class Engine:
             f.rp[p] -= f.rp[p] * x / tot
         el = max(self.now - (f.lastc if f.lastc is not None else f.ready), 1e-4)
         tr.est[s.key] = .35 * tr.est.get(s.key, PRIOR[s.cls]) + .65 * x / el
+        if self.arm.ba == 'deploy':
+            tr.nobs[s.key] += 1; dk = (tr.dev.id, s.key)
+            if tr.nobs[s.key] >= 2 and tr.est[s.key] > self.exp.get(dk, PRIOR[s.cls]): self.exp[dk] = tr.est[s.key]
         f.prog -= x; f.last = self.now; f.lastc = self.now
         good = x
         if s.cls in ('peer', 'lanpeer') and s.holder in self.corrupt:
@@ -506,7 +648,11 @@ class Engine:
         if tr.pat is None: tr.pat = {frozenset(): rem}
         if rem <= EPS: return
         known = set().union(*tr.pat)
-        for s in srcs:
+        # Track at most MAX_PARTIAL partial sources (most bytes first): patterns grow as 2^k. The
+        # rest are not used by this transfer until a tracked one leaves (stated approximation).
+        cand = sorted((x for x in srcs if x.key not in known and x.avail < rem * (1 - 1e-6)), key=lambda x: -x.avail)
+        for x in cand[max(0, MAX_PARTIAL - len(known)):]: tr.srcs.pop(x.key, None); tr.nh = None
+        for s in cand[:max(0, MAX_PARTIAL - len(known))]:
             if s.key in known or s.avail >= rem * (1 - 1e-6): continue
             f = min(1., s.avail / rem); new = {}
             for p, m in tr.pat.items():
@@ -521,6 +667,12 @@ class Engine:
         """Partial sources hold the patterns that name them; every other discovered source is a full holder."""
         if key in p: return True
         return key in tr.srcs and key not in tr.partial
+
+    def _nh(self, tr):
+        """Number of discovered sources holding each pattern (cached until the source set changes)."""
+        if tr.nh is None or len(tr.nh) != len(tr.pat):
+            keys = list(tr.srcs); tr.nh = {p: sum(1 for kk in keys if self._holds(tr, kk, p)) for p in tr.pat}
+        return tr.nh
 
     def _drawable(self, tr, key):
         """Bytes source `key` may fetch now: its plan allocation plus the patterns it may fetch freely."""
@@ -537,9 +689,10 @@ class Engine:
             p = x[0]; y = min(tr.alloc[x], tr.pat.get(p, 0.), b)
             tr.alloc[x] -= y; tr.pat[p] = tr.pat.get(p, 0.) - y; b -= y; out[p] = out.get(p, 0.) + y
         if b > EPS:
-            keys = list(tr.srcs)
+            nh = self._nh(tr)
             fp = [p for p in tr.pat if self._holds(tr, key, p)] if anywhere else list(tr.free.get(key, ()))
-            for p in sorted(fp, key=lambda p: (sum(1 for kk in keys if self._holds(tr, kk, p)), -tr.pat.get(p, 0.))):
+            if len(fp) > 1: fp = sorted(fp, key=lambda p: (nh.get(p, 0), -tr.pat.get(p, 0.)))
+            for p in fp:
                 if b <= EPS: break
                 y = min(tr.pat.get(p, 0.), b); tr.pat[p] = tr.pat.get(p, 0.) - y; b -= y; out[p] = out.get(p, 0.) + y
         return out
@@ -560,9 +713,10 @@ class Engine:
                 k = int(pend[pi][0] / dt); continue
             while pi < len(pend) and pend[pi][0] < t + dt:
                 st, q = pend[pi]; pi += 1; self._begin(q, max(st, t))
-            arm.on_slot(self, t)
+            c1 = _time.process_time(); arm.on_slot(self, t); self.coord_cpu_s += _time.process_time() - c1
             # plan and build flows
             paths, wts, caps, fl = [], [], [], []; vcap = {}
+            got0 = {id(tr): tr.got for tr in self.active if tr.stream is None}
             for tr in self.active:
                 if tr.start > t + dt: continue
                 if t >= tr.next_plan:
@@ -580,12 +734,13 @@ class Engine:
                         else:
                             f = tr.flows.pop(key, None)
                             if f is not None and f.bytes > 0: self.cost[s.comp] += LOST_ON_LEAVE_MIB * s.price; self.bytes['lost'] += LOST_ON_LEAVE_MIB
-                        del tr.srcs[key]; continue
+                        del tr.srcs[key]; tr.nh = None; continue
                     f = tr.flows.get(key)
                     if f is None:
                         cold = (t - self.warm.get((tr.dev.id, key), -1e9)) > WARM_S
                         lat = self.lat.get(key, LAT[s.cls]); su = self.setup.get(key, SETUP[s.cls])
-                        f = Flow(s, t + lat + (su if cold else 0.)); f.lastc = t; tr.flows[key] = f
+                        t0 = max(t, tr.start)                       # a request arriving mid-slot starts then
+                        f = Flow(s, t0 + lat + (su if cold else 0.)); f.lastc = t0; tr.flows[key] = f
                     if tr.stream is None: self._reserve(tr, f, allow); allow = f.res
                     if f.ready >= t + dt: continue
                     frac = min(1., (t + dt - max(f.ready, t)) / dt)
@@ -594,10 +749,11 @@ class Engine:
                     c *= frac
                     if c <= EPS: continue
                     paths.append(s.path + ((('tr', tr.q.id), 1),)); wts.append(tr.weight); caps.append(c); fl.append((tr, f, frac))
-                    vcap[('tr', tr.q.id)] = need / dt if tr.stream is not None else math.inf
+                    vcap[('tr', tr.q.id)] = min(need / dt if tr.stream is not None else math.inf, arm.rate_cap(self, tr, t))
             if fl:
                 lc = {l: (vcap[l] if isinstance(l, tuple) else links[l].cap(k)) for p in paths for l, _ in p}
                 rates = allocate(paths, wts, caps, lc)
+                if arm.ba == 'perfect': self._slot = (paths, wts, caps, lc, fl)
                 tot = Counter()
                 for (tr, f, frac), rate in zip(fl, rates): tot[id(tr)] += rate
                 for tr in {id(x[0]): x[0] for x in fl}.values():
@@ -616,13 +772,14 @@ class Engine:
             for tr in self.active:
                 if tr.stream is not None: self._play(tr, t, dt)
             done = [tr for tr in self.active if self._finished(tr, t + dt)]
-            for tr in done: self._end(tr, t + dt)
+            for tr in done: self._end(tr, self._done_time(tr, t, dt, got0))
             if done: self.active = [tr for tr in self.active if tr.done_t is None]
             self._storage_tick(dt)
             k += 1
         for tr in list(self.active): self._end(tr, W.n_slots * dt, unfinished=True)
         self.ctrl_msgs += arm.control_messages(self)
         self.cost['control'] += self.ctrl_msgs * P.CONTROL_MSG_BYTES / 2 ** 20 * P.per_mib(W.price['premium'])
+        self.cost['compute'] += self.coord_cpu_s / 3600. * P.COMPUTE_VCPU_H
         self.cost['storage'] += self.cache_mib_s / 1024. / 3600. * P.STORAGE_GB_MONTH / P.HOURS_PER_MONTH
         self.wall = _time.perf_counter() - c0
         return self.summary()
@@ -641,7 +798,7 @@ class Engine:
     def _account(self, tr, f, b, path):
         s = f.src; W = self.w
         cost = b * s.price; self.cost[s.comp] += cost; tr.paid += cost
-        if s.cls == 'cdn' and self.arm.pull_through and self.edc[tr.isp] is not None:   # misses pass the edge
+        if s.cls == 'cdn' and self.arm.pull_through and self.edge_bill == 'all' and self.edc[tr.isp] is not None:   # misses pass the edge
             self.cost['edge'] += b * P.per_mib(W.price['edge'])
         self.bytes[s.cls] += b
         if s.ext: self.ext_mib += b
@@ -697,6 +854,16 @@ class Engine:
         st.played += adv; st.buffer -= adv
         if adv < min(dt, left) - EPS: st.stall += min(dt, left) - adv
 
+    def _done_time(self, tr, t, dt, got0):
+        """Completion inside the slot, interpolated from the bytes credited during it (files);
+        streams end at the slot end."""
+        if tr.stream is not None: return t + dt
+        g0 = got0.get(id(tr))
+        if g0 is None: return t + dt
+        need = tr.size - g0; gained = tr.got - g0
+        frac = min(1., max(0., need / gained)) if gained > 1e-12 else 1.
+        return max(tr.start, t) + (t + dt - max(tr.start, t)) * frac
+
     def _finished(self, tr, t):
         if tr.stream is not None: return tr.stream.played >= tr.stream.watch - EPS
         return tr.got >= tr.size - 1e-6
@@ -734,6 +901,18 @@ class Engine:
             self._admit(tr)
         self.rows.append(row)
 
+    def place_edge(self, isp, o, t):
+        """Coordinator placement: fill the ISP edge cache with object o from the cheapest CDN. Charged
+        as fill bytes (external traffic); usable after fill time at the edge's fill rate. The fill
+        path is not simulated on the shared links (stated simplification)."""
+        c = self.edc[isp]; W = self.w
+        if c is None or c.has(o.id) or o.size > c.cap: return False
+        c.admit(o.id, o.size, prefetch=True)
+        if not c.has(o.id): return False
+        self.cost['fill'] += o.size * P.per_mib(W.price['budget']); self.ext_mib += o.size
+        self.edge_ready[(isp, o.id)] = t + o.size / EDGE_FILL_MIB_S
+        return True
+
     def _admit(self, tr):
         o = tr.obj; W = self.w
         for c, fill_extra in ((self.gwc[tr.hh.id], False), (self.edc[tr.isp], True)):
@@ -763,7 +942,7 @@ class Engine:
                    n_streams=len(streams), stall_s=sum(r['stall'] for r in streams), played_s=sum(r['played'] for r in streams),
                    startup_s=sum(r['startup'] for r in streams), qoe_sum=sum(r['qoe'] for r in streams),
                    bitrate_sum=sum(r['bitrate'] for r in streams),
-                   integrity=dict(self.integrity), waste_mib=dict(self.waste), ctrl_msgs=self.ctrl_msgs, cpu_s=dict(self.cpu_s), energy_j=self.energy_j,
+                   integrity=dict(self.integrity), waste_mib=dict(self.waste), ctrl_msgs=self.ctrl_msgs, coord_cpu_s=self.coord_cpu_s, cpu_s=dict(self.cpu_s), energy_j=self.energy_j,
                    wall_s=self.wall)
         return out
 

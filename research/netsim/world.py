@@ -23,7 +23,7 @@ class Link:
         self.off = off; self.per = per; self.scale = scale; self.kind = kind
     def cap(self, k):
         c = self.base
-        if self.mod is not None: c *= self.mod[min(k, len(self.mod) - 1)]
+        if self.mod is not None: c *= self.mod[min(int(k * self.per + 1e-9), len(self.mod) - 1)]
         if self.ser is not None: c = self.scale * self.ser[(self.off + int(k * self.per)) % len(self.ser)]
         return max(c, 0.)
 
@@ -81,13 +81,16 @@ class World:
     n_isp: int; n_region: int; cdns: tuple; price: dict
     agg_down: list; agg_up: list; peering: dict; edge_out: list; cdn_flow: dict
     edge_cache_mib: list; features: dict
+    res: float = 1.        # resolution (s) of the time series (cdn_flow, link mod); independent of dt
     def slot(self, t): return min(int(t / self.dt + 1e-9), self.n_slots - 1)
 
 # --- generator -----------------------------------------------------------------------------------
 def make_world(split, family, index, n_users, hours=3., dt=1., start_hour=None):
+    hours = float(hours)                   # the seed string must not depend on int vs float (2 vs 2.0)
     r = random.Random(f'idal-net-v6|{split}|{family}|{index}|{n_users}|{hours}')
     nb = family in P.NO_BENEFIT
     t_arr = hours * 3600.; horizon = t_arr + P.DRAIN_MAX_S; n = int(math.ceil(horizon / dt))
+    n1 = int(math.ceil(horizon))          # series on a 1 s grid, so the world does not depend on dt
     if start_hour is None:
         start_hour = 18. if family == 'congested_evening' else r.choice((9., 14., 19.))
     n_region = 1 if n_users <= 100 else (3 if n_users <= 2000 else 8)
@@ -99,8 +102,8 @@ def make_world(split, family, index, n_users, hours=3., dt=1., start_hour=None):
     cong = {'congested_evening': (3e-4, (.5, .8)), 'n2_urgent_uncongested': (0., (0., 0.))}.get(family, (1e-4, (.3, .6)))
     isp_mod = []
     for _ in range(n_isp):
-        ar = _ar_series(r, n, .1, .995, cong[0], cong[1], 900. / dt)
-        isp_mod.append([max(.05, _diurnal((start_hour + k * dt / 3600.) % 24) * a) for k, a in enumerate(ar)])
+        ar = _ar_series(r, n1, .1, .995, cong[0], cong[1], 900.)
+        isp_mod.append([max(.05, _diurnal((start_hour + k / 3600.) % 24) * a) for k, a in enumerate(ar)])
     tier = r.randrange(4); cp = P.CDN_TIERS[tier]
     flat = family == 'n1_single_flat'
     price = dict(premium=cp['premium'], mid=cp['mid'], budget=cp['budget'],
@@ -112,7 +115,7 @@ def make_world(split, family, index, n_users, hours=3., dt=1., start_hour=None):
         q = {'premium': (30., 120.), 'mid': (15., 80.), 'budget': (8., 60.)}[c]
         for g in range(n_region):
             base = _logu(r, *q)
-            ser = _ar_series(r, n, .25, .99, 2e-5 if c == 'premium' else 6e-5, (.7, 1.), 300. / dt, floor=0.)
+            ser = _ar_series(r, n1, .25, .99, 2e-5 if c == 'premium' else 6e-5, (.7, 1.), 300., floor=0.)
             cdn_flow[(c, g)] = (base, ser)
     # households / sites
     households = []; devices = []
@@ -159,10 +162,10 @@ def make_world(split, family, index, n_users, hours=3., dt=1., start_hour=None):
         dn = sum(links[h.down].base for h in households if h.isp == i) or 1.
         upc = sum(links[h.up].base for h in households if h.isp == i) or 1.
         ov = r.uniform(*over)
-        agg_down.append(L(f'isp{i}.agg_down', dn / ov, 'agg', mod=isp_mod[i]))
-        agg_up.append(L(f'isp{i}.agg_up', max(upc, dn / 4) / ov, 'agg', mod=isp_mod[i]))
+        agg_down.append(L(f'isp{i}.agg_down', dn / ov, 'agg', mod=isp_mod[i], per=dt))
+        agg_up.append(L(f'isp{i}.agg_up', max(upc, dn / 4) / ov, 'agg', mod=isp_mod[i], per=dt))
         for c in cdns:
-            peering[(c, i)] = L(f'{c}.isp{i}', dn / ov * r.uniform(.5, 1.5), 'peering', mod=isp_mod[i])
+            peering[(c, i)] = L(f'{c}.isp{i}', dn / ov * r.uniform(.5, 1.5), 'peering', mod=isp_mod[i], per=dt)
         edge_out.append(L(f'isp{i}.edge', dn / ov * r.uniform(.3, 1.), 'edge'))
     edge_cache = [(r.choice((0., 2000., 10000.)) if r.random() < .7 else 0.) * P.GB for _ in range(n_isp)]
     objs, reqs = _demand(r, family, households, devices, t_arr, real)
