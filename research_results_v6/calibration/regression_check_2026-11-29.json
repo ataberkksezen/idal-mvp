@@ -1,0 +1,4 @@
+{"note": "Regression check of the adopted 256 MiB gate on v6cal2 after the bottleneck-aware, edge-billing, distinct-content and completion-interpolation engine changes. Not a new gate (v6cal2 was already used).",
+ "lpmpc": {"n": 20, "median_time_err": 0.0385, "median_signed": 0.0322, "p90_time_err": 0.1875, "total_cost_err": -0.0340},
+ "hybrid_all": {"n": 19, "median_time_err": 0.0200, "median_signed": -0.0049, "p90_time_err": 0.2648, "total_cost_err": -0.0103},
+ "before": {"lpmpc": {"median_time_err": 0.039, "total_cost_err": -0.033}}}

@@ -136,6 +136,11 @@ class Arm:
     # dearer than the cheapest CDN): None (off) | 'perfect' (diagnostic: counterfactual rate
     # allocation with the true link capacities and every other flow) | 'deploy' (receiver-side
     # estimate from the transfer's own per-source goodput and the device's history; probing).
+    price_override = None    # cost-only reference arms: {price key: USD/GB} replacing the world's prices
+    free_cls = ()            # object classes delivered free of egress (public model hosting reference)
+    catalogue_storage = False  # charge storage of the whole catalogue for the horizon (zero-egress reference)
+    coop = False             # cooperative edge caching: hash-partitioned across the region's edges
+    gw_mode = None           # gateway study: None (direct) | 'forward' (routed hop) | 'proxy' (application proxy relays over the LAN)
     ba = None; ba_theta = .25; ba_alpha = .4; ba_probe_s = 60.; ba_hopeless = False; ba_ref = 'telemetry'
     def order_key(self, s): return (s.price, s.key)                 # source preference for the planner
     def start_time(self, eng, q): return q.t
@@ -187,6 +192,9 @@ class Flow:
 # --- engine --------------------------------------------------------------------------------------
 class Engine:
     def __init__(self, world, arm, verify=True, corrupt=None, plan_s=PLAN_S):
+        if arm.price_override:
+            import copy
+            world = copy.copy(world); world.price = {**world.price, **arm.price_override}
         self.w = world; self.arm = arm; self.verify = verify; self.corrupt = corrupt or {}; self.plan_s = plan_s
         W = world
         self.cost = Counter(); self.bytes = Counter(); self.ext_mib = 0.; self.net_mib = 0.; self.lan_mib = 0.
@@ -214,16 +222,25 @@ class Engine:
         self._slot = None                          # last slot's rate allocation (perfect-knowledge estimator only)
         self.exp = {}                              # (device, source key) -> best goodput this device has seen
         self.ba_stats = Counter()
+        self.cdn_ts = Counter()                    # (cdn, 5-min bucket) -> MiB, for re-pricing under other structures
+        # Distinct content per sharing group: peers only copy what entered the group from outside
+        # (CDN, edge, mobile). Without this cap the independent-piece-set approximation lets two
+        # devices pump pieces back and forth and create content (bug found 2026-11-29).
+        self.ingress = Counter()                   # (object id, group) -> MiB that entered the group
 
     # -- discovery ------------------------------------------------------------------------------
     def _cdn_src(self, tr, c, k):
         W = self.w; hh = tr.hh; base, ser = W.cdn_flow[(c, hh.region)]
-        path = ((W.peering[(c, hh.isp)], 1), (W.agg_down[hh.isp], 1), (hh.down, 1), (hh.lan, 1))
+        gm = self.arm.gw_mode                                 # gateway study: how the household box handles HTTP
+        path = ((W.peering[(c, hh.isp)], 1), (W.agg_down[hh.isp], 1), (hh.down, 1), (hh.lan, 2 if gm == 'proxy' else 1))
         av = W.features.get('cdn_avail')                      # calibration worlds: partial holders
         avail = math.inf if av is None else av[c] * (tr.size - tr.got)
         lat = W.features.get('src_lat', {}).get(c, LAT['cdn']); conc = W.features.get('src_conc', {}).get(c, CONC['cdn'])
+        if gm == 'forward': lat += .002                         # one more routed hop
+        elif gm == 'proxy': lat += .005                         # proxy: extra hop + request relay
         piece = W.features.get('piece_mib', PIECE['cdn'])
-        return Src(('cdn', c), 'cdn', P.per_mib(W.price[c]), path,
+        price = 0. if tr.obj.cls in self.arm.free_cls else P.per_mib(W.price[c])
+        return Src(('cdn', c), 'cdn', price, path,
                    lambda k, b=base, s=ser, l=lat, n=conc, p=piece, f=W.dt / W.res: _eff(b * s[min(int(k * f + 1e-9), len(s) - 1)], l, n, p),
                    avail, True, 'cdn_' + c)
 
@@ -235,7 +252,14 @@ class Engine:
         if arm.gw and self.gwc[hh.id] is not None:
             a = self._cached(self.gwc[hh.id], tr)
             if a > EPS: out.append(Src(('gw', hh.id), 'gw', 0., ((hh.lan, 1),), None, a, False, 'gw'))
-        if arm.edge and self.edc[hh.isp] is not None:
+        if arm.edge and arm.coop:
+            e = self._owner_edge(hh, o)
+            if e is not None and e != hh.isp:
+                a = self._cached(self.edc[e], tr)
+                if self.edge_ready.get((e, o.id), 0.) > t: a = 0.
+                if a > EPS: out.append(Src(('edge', e), 'edge', P.per_mib(W.price['edge']),
+                                           ((W.edge_out[e], 1), (W.agg_down[hh.isp], 1), (hh.down, 1), (hh.lan, 1)), None, a, False, 'edge'))
+        if arm.edge and self.edc[hh.isp] is not None and (not arm.coop or self._owner_edge(hh, o) == hh.isp):
             a = self._cached(self.edc[hh.isp], tr)
             if self.edge_ready.get((hh.isp, o.id), 0.) > t: a = 0.          # placed copy still filling
             if a > EPS: out.append(Src(('edge', hh.isp), 'edge', P.per_mib(W.price['edge']),
@@ -255,6 +279,20 @@ class Engine:
                     lat = LAT['peer'] * (2. if h2.isp != hh.isp else 1.)
                     out.append(Src(('peer', d2), 'peer', fee, path, lambda k, u=up, l=lat: _eff(u, l, CONC['peer'], PIECE['peer']),
                                    a, h2.isp != hh.isp, 'peer', d2))
+        if o.cls != 'stream':                      # cap peer/cache supply by the group's distinct content
+            g = self._group(tr); room = self.ingress[(o.id, g)]
+            if o.prev is not None: room += o.overlap * min(self.ingress[(o.prev, g)], W.objs[o.prev].size)   # chunk dedup
+            room = max(0., room - tr.got)
+            ps = [x for x in out if x.cls in ('peer', 'lanpeer', 'gw')]
+            tot = sum(x.avail for x in ps)
+            if tot > room:
+                keep = []
+                for x in out:
+                    if x.cls in ('peer', 'lanpeer', 'gw'):
+                        x.avail = x.avail * room / tot if tot > 0 else 0.
+                        if x.avail <= EPS: continue
+                    keep.append(x)
+                out = keep
         if arm.mobile:
             for d2 in hh.devices:
                 dv = W.devices[d2]
@@ -263,6 +301,13 @@ class Engine:
                 out.append(Src(('mob', d2), 'mob', P.per_mib(W.price[c] + dv.mob_price), ((dv.mob, 1), (hh.lan, 2)),
                                None, math.inf, True, 'mobile', d2))
         return arm.filter(self, tr, out, t)
+
+    def _owner_edge(self, hh, o):
+        """Cooperative caching: the region's edges partition the catalogue by object hash."""
+        c = [i for i in range(self.w.n_isp) if i // 2 == hh.region and self.edc[i] is not None]
+        if not c: return None
+        key = o.family_id if o.cls == 'stream' else o.id
+        return c[(key * 2654435761) % 2 ** 32 % len(c)]
 
     def _pick_one(self, tr):
         W = self.w; need = P.mbit(25.)
@@ -306,6 +351,17 @@ class Engine:
             out = sorted(out, key=pref)[:K_PEERS]
         return out
 
+    def _group(self, tr):
+        """The set of devices that can exchange this object's pieces with the requester."""
+        sc = tr.obj.scope
+        if not self.arm.peers or sc == 'household': return ('h', tr.hh.id)
+        if sc == 'isp': return ('i', tr.isp)
+        return ('a',)
+
+    def _ingress(self, tr, cls, x):
+        if cls in ('cdn', 'edge', 'mob') and tr.stream is None:
+            self.ingress[(tr.obj.id, self._group(tr))] += x
+
     def _peer_avail(self, tr, d2):
         o = tr.obj
         if o.cls == 'stream':
@@ -342,6 +398,17 @@ class Engine:
         if mode == 'parallel':
             self._free_all(tr, order); return
         view = self._view(tr, t)
+        if mode == 'steer':
+            # conventional cost-aware multi-CDN steering: every cache/peer source in parallel, plus ONE
+            # CDN - the cheapest whose observed goodput (with the others) meets the deadline rate,
+            # else the fastest
+            cd = sorted((x for x in order if x.cls == 'cdn'), key=lambda x: (x.price, x.key))
+            ot = [x for x in order if x.cls != 'cdn']
+            have = sum(view[x.key] for x in ot) / self.arm.safety; req = need / T; pick = None
+            for c in cd:
+                if have + view[c.key] / self.arm.safety >= req: pick = c; break
+            if pick is None and cd: pick = max(cd, key=lambda x: (view[x.key], -x.price))
+            self._free_all(tr, ot + ([pick] if pick else [])); return
         if self.arm.ba:
             order, cheap = self._ba_filter(tr, t, k, order, view, need, T)
         alloc = self._lp(tr, order, T, 1., None, view)
@@ -391,6 +458,18 @@ class Engine:
             else: self.ba_stats['skip'] += 1
         keys = {s.key for s in cheap + keep}
         return [s for s in order if s.key in keys], cheap
+
+    def _ba_stream(self, tr, order):
+        cdn = [s.price for s in order if s.cls == 'cdn']
+        if not cdn: return order
+        p0 = min(cdn)
+        buy = [s for s in order if s.cls in ('cdn', 'mob') and s.price > p0 * (1 + 1e-9) + 1e-15]
+        if not buy: return order
+        cheap = [s for s in order if s not in buy]; view = dict(tr.est)
+        m = self._m_perfect(tr, self._k, cheap, buy) if self.arm.ba == 'perfect' else self._m_deploy(tr, self.now - self.w.dt, cheap, buy, view)
+        keep = {s.key for s in buy if m[s.key] >= self.arm.ba_theta * max(view.get(s.key, .05), .05) and m[s.key] > .01}
+        self.ba_stats['stream_buy'] += len(keep); self.ba_stats['stream_skip'] += len(buy) - len(keep)
+        return [s for s in order if s not in buy or s.key in keep]
 
     def _m_perfect(self, tr, k, cheap, buy):
         """Diagnostic estimator with perfect knowledge: re-run last slot's weighted max-min
@@ -502,7 +581,10 @@ class Engine:
         for i, s in enumerate(order):
             take = min(left, s.avail, tr.est[s.key] * T / self.arm.safety)
             q[s.key] = math.inf if i == 0 else take; left -= take
-        if left > EPS: q = {s.key: math.inf for s in order}
+        if left > EPS:
+            if self.arm.ba:                                  # bottleneck-aware: buy only capacity that adds rate
+                order = self._ba_stream(tr, order)
+            q = {s.key: math.inf for s in order}
         tr.quota = {kk: v for kk, v in q.items() if v > EPS}
 
     # -- per-slot byte allowances, endgame (files) ----------------------------------------------
@@ -570,7 +652,7 @@ class Engine:
                 self.integrity['detected_mib'] += bad; good -= bad
                 tr.pat[frozenset()] = tr.pat.get(frozenset(), 0.) + bad
             else: self.integrity['undetected_mib'] += bad
-        tr.got = min(tr.size, tr.got + good); tr.by_src[s.cls] += good
+        tr.got = min(tr.size, tr.got + good); tr.by_src[s.cls] += good; self._ingress(tr, s.cls, good)
         self._hold(tr.dev.id, tr.obj, tr.got)
 
     def _fail(self, tr, key, why):
@@ -615,7 +697,7 @@ class Engine:
                 self.waste['dup'] += fd.prog; tr.flows.pop(dk); tr.dup = None
             elif fd.res <= 1e-9:                              # the duplicate won: the pieces are done
                 x = fs.res + fs.prog; self.waste['dup'] += fs.prog; tr.flows.pop(sk)
-                tr.got = min(tr.size, tr.got + x); tr.by_src[fd.src.cls] += x; self._hold(tr.dev.id, tr.obj, tr.got)
+                tr.got = min(tr.size, tr.got + x); tr.by_src[fd.src.cls] += x; self._ingress(tr, fd.src.cls, x); self._hold(tr.dev.id, tr.obj, tr.got)
                 fd.dup_of = None; fd.prog = 0.; fd.rp = {}; fd.last = t1; tr.dup = None
         if tr.dup is None and self.arm.aware and self.arm.planner != 'single' and sum(tr.pat.values()) <= 1e-9:
             self._start_dup(tr, t1)
@@ -708,7 +790,7 @@ class Engine:
         pend = sorted(((arm.start_time(self, q), q) for q in W.requests), key=lambda x: (x[0], x[1].id)); pi = 0
         k = 0; links = W.links
         while k < W.n_slots and (pi < len(pend) or self.active):
-            t = k * dt; self.now = t + dt
+            t = k * dt; self.now = t + dt; self._k = k
             if not self.active and pi < len(pend) and pend[pi][0] > t + dt:
                 k = int(pend[pi][0] / dt); continue
             while pi < len(pend) and pend[pi][0] < t + dt:
@@ -716,7 +798,9 @@ class Engine:
             c1 = _time.process_time(); arm.on_slot(self, t); self.coord_cpu_s += _time.process_time() - c1
             # plan and build flows
             paths, wts, caps, fl = [], [], [], []; vcap = {}
-            got0 = {id(tr): tr.got for tr in self.active if tr.stream is None}
+            # bytes still to deliver at slot start (got + bytes of in-flight pieces already received)
+            got0 = {id(tr): tr.got + sum(f.prog for f in tr.flows.values() if f.dup_of is None) for tr in self.active if tr.stream is None}
+            self._dsl = Counter()                  # bytes delivered per transfer in this slot
             for tr in self.active:
                 if tr.start > t + dt: continue
                 if t >= tr.next_plan:
@@ -754,6 +838,13 @@ class Engine:
                 lc = {l: (vcap[l] if isinstance(l, tuple) else links[l].cap(k)) for p in paths for l, _ in p}
                 rates = allocate(paths, wts, caps, lc)
                 if arm.ba == 'perfect': self._slot = (paths, wts, caps, lc, fl)
+                if getattr(arm, 'track_links', False):           # coordinator telemetry: per-link and per-flow rates
+                    ll = Counter(); fr = {}
+                    for (tr, f, frac), rate, pth in zip(fl, rates, paths):
+                        fr[(tr.q.id, f.src.key)] = rate
+                        for l, m in pth:
+                            if not isinstance(l, tuple): ll[l] += rate * m
+                    self.link_load = ll; self.flow_rate = fr
                 tot = Counter()
                 for (tr, f, frac), rate in zip(fl, rates): tot[id(tr)] += rate
                 for tr in {id(x[0]): x[0] for x in fl}.values():
@@ -764,7 +855,11 @@ class Engine:
                         if tr.stream is not None: tr.est[f.src.key] = (1 - EWMA) * tr.est[f.src.key]
                         continue
                     self._account(tr, f, b, p)
-                    if tr.stream is not None: tr.est[f.src.key] = (1 - EWMA) * tr.est[f.src.key] + EWMA * (rate / max(frac, EPS))
+                    if tr.stream is not None:
+                        tr.est[f.src.key] = (1 - EWMA) * tr.est[f.src.key] + EWMA * (rate / max(frac, EPS))
+                        if arm.ba == 'deploy':
+                            tr.nobs[f.src.key] += 1; dk = (tr.dev.id, f.src.key)
+                            if tr.est[f.src.key] > self.exp.get(dk, PRIOR[f.src.cls]): self.exp[dk] = tr.est[f.src.key]
                     self.warm[(tr.dev.id, f.src.key)] = t + dt
             for tr in self.active:
                 if tr.stream is None and tr.flows: self._after_slot(tr, t, t + dt)
@@ -781,6 +876,9 @@ class Engine:
         self.cost['control'] += self.ctrl_msgs * P.CONTROL_MSG_BYTES / 2 ** 20 * P.per_mib(W.price['premium'])
         self.cost['compute'] += self.coord_cpu_s / 3600. * P.COMPUTE_VCPU_H
         self.cost['storage'] += self.cache_mib_s / 1024. / 3600. * P.STORAGE_GB_MONTH / P.HOURS_PER_MONTH
+        if arm.catalogue_storage:                          # origin storage of every object for the horizon
+            cat = sum(o.size for o in W.objs)
+            self.cost['storage'] += cat / 1024. * P.STORAGE_GB_MONTH * (W.n_slots * dt / 3600.) / P.HOURS_PER_MONTH
         self.wall = _time.perf_counter() - c0
         return self.summary()
 
@@ -798,6 +896,7 @@ class Engine:
     def _account(self, tr, f, b, path):
         s = f.src; W = self.w
         cost = b * s.price; self.cost[s.comp] += cost; tr.paid += cost
+        if s.cls == 'cdn': self.cdn_ts[(s.key[1], int(self.now // 300.))] += b      # 5-min billing samples
         if s.cls == 'cdn' and self.arm.pull_through and self.edge_bill == 'all' and self.edc[tr.isp] is not None:   # misses pass the edge
             self.cost['edge'] += b * P.per_mib(W.price['edge'])
         self.bytes[s.cls] += b
@@ -808,6 +907,7 @@ class Engine:
             if W.links[l].kind == 'lan': self.lan_mib += b * m
         good = b
         if tr.stream is None:                                 # files: pieces credit on completion (_credit)
+            self._dsl[id(tr)] += b
             f.bytes += b; f.res = max(0., f.res - b); f.prog += b
             if self.stall_timeouts and b > 1e-9: f.last = self.now     # progress resets a stall timeout
             if f.dup_of is None: self._credit(tr, f)
@@ -860,7 +960,7 @@ class Engine:
         if tr.stream is not None: return t + dt
         g0 = got0.get(id(tr))
         if g0 is None: return t + dt
-        need = tr.size - g0; gained = tr.got - g0
+        need = tr.size - g0; gained = self._dsl.get(id(tr), 0.)      # delivered, not credited, bytes
         frac = min(1., max(0., need / gained)) if gained > 1e-12 else 1.
         return max(tr.start, t) + (t + dt - max(tr.start, t)) * frac
 
@@ -890,7 +990,8 @@ class Engine:
             qoe = (sum(segs) - sw - P.LADDER_MBIT[-1] * (st.stall + startup)) / len(segs)
             row.update(kind='stream', played=st.played, stall=st.stall, startup=startup, bitrate=sum(segs) / len(segs),
                        qoe=qoe, size=sum(st.rung_bytes.values()))
-            for c in (self.gwc[tr.hh.id], self.edc[tr.isp]):
+            ed = self._owner_edge(tr.hh, o) if self.arm.coop else tr.isp
+            for c in (self.gwc[tr.hh.id], self.edc[ed] if ed is not None else None):
                 if c is not None:
                     for r, b in st.rung_bytes.items():
                         key = ('s', st.title, r)
@@ -915,7 +1016,8 @@ class Engine:
 
     def _admit(self, tr):
         o = tr.obj; W = self.w
-        for c, fill_extra in ((self.gwc[tr.hh.id], False), (self.edc[tr.isp], True)):
+        ed = self._owner_edge(tr.hh, o) if self.arm.coop else tr.isp
+        for c, fill_extra in ((self.gwc[tr.hh.id], False), (self.edc[ed] if ed is not None else None, True)):
             if c is None: continue
             if c.has(o.id): c.touch(o.id); continue
             if fill_extra:
@@ -943,7 +1045,9 @@ class Engine:
                    startup_s=sum(r['startup'] for r in streams), qoe_sum=sum(r['qoe'] for r in streams),
                    bitrate_sum=sum(r['bitrate'] for r in streams),
                    integrity=dict(self.integrity), waste_mib=dict(self.waste), ctrl_msgs=self.ctrl_msgs, coord_cpu_s=self.coord_cpu_s, cpu_s=dict(self.cpu_s), energy_j=self.energy_j,
-                   wall_s=self.wall)
+                   wall_s=self.wall, start_hour=self.w.start_hour,
+                   cdn_ts={f'{c}|{b}': v for (c, b), v in self.cdn_ts.items()},
+                   cdn_price={c: self.w.price[c] for c in self.w.cdns})
         return out
 
 def simulate(world, arm, **kw):

@@ -138,3 +138,40 @@ Integrity is a hard requirement, not a margin. Any arm with an undetected corrup
     - sensitivity `'all'`: it is also charged on forwarded misses. This is the model of the interim report, where `do_like`'s edge charges exceeded its CDN spend.
     - Both are reported for every arm.
   - **World seed:** `hours` is normalised to float, so `hours=2` and `hours=2.0` give the same world. Every logged run used the float form, so no result changes.
+- **2026-11-29, completion plan approved by the user** (`research/V6_COMPLETION_PLAN.md`). Recorded before any `v6dev` workload was run.
+  - **Tuning at 100 users:** each arm's knob grid (plan §2, frozen together with the dev code) is tuned on `v6dev` at 100 users. The chosen setting per arm is then confirmed at 1,000 users on `v6dev`, and the selection rules of §3 are applied at 1,000 users. The primary contrast stays at 1,000 users on `v6final`.
+    - Reason: the measured cost of tuning at 1,000 users is 25–40 CPU h, against the ~8 h budget.
+  - **model_sites:** if the engine speed-up does not make 1,000-user model_sites jobs fit, that family runs at 100 users only, and this is reported as a deviation.
+  - **Candidate sets** (§3): `lpmpc_ba` is a setting of the `lpmpc_indep` candidate (its purchase knob), not a separate candidate. The IDAL configurations gain the execution-engine knob (bottleneck-aware purchasing) and a rolling-horizon allocation variant (`rh`).
+- **2026-11-29, dev design frozen** (`research/netsim/grid.py`, before any `v6dev` workload was run).
+  - **Knob grids:** 48 settings over 9 arms, as in `V6_COMPLETION_PLAN.md` §2.
+  - **Reference:** `shared_fair` at its default setting.
+  - **Horizon:** 2 h of arrivals (reduction 1, as listed).
+  - **model_sites is not tuned:** one 100-user job takes about 10 CPU min, so its grid alone would need about 16 CPU h. Each arm keeps the setting chosen on the other seven families. model_sites runs at 100 users only, on dev and final, and is reported as a deviation.
+  - **Oracle instances:** the fresh seed string `v6oracle` gives 3 instances per file family, at 10 users and 1 h of arrivals.
+    - Slots are 2 s, or 5–10 s when the horizon exceeds 2.5 h. The design's 10 s slots rounded short urgent deadlines away.
+    - Streams are excluded from these instances.
+- **2026-11-29, simulator bug fixed before any valid dev result** (a first dev run was stopped and discarded: `research_results_v6/dev/dev100_PEER_PUMP_BUG.jsonl`).
+  - **The bug:** the oracle could not reproduce a simulated `do_like` schedule. In that schedule, two households in different ISPs each completed a 116 GB game with 133 GB of CDN bytes in total, which is physically impossible. The engine's independent-piece-set approximation let devices hand each other back pieces they had received from each other, creating content.
+  - **The fix:** peer, LAN and gateway supply is capped by the distinct content that entered the sharing group (household, or ISP/any for peer-sharing scopes) from CDN, edge or mobile sources. Chunk-dedup overlap from the previous version is credited. A new test checks that every household completing an object took in at least its size from outside.
+  - **Results that are invalid for arms using peers or LAN reuse:** the earlier diagnostic results in `research_results_v6/{smoke,ba,pricing}` and the interim report. Nothing pre-registered had been run.
+  - **Test changed:** `test_dedup_reduces_external_bytes` became `test_dedup_does_not_add_external_bytes`. After the fix, dedup is within noise on its world (+0.3% external bytes).
+- **2026-11-29, tuning rule when no setting is CI-equivalent** (decided on partial dev data covering 3 of 7 families; before final).
+  - **Problem:** with 14 dev workloads, the 95% CIs on p95 urgent completion time are about ±20–50%. In the first dev results, no setting of any arm passed the §4 CI test except the reference itself. §3 does not say how to tune in that case.
+  - **Rule, identical for every arm:**
+    1. Take the cheapest CI-equivalent setting. Within 0.5% of cost, prefer less control traffic.
+    2. If there is none, take the cheapest setting whose point estimates meet every margin.
+    3. If there is none, take the setting with the fewest point-estimate margin failures, then the cheapest.
+  - **Unchanged:**
+    - the strongest-conventional rule of §3;
+    - `shared_fair` remains a candidate and is equivalent to itself;
+    - the final test, which uses the full CI margins of §4.
+- **2026-11-29, post-hoc addition to the IDAL grid after the dev100 results (favours IDAL).**
+  - **Why:** every round-1 IDAL setting shaped household downlinks. Shaping postpones background transfers, and every such setting failed the worst-decile-slowdown margin by +440% to +2,600%.
+  - **What was added:** 8 settings with `shape=False` (`grid.GRID_ROUND2_IDAL`), tuned at 100 users with the same rule as round 1.
+  - **Fairness to the baselines:** conventional arms get no second round. This is a researcher degree of freedom used in IDAL's favour, and the report states it.
+- **2026-11-29, compute reductions (measured: a 1,000-user job takes about 500 CPU s, twice the estimate).**
+  - **Dev confirmation at 1,000 users:** one workload per family (index 0) instead of two.
+  - **Final:** 3 workloads per family (listed reduction 4).
+  - **Reference arms** (budget CDN volume price, zero egress, public model hosting): computed by re-pricing the bytes of the `cdn_only` runs, not as separate simulations. They are price changes of the same delivery method, so the bytes are identical by construction.
+  - **Oracle:** the deadline slot counts in proportion to the time before the deadline. Without this, the oracle was up to 20% dearer than the simulated `cdn_only` on DSL households, which is not a valid bound. The oracle also gains a pull-through edge source: free fill, limited to content that has already crossed the ISP from a CDN, which matches the simulator's in-path caches.

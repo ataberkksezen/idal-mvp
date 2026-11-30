@@ -118,6 +118,32 @@ class TestEngine(unittest.TestCase):
         m = e._m_perfect(tr, 0, [cheap], [buy])
         self.assertAlmostEqual(m[buy.key], 0., places=6)
 
+    def test_reference_arms_reprice_only(self):
+        sz, _ = simulate(self.w, make_arm('ref_zero_egress'))
+        self.assertEqual(set(k for k, v in sz['cost'].items() if v > 0), {'storage'})
+        sb, _ = simulate(self.w, make_arm('ref_budget_volume'))
+        sc, _ = simulate(self.w, make_arm('cdn_only', cdn_set='cheapest'))
+        self.assertAlmostEqual(sum(sb['mib'].values()), sum(sc['mib'].values()), places=3)   # same bytes, other prices
+        self.assertAlmostEqual(sb['cost_total'], sum(sb['mib'].values()) * .002 / 1024, places=6)
+
+    def test_ecdn_uses_no_cross_isp_peers(self):
+        from .engine import Engine
+        e = Engine(self.w, make_arm('ecdn_like')); e.run()
+        class S: pass
+        a = make_arm('ecdn_like'); s1 = S(); s1.cls = 'peer'; s1.ext = True; s2 = S(); s2.cls = 'cdn'; s2.ext = True
+        class T: stream = None
+        self.assertEqual(a.filter(e, T(), [s1, s2], 0.), [s2])
+
+    def test_coop_edges_partition_the_catalogue(self):
+        from .engine import Engine
+        w = make_world('test', 'patch_day', 1, 60, hours=.5)
+        e = Engine(w, make_arm('coop_cost')); e.run()
+        owners = {}
+        for i, c in enumerate(e.edc):
+            if c is None: continue
+            for k in c.items:
+                self.assertNotIn(k, owners, 'object cached in two cooperative edges'); owners[k] = i
+
     def test_splits_differ(self):
         a = make_world('v6dev', 'household_mixed', 0, 30, hours=.5); b = make_world('v6final', 'household_mixed', 0, 30, hours=.5)
         self.assertNotEqual([q.t for q in a.requests], [q.t for q in b.requests])
@@ -174,10 +200,12 @@ class TestCoordinator(unittest.TestCase):
             self.assertLessEqual(useful, paid + 1e-6, v)
             self.assertLessEqual(paid, useful * 1.001 + 1., v)
 
-    def test_dedup_reduces_external_bytes(self):
+    def test_dedup_does_not_add_external_bytes(self):
+        # Before the distinct-content fix (2026-11-29) this asserted a reduction; with peers unable
+        # to create content, dedup on this world is within noise (+0.3%), which is a result, not a bug.
         base, _ = simulate(self.w, self.make_joint('hierarchical', dedup=False, shape=False, place=False))
         dd, _ = simulate(self.w, self.make_joint('hierarchical', dedup=True, shape=False, place=False))
-        self.assertLessEqual(dd['ext_mib'], base['ext_mib'] + 1e-6)
+        self.assertLessEqual(dd['ext_mib'], base['ext_mib'] * 1.01 + 1e-6)
 
     def test_decentralized_never_places(self):
         a = self.make_joint('decentralized'); simulate(self.w, a)
@@ -203,3 +231,20 @@ class TestCoordinator(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class TestDistinctContent(unittest.TestCase):
+    def test_peers_cannot_create_content(self):
+        # Every household that completes an object must have had at least its size enter the
+        # household from outside (CDN/edge/mobile), whatever its devices exchange over the LAN.
+        from .engine import Engine
+        from collections import defaultdict
+        w = make_world('test', 'game_release', 0, 100, hours=2.)
+        for arm in ('do_like', 'lpmpc_indep'):
+            e = Engine(w, make_arm(arm)); e.run()
+            done = defaultdict(set)
+            for r in e.rows:
+                if r['kind'] == 'file' and not r['unfinished']:
+                    o = w.objs[w.requests[r['req']].obj]
+                    if o.scope == 'household': done[(o.id, r['hh'])].add(r['req'])
+            for (oid, hh), _ in done.items():
+                self.assertGreaterEqual(e.ingress[(oid, ('h', hh))], w.objs[oid].size * (1 - 1e-6), (arm, oid, hh))

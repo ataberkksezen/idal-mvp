@@ -1,0 +1,101 @@
+{
+ "cdn_only": {
+  "spec": "cdn_only",
+  "flag": "NOT equivalent (fewest point failures: ['reliability', 'p95_urgent', 'worst_decile_slowdown'])",
+  "cost": 51.10429177323703,
+  "saving_vs_ref": [
+   -0.1381464349252779,
+   -0.325284835961969,
+   -0.034920811943800915
+  ],
+  "n_workloads": 14
+ },
+ "cdn_cache": {
+  "spec": "cdn_cache{cdn_set='cheapest'}",
+  "flag": "NOT equivalent (fewest point failures: ['p95_urgent'])",
+  "cost": 47.36070969335874,
+  "saving_vs_ref": [
+   -0.054772916768140556,
+   -0.1371937951866728,
+   0.007702904455137722
+  ],
+  "n_workloads": 14
+ },
+ "p2p_assisted": {
+  "spec": "p2p_assisted{cdn_set='cheapest'}",
+  "flag": "NOT equivalent (fewest point failures: ['reliability', 'p95_urgent'])",
+  "cost": 44.33446460378406,
+  "saving_vs_ref": [
+   0.0126247506370325,
+   -0.012169840916490825,
+   0.04579077433667986
+  ],
+  "n_workloads": 14
+ },
+ "do_like": {
+  "spec": "do_like{bg_http_delay=300.0}",
+  "flag": "NOT equivalent (fewest point failures: ['reliability', 'p95_urgent'])",
+  "cost": 44.753668363013205,
+  "saving_vs_ref": [
+   0.003288641133920578,
+   -0.002634453209311538,
+   0.012930121369213047
+  ],
+  "n_workloads": 14
+ },
+ "shared_fair": {
+  "spec": "shared_fair{bg_http_delay=60.0,urgent_w=4.0}",
+  "flag": "CI-equivalent",
+  "cost": 44.90133273280617,
+  "saving_vs_ref": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "n_workloads": 14
+ },
+ "ecdn_like": {
+  "spec": "ecdn_like{rescue_s=5.0,cdn_set='one'}",
+  "flag": "NOT equivalent (fewest point failures: ['reliability', 'p95_urgent', 'bitrate', 'qoe'])",
+  "cost": 44.60925197513578,
+  "saving_vs_ref": [
+   0.006504946287640756,
+   -0.02528437705038054,
+   0.05880483923074936
+  ],
+  "n_workloads": 14
+ },
+ "coop_cost": {
+  "spec": "coop_cost{cache_policy='lru',safety=1.0}",
+  "flag": "NOT equivalent (fewest point failures: ['reliability', 'p95_urgent', 'startup'])",
+  "cost": 85.04361241827489,
+  "saving_vs_ref": [
+   -0.8940108732260335,
+   -1.3459986197678624,
+   -0.512438750078348
+  ],
+  "n_workloads": 14
+ },
+ "lpmpc_indep": {
+  "spec": "lpmpc_indep{safety=1.0,cdn_set='cheapest'}",
+  "flag": "NOT equivalent (fewest point failures: ['reliability', 'p95_urgent', 'startup'])",
+  "cost": 42.978317384976854,
+  "saving_vs_ref": [
+   0.04282757839889917,
+   0.02033715050839318,
+   0.09244645056025402
+  ],
+  "n_workloads": 14
+ },
+ "idal_joint": {
+  "spec": "idal_joint[rh]{ba='deploy',shape=False,rh_caps=False}",
+  "flag": "NOT equivalent (fewest point failures: ['startup'])",
+  "cost": 62.661450913153374,
+  "saving_vs_ref": [
+   -0.3955365486817981,
+   -0.5874670405267562,
+   -0.22769254951832835
+  ],
+  "n_workloads": 14
+ }
+}

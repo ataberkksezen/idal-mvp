@@ -8,21 +8,26 @@ import ast, json, os, sys, time, warnings
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 def parse_spec(spec):
+    """'name{k=v,...}' -> (name, {k: v}); values are Python literals (dicts allowed)."""
     name, kw = spec, {}
     if '{' in spec:
-        name, rest = spec.split('{', 1); rest = rest.rstrip('}')
-        for part in filter(None, rest.split(',')):
-            k, v = part.split('=', 1); kw[k.strip()] = ast.literal_eval(v.strip())
+        name, rest = spec.split('{', 1); rest = rest[:-1] if rest.endswith('}') else rest
+        call = ast.parse(f'f({rest})', mode='eval').body
+        kw = {k.arg: ast.literal_eval(k.value) for k in call.keywords}
     return name, kw
+
+WORLD_KEYS = ('dt',)        # spec keys that configure the world, not the arm
 
 def build_arm(spec):
     name, kw = parse_spec(spec)
+    for k in WORLD_KEYS: kw.pop(k, None)
     if name.startswith('joint:'):
         from .coordinator import make_joint
         a = make_joint(name.split(':', 1)[1])
         for k, v in kw.items(): setattr(a, k, v)
     else:
         from .arms import make_arm
+        from . import rh                         # registers idal_joint[rh]
         a = make_arm(name, **kw)
     a.name = spec
     return a
@@ -32,14 +37,31 @@ def job(args):
     split, fam, idx, n, hours, spec = args
     from .world import make_world
     from .engine import Engine
-    w = make_world(split, fam, idx, n, hours=hours)
+    wk = {k: v for k, v in parse_spec(spec)[1].items() if k in WORLD_KEYS}
+    w = make_world(split, fam, idx, n, hours=hours, **wk)
     a = build_arm(spec); e = Engine(w, a)
     c0 = time.process_time(); s = e.run()
     s['cpu_s'] = dict(s['cpu_s']); s['job_cpu_s'] = time.process_time() - c0
     s.update(split=split, family=fam, index=idx, spec=spec, hours=hours, ba_stats=dict(e.ba_stats),
              coord_stats=dict(getattr(a, 'stats', {})))
-    s['rows'] = e.rows
+    s['rows'] = compact_rows(w, e.rows)
     return json.loads(json.dumps(s, default=float))
+
+FILE_KEYS = ('cls', 'urgent', 't', 'done', 'deadline', 'met', 'unfinished', 'size', 'ideal', 'cost')
+STREAM_KEYS = ('startup', 'stall', 'played', 'bitrate', 'qoe')
+
+def compact_rows(w, rows):
+    """Per-request rows reduced to what the statistics need. ideal = size / household line rate
+    (the receiver-limited completion time; slowdown = (done - t) / ideal)."""
+    out = []
+    for r in rows:
+        if r['kind'] == 'file':
+            hh = w.households[r['hh']]; line = w.links[hh.down].base
+            r = dict(r, ideal=max(r['size'] / max(line, 1e-9), 1.))
+            out.append(['f'] + [r[k] for k in FILE_KEYS])
+        else:
+            out.append(['s'] + [r[k] for k in STREAM_KEYS])
+    return out
 
 def key(d): return (d['split'], d['family'], d['index'], d['n_users'], d['hours'], d['spec'])
 
