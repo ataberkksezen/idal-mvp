@@ -1,5 +1,7 @@
 # IDAL cost-aware delivery SDK: specification (v0.1)
 
+> **Research prototype.** This library was built during the Phase 6 economic analysis, to run the pilot and to estimate the integration effort. The project stays a scientific experiment: the library is not a product and is not maintained. See [README.md](README.md).
+
 The package is `sdk/idal_sdk/`. It has no dependencies (Python 3.10+ standard library). Tests are in `sdk/tests/` (13, loopback) and examples in `sdk/examples/`.
 
 **What it is.** A client-side library that fetches an object from several authorised sources before a deadline at the lowest cost, verifying every chunk.

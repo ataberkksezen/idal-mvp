@@ -1,5 +1,7 @@
 # IDAL Phase 6 decision memo
 
+> **Historical record of the Phase 6 economic analysis.** The project stays a scientific experiment, so the licensing option below is not being pursued. See [README.md](README.md).
+
 Date: 2026-11-28. The gates and thresholds were frozen before any data in `research/PREREGISTRATION_PHASE6.md`, with the brief's values, which the team confirmed in chat.
 
 ## Recommendation: do not build a production prototype. License the planner if a vendor wants it; otherwise stop.
