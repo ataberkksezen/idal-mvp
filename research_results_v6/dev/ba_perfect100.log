@@ -1,0 +1,15 @@
+14 jobs, 14 to run
+streaming_live   1 n=100 lpmpc_ba_perfect{safety=1.0,ba_theta=0.25} $    0.09 met 0/0 stall      0 cpu     9s
+household_mixed  0 n=100 lpmpc_ba_perfect{safety=1.0,ba_theta=0.25} $   11.13 met 334.0/341 stall      0 cpu    16s
+streaming_live   0 n=100 lpmpc_ba_perfect{safety=1.0,ba_theta=0.25} $    1.25 met 0/0 stall      0 cpu    23s
+patch_day        0 n=100 lpmpc_ba_perfect{safety=1.0,ba_theta=0.25} $    1.57 met 315.0/317 stall      0 cpu    31s
+congested_evening 0 n=100 lpmpc_ba_perfect{safety=1.0,ba_theta=0.25} $    2.76 met 342.0/348 stall      0 cpu    34s
+household_mixed  1 n=100 lpmpc_ba_perfect{safety=1.0,ba_theta=0.25} $    1.52 met 361.0/365 stall      0 cpu    47s
+office_site      1 n=100 lpmpc_ba_perfect{safety=1.0,ba_theta=0.25} $    1.58 met 414/416 stall      0 cpu     3s
+office_site      0 n=100 lpmpc_ba_perfect{safety=1.0,ba_theta=0.25} $    0.74 met 379.0/424 stall      0 cpu    12s
+congested_evening 1 n=100 lpmpc_ba_perfect{safety=1.0,ba_theta=0.25} $    6.61 met 388.0/400 stall      0 cpu    79s
+metered_mobile   0 n=100 lpmpc_ba_perfect{safety=1.0,ba_theta=0.25} $    7.34 met 366.0/378 stall      0 cpu    80s
+game_release     1 n=100 lpmpc_ba_perfect{safety=1.0,ba_theta=0.25} $    9.78 met 108.0/131 stall      0 cpu   122s
+patch_day        1 n=100 lpmpc_ba_perfect{safety=1.0,ba_theta=0.25} $    2.97 met 273.0/294 stall      0 cpu   126s
+metered_mobile   1 n=100 lpmpc_ba_perfect{safety=1.0,ba_theta=0.25} $    3.38 met 359.0/382 stall      0 cpu   154s
+game_release     0 n=100 lpmpc_ba_perfect{safety=1.0,ba_theta=0.25} $   14.22 met 113.0/150 stall      0 cpu   240s

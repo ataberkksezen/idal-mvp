@@ -1,0 +1,280 @@
+congested_evening     0 req  26 max_met None slots 3842  [EXCLUDED: unfinished requests, not comparable]
+     cdn_only                         met  18/26  sim $0.1456  oracle $0.2707  headroom  -86.0%
+     do_like                          met  18/26  sim $0.2256  oracle $0.2707  headroom  -20.0%
+     shared_fair                      met  16/26  sim $0.2252  oracle $0.2707  headroom  -20.2%
+     coop_cost                        met  18/26  sim $0.6220  oracle $0.2707  headroom   56.5%
+     lpmpc_indep{cdn_set='cheapest'}  met  18/26  sim $0.2256  oracle $0.2707  headroom  -20.0%
+     lpmpc_ba                         met  18/26  sim $0.6633  oracle $0.2707  headroom   59.2%
+     joint:hierarchical               met  16/26  sim $0.6821  oracle $0.2707  headroom   60.3%
+     joint@ref 0.2707421929106245  static@ref 0.2707421929106245  static-joint 0.0%
+congested_evening     1 req  20 max_met 20 slots 2463
+     cdn_only                         met  18/20  sim $0.1703  oracle $0.1688  headroom    0.9%
+     do_like                          met  18/20  sim $0.1688  oracle $0.1688  headroom    0.0%
+     shared_fair                      met  18/20  sim $0.1688  oracle $0.1688  headroom    0.0%
+     coop_cost                        met  18/20  sim $0.1693  oracle $0.1688  headroom    0.3%
+     lpmpc_indep{cdn_set='cheapest'}  met  18/20  sim $0.1688  oracle $0.1688  headroom    0.0%
+     lpmpc_ba                         met  18/20  sim $0.2260  oracle $0.1688  headroom   25.3%
+     joint:hierarchical               met  18/20  sim $0.5108  oracle $0.1688  headroom   66.9%
+     joint@ref 0.16883493590907064  static@ref None  (static infeasible at ref reliability)
+congested_evening     2 req  25 max_met 22 slots 3842  [EXCLUDED: unfinished requests, not comparable]
+     cdn_only                         met  21/25  sim $0.1745  oracle $0.2177  headroom  -24.8%
+     do_like                          met  21/25  sim $0.1745  oracle $0.2177  headroom  -24.8%
+     shared_fair                      met  20/25  sim $0.1745  oracle $0.2177  headroom  -24.8%
+     coop_cost                        met  21/25  sim $0.3160  oracle $0.2177  headroom   31.1%
+     lpmpc_indep{cdn_set='cheapest'}  met  21/25  sim $0.1745  oracle $0.2177  headroom  -24.8%
+     lpmpc_ba                         met  21/25  sim $0.2934  oracle $0.2177  headroom   25.8%
+     joint:hierarchical               met  21/25  sim $0.2944  oracle $0.2177  headroom   26.0%
+     joint@ref 0.2177290086140421  static@ref 0.21772900860951608  static-joint -0.0%
+game_release          0 req  11 max_met 6 slots 3842  [EXCLUDED: unfinished requests, not comparable]
+     cdn_only                         met   3/11  sim $1.1412  oracle $1.3307  headroom  -16.6%
+     do_like                          met   3/11  sim $0.6768  oracle $1.3307  headroom  -96.6%
+     shared_fair                      met   4/11  sim $0.6768  oracle $1.3307  headroom  -96.6%
+     coop_cost                        met   3/11  sim $5.6372  oracle $1.3307  headroom   76.4%
+     lpmpc_indep{cdn_set='cheapest'}  met   3/11  sim $0.6768  oracle $1.3307  headroom  -96.6%
+     lpmpc_ba                         met   3/11  sim $1.8284  oracle $1.3307  headroom   27.2%
+     joint:hierarchical               met   3/11  sim $3.2165  oracle $1.3307  headroom   58.6%
+     joint@ref 1.3307294234861775  static@ref None  (static infeasible at ref reliability)
+game_release          1 req  10 max_met 5 slots 3842  [EXCLUDED: unfinished requests, not comparable]
+     cdn_only                         met   4/10  sim $0.7612  oracle $0.7814  headroom   -2.7%
+     do_like                          met   4/10  sim $0.7716  oracle $0.7814  headroom   -1.3%
+     shared_fair                      met   5/10  sim $0.7728  oracle $0.7814  headroom   -1.1%
+     coop_cost                        met   4/10  sim $2.9417  oracle $0.7814  headroom   73.4%
+     lpmpc_indep{cdn_set='cheapest'}  met   4/10  sim $0.7716  oracle $0.7814  headroom   -1.3%
+     lpmpc_ba                         met   4/10  sim $1.6380  oracle $0.7814  headroom   52.3%
+     joint:hierarchical               met   3/10  sim $3.4661  oracle $0.7814  headroom   77.5%
+     joint@ref 0.7814101130578602  static@ref None  (static infeasible at ref reliability)
+game_release          2 req   9 max_met 7 slots 2865
+     cdn_only                         met   4/9  sim $0.9527  oracle $0.7218  headroom   24.2%
+     do_like                          met   5/9  sim $0.8214  oracle $0.7218  headroom   12.1%
+     shared_fair                      met   5/9  sim $0.8186  oracle $0.7218  headroom   11.8%
+     coop_cost                        met   5/9  sim $1.6417  oracle $0.7218  headroom   56.0%
+     lpmpc_indep{cdn_set='cheapest'}  met   5/9  sim $0.8192  oracle $0.7218  headroom   11.9%
+     lpmpc_ba                         met   5/9  sim $1.6800  oracle $0.7218  headroom   57.0%
+     joint:hierarchical               met   4/9  sim $3.1301  oracle $0.7218  headroom   76.9%
+     joint@ref 0.7218156794106934  static@ref None  (static infeasible at ref reliability)
+household_mixed       0 req  20 max_met 19 slots 2538
+     cdn_only                         met  18/20  sim $0.0381  oracle $0.0355  headroom    6.7%
+     do_like                          met  18/20  sim $0.0355  oracle $0.0355  headroom    0.0%
+     shared_fair                      met  18/20  sim $0.0355  oracle $0.0355  headroom   -0.0%
+     coop_cost                        met  18/20  sim $0.1116  oracle $0.0355  headroom   68.1%
+     lpmpc_indep{cdn_set='cheapest'}  met  18/20  sim $0.0355  oracle $0.0355  headroom    0.0%
+     lpmpc_ba                         met  18/20  sim $0.0662  oracle $0.0355  headroom   46.3%
+     joint:hierarchical               met  18/20  sim $0.0543  oracle $0.0355  headroom   34.6%
+     joint@ref 0.035546687685302905  static@ref None  (static infeasible at ref reliability)
+household_mixed       1 req  21 max_met 21 slots 2711
+     cdn_only                         met  20/21  sim $0.1430  oracle $0.1210  headroom   15.4%
+     do_like                          met  21/21  sim $0.1216  oracle $0.1210  headroom    0.5%
+     shared_fair                      met  21/21  sim $0.1216  oracle $0.1210  headroom    0.5%
+     coop_cost                        met  21/21  sim $0.1417  oracle $0.1210  headroom   14.6%
+     lpmpc_indep{cdn_set='cheapest'}  met  21/21  sim $0.1215  oracle $0.1210  headroom    0.4%
+     lpmpc_ba                         met  21/21  sim $0.1285  oracle $0.1210  headroom    5.8%
+     joint:hierarchical               met  20/21  sim $0.1459  oracle $0.1210  headroom   17.0%
+     joint@ref 0.12103151012490816  static@ref 0.12103151012490819  static-joint 0.0%
+household_mixed       2 req  21 max_met 21 slots 2709
+     cdn_only                         met  21/21  sim $0.6728  oracle $0.5534  headroom   17.7%
+     do_like                          met  21/21  sim $0.6700  oracle $0.5534  headroom   17.4%
+     shared_fair                      met  21/21  sim $0.6699  oracle $0.5534  headroom   17.4%
+     coop_cost                        met  21/21  sim $0.6702  oracle $0.5534  headroom   17.4%
+     lpmpc_indep{cdn_set='cheapest'}  met  21/21  sim $0.6698  oracle $0.5534  headroom   17.4%
+     lpmpc_ba                         met  21/21  sim $0.6953  oracle $0.5534  headroom   20.4%
+     joint:hierarchical               met  21/21  sim $0.7016  oracle $0.5534  headroom   21.1%
+     joint@ref 0.5533773558057679  static@ref 0.5423696503179338  static-joint -2.0%
+metered_mobile        0 req  23 max_met 22 slots 3069
+     cdn_only                         oracle n/a (1)
+     do_like                          oracle n/a (1)
+     shared_fair                      oracle n/a (1)
+     coop_cost                        oracle n/a (1)
+     lpmpc_indep{cdn_set='cheapest'}  oracle n/a (1)
+     lpmpc_ba                         oracle n/a (1)
+     joint:hierarchical               oracle n/a (1)
+     joint@ref None  static@ref None
+metered_mobile        1 req  18 max_met 17 slots 3313
+     cdn_only                         met  16/18  sim $0.2092  oracle $0.2092  headroom    0.0%
+     do_like                          met  16/18  sim $0.2106  oracle $0.2092  headroom    0.7%
+     shared_fair                      met  17/18  sim $0.2106  oracle $0.2092  headroom    0.7%
+     coop_cost                        met  16/18  sim $1.6230  oracle $0.2092  headroom   87.1%
+     lpmpc_indep{cdn_set='cheapest'}  met  16/18  sim $0.2106  oracle $0.2092  headroom    0.7%
+     lpmpc_ba                         met  16/18  sim $0.4073  oracle $0.2092  headroom   48.6%
+     joint:hierarchical               met  16/18  sim $0.8235  oracle $0.2092  headroom   74.6%
+     joint@ref 0.20917981532630206  static@ref 0.38012208307058526  static-joint 45.0%
+metered_mobile        2 req  15 max_met 15 slots 2837
+     cdn_only                         met  14/15  sim $0.2453  oracle $0.2453  headroom    0.0%
+     do_like                          met  14/15  sim $0.2453  oracle $0.2453  headroom    0.0%
+     shared_fair                      met  15/15  sim $0.2453  oracle $0.2453  headroom    0.0%
+     coop_cost                        met  15/15  sim $0.3351  oracle $0.2453  headroom   26.8%
+     lpmpc_indep{cdn_set='cheapest'}  met  14/15  sim $0.2453  oracle $0.2453  headroom    0.0%
+     lpmpc_ba                         met  15/15  sim $0.2678  oracle $0.2453  headroom    8.4%
+     joint:hierarchical               met  15/15  sim $0.2656  oracle $0.2453  headroom    7.6%
+     joint@ref 0.24531922529105782  static@ref None  (static infeasible at ref reliability)
+model_sites           0 req  23 max_met None slots 3842  [EXCLUDED: unfinished requests, not comparable]
+     cdn_only                         oracle n/a (1)
+     do_like                          oracle n/a (1)
+     shared_fair                      oracle n/a (1)
+     coop_cost                        oracle n/a (1)
+     lpmpc_indep{cdn_set='cheapest'}  oracle n/a (1)
+     lpmpc_ba                         oracle n/a (1)
+     joint:hierarchical               oracle n/a (1)
+     joint@ref None  static@ref None
+model_sites           1 req  24 max_met None slots 3244
+     cdn_only                         oracle n/a (1)
+     do_like                          oracle n/a (1)
+     shared_fair                      oracle n/a (1)
+     coop_cost                        oracle n/a (1)
+     lpmpc_indep{cdn_set='cheapest'}  oracle n/a (1)
+     lpmpc_ba                         oracle n/a (1)
+     joint:hierarchical               oracle n/a (1)
+     joint@ref None  static@ref None
+model_sites           2 req  34 max_met 0 slots 3245
+     cdn_only                         oracle n/a (1)
+     do_like                          oracle n/a (1)
+     shared_fair                      oracle n/a (1)
+     coop_cost                        oracle n/a (1)
+     lpmpc_indep{cdn_set='cheapest'}  oracle n/a (1)
+     lpmpc_ba                         oracle n/a (1)
+     joint:hierarchical               oracle n/a (1)
+     joint@ref None  static@ref None
+n1_single_flat        0 req  10 max_met 10 slots 1794
+     cdn_only                         met  10/10  sim $0.0707  oracle $0.0707  headroom   -0.0%
+     do_like                          met  10/10  sim $0.0707  oracle $0.0707  headroom    0.0%
+     shared_fair                      met  10/10  sim $0.0707  oracle $0.0707  headroom    0.0%
+     coop_cost                        met  10/10  sim $0.0707  oracle $0.0707  headroom    0.0%
+     lpmpc_indep{cdn_set='cheapest'}  met  10/10  sim $0.0707  oracle $0.0707  headroom    0.0%
+     lpmpc_ba                         met  10/10  sim $0.0759  oracle $0.0707  headroom    6.9%
+     joint:hierarchical               met  10/10  sim $0.0764  oracle $0.0707  headroom    7.5%
+     joint@ref 0.07071393327555585  static@ref None  (static infeasible at ref reliability)
+n1_single_flat        1 req  10 max_met 9 slots 1855
+     cdn_only                         met   9/10  sim $0.0161  oracle $0.0161  headroom   -0.0%
+     do_like                          met   9/10  sim $0.0161  oracle $0.0161  headroom   -0.0%
+     shared_fair                      met   9/10  sim $0.0161  oracle $0.0161  headroom   -0.0%
+     coop_cost                        met   9/10  sim $0.0161  oracle $0.0161  headroom   -0.0%
+     lpmpc_indep{cdn_set='cheapest'}  met   9/10  sim $0.0161  oracle $0.0161  headroom   -0.0%
+     lpmpc_ba                         met   9/10  sim $0.0209  oracle $0.0161  headroom   22.9%
+     joint:hierarchical               met   9/10  sim $0.0266  oracle $0.0161  headroom   39.4%
+     joint@ref 0.01614424326572595  static@ref None  (static infeasible at ref reliability)
+n1_single_flat        2 req  10 max_met 10 slots 1981
+     cdn_only                         met   8/10  sim $0.0355  oracle $0.0349  headroom    1.6%
+     do_like                          met   8/10  sim $0.0355  oracle $0.0349  headroom    1.6%
+     shared_fair                      met   8/10  sim $0.0355  oracle $0.0349  headroom    1.6%
+     coop_cost                        met   9/10  sim $0.0413  oracle $0.0349  headroom   15.4%
+     lpmpc_indep{cdn_set='cheapest'}  met   8/10  sim $0.0355  oracle $0.0349  headroom    1.6%
+     lpmpc_ba                         met  10/10  sim $0.0405  oracle $0.0371  headroom    8.5%
+     joint:hierarchical               met  10/10  sim $0.0406  oracle $0.0371  headroom    8.7%
+     joint@ref 0.03488493711326899  static@ref 0.03625781545292086  static-joint 3.8%
+n2_urgent_uncongested 0 req  26 max_met 26 slots 2964
+     cdn_only                         met  11/26  sim $0.7788  oracle $0.7706  headroom    1.1%
+     do_like                          met  13/26  sim $0.7730  oracle $0.7706  headroom    0.3%
+     shared_fair                      met  13/26  sim $0.7730  oracle $0.7706  headroom    0.3%
+     coop_cost                        met  14/26  sim $2.5773  oracle $0.7706  headroom   70.1%
+     lpmpc_indep{cdn_set='cheapest'}  met  13/26  sim $0.7713  oracle $0.7706  headroom    0.1%
+     lpmpc_ba                         met  25/26  sim $2.6910  oracle $0.9148  headroom   66.0%
+     joint:hierarchical               met  25/26  sim $2.5035  oracle $0.9148  headroom   63.5%
+     joint@ref 0.7705978404280814  static@ref 0.7705978404280815  static-joint 0.0%
+n2_urgent_uncongested 1 req  19 max_met 19 slots 1873
+     cdn_only                         met  18/19  sim $0.0843  oracle $0.0842  headroom    0.1%
+     do_like                          met  18/19  sim $0.0842  oracle $0.0842  headroom    0.0%
+     shared_fair                      met  18/19  sim $0.0842  oracle $0.0842  headroom    0.0%
+     coop_cost                        met  18/19  sim $0.0842  oracle $0.0842  headroom    0.0%
+     lpmpc_indep{cdn_set='cheapest'}  met  18/19  sim $0.0842  oracle $0.0842  headroom    0.0%
+     lpmpc_ba                         met  19/19  sim $0.1369  oracle $0.0918  headroom   33.0%
+     joint:hierarchical               met  19/19  sim $0.1366  oracle $0.0918  headroom   32.8%
+     joint@ref 0.0841993036577484  static@ref 0.09318924976379288  static-joint 9.6%
+n2_urgent_uncongested 2 req  16 max_met 15 slots 3098
+     cdn_only                         met  12/16  sim $1.4407  oracle $1.4404  headroom    0.0%
+     do_like                          met  12/16  sim $1.4407  oracle $1.4404  headroom    0.0%
+     shared_fair                      met  12/16  sim $1.4407  oracle $1.4404  headroom    0.0%
+     coop_cost                        met  12/16  sim $1.7086  oracle $1.4404  headroom   15.7%
+     lpmpc_indep{cdn_set='cheapest'}  met  12/16  sim $1.4407  oracle $1.4404  headroom    0.0%
+     lpmpc_ba                         met  14/16  sim $1.7469  oracle $1.4403  headroom   17.6%
+     joint:hierarchical               met  14/16  sim $1.8161  oracle $1.4403  headroom   20.7%
+     joint@ref 1.4403752311202016  static@ref 2.1357175697904953  static-joint 32.6%
+n3_single_vendor      0 req  19 max_met 1 slots 3842  [EXCLUDED: unfinished requests, not comparable]
+     cdn_only                         oracle n/a (1)
+     do_like                          oracle n/a (1)
+     shared_fair                      oracle n/a (1)
+     coop_cost                        oracle n/a (1)
+     lpmpc_indep{cdn_set='cheapest'}  oracle n/a (1)
+     lpmpc_ba                         oracle n/a (1)
+     joint:hierarchical               oracle n/a (1)
+     joint@ref None  static@ref None
+n3_single_vendor      1 req  22 max_met 20 slots 2282
+     cdn_only                         met  19/22  sim $0.0695  oracle $0.0544  headroom   21.8%
+     do_like                          met  19/22  sim $0.0544  oracle $0.0544  headroom    0.0%
+     shared_fair                      met  19/22  sim $0.0544  oracle $0.0544  headroom    0.0%
+     coop_cost                        met  19/22  sim $0.0699  oracle $0.0544  headroom   22.2%
+     lpmpc_indep{cdn_set='cheapest'}  met  19/22  sim $0.0567  oracle $0.0544  headroom    4.1%
+     lpmpc_ba                         met  19/22  sim $0.0667  oracle $0.0544  headroom   18.5%
+     joint:hierarchical               met  19/22  sim $0.0782  oracle $0.0544  headroom   30.5%
+     joint@ref 0.05435041009553561  static@ref 0.05439156735360633  static-joint 0.1%
+n3_single_vendor      2 req  18 max_met 18 slots 2591
+     cdn_only                         met  16/18  sim $0.6459  oracle $0.6000  headroom    7.1%
+     do_like                          met  16/18  sim $0.6459  oracle $0.6000  headroom    7.1%
+     shared_fair                      met  16/18  sim $0.6459  oracle $0.6000  headroom    7.1%
+     coop_cost                        met  16/18  sim $0.6459  oracle $0.6000  headroom    7.1%
+     lpmpc_indep{cdn_set='cheapest'}  met  16/18  sim $0.6459  oracle $0.6000  headroom    7.1%
+     lpmpc_ba                         met  18/18  sim $0.8449  oracle $0.7535  headroom   10.8%
+     joint:hierarchical               met  18/18  sim $0.8449  oracle $0.7535  headroom   10.8%
+     joint@ref 0.5999664096330971  static@ref 0.5999664096330974  static-joint 0.0%
+office_site           0 req  34 max_met 0 slots 2895
+     cdn_only                         oracle n/a (1)
+     do_like                          oracle n/a (1)
+     shared_fair                      oracle n/a (1)
+     coop_cost                        oracle n/a (1)
+     lpmpc_indep{cdn_set='cheapest'}  oracle n/a (1)
+     lpmpc_ba                         oracle n/a (1)
+     joint:hierarchical               oracle n/a (1)
+     joint@ref None  static@ref None
+office_site           1 req  36 max_met 0 slots 1819
+     cdn_only                         oracle n/a (1)
+     do_like                          oracle n/a (1)
+     shared_fair                      oracle n/a (1)
+     coop_cost                        oracle n/a (1)
+     lpmpc_indep{cdn_set='cheapest'}  oracle n/a (1)
+     lpmpc_ba                         oracle n/a (1)
+     joint:hierarchical               oracle n/a (1)
+     joint@ref None  static@ref None
+office_site           2 req  27 max_met 0 slots 1880
+     cdn_only                         oracle n/a (1)
+     do_like                          oracle n/a (1)
+     shared_fair                      oracle n/a (1)
+     coop_cost                        oracle n/a (1)
+     lpmpc_indep{cdn_set='cheapest'}  oracle n/a (1)
+     lpmpc_ba                         oracle n/a (1)
+     joint:hierarchical               oracle n/a (1)
+     joint@ref None  static@ref None
+patch_day             0 req  22 max_met 22 slots 2390
+     cdn_only                         met  21/22  sim $0.0684  oracle $0.0665  headroom    2.9%
+     do_like                          met  21/22  sim $0.0682  oracle $0.0665  headroom    2.6%
+     shared_fair                      met  22/22  sim $0.0682  oracle $0.0665  headroom    2.6%
+     coop_cost                        met  21/22  sim $0.0697  oracle $0.0665  headroom    4.7%
+     lpmpc_indep{cdn_set='cheapest'}  met  21/22  sim $0.0682  oracle $0.0665  headroom    2.6%
+     lpmpc_ba                         met  21/22  sim $0.0719  oracle $0.0665  headroom    7.6%
+     joint:hierarchical               met  22/22  sim $0.0714  oracle $0.0665  headroom    6.9%
+     joint@ref 0.06645649226560355  static@ref None  (static infeasible at ref reliability)
+patch_day             1 req  12 max_met 11 slots 2745
+     cdn_only                         met   7/12  sim $0.0811  oracle $0.0680  headroom   16.1%
+     do_like                          met   7/12  sim $0.0706  oracle $0.0680  headroom    3.6%
+     shared_fair                      met   7/12  sim $0.0697  oracle $0.0680  headroom    2.4%
+     coop_cost                        met   8/12  sim $0.3475  oracle $0.0680  headroom   80.4%
+     lpmpc_indep{cdn_set='cheapest'}  met   7/12  sim $0.0705  oracle $0.0680  headroom    3.5%
+     lpmpc_ba                         met   8/12  sim $0.1678  oracle $0.0680  headroom   59.5%
+     joint:hierarchical               met   8/12  sim $0.1850  oracle $0.0680  headroom   63.2%
+     joint@ref 0.06804309923140875  static@ref None  (static infeasible at ref reliability)
+patch_day             2 req  13 max_met 13 slots 1964
+     cdn_only                         met  12/13  sim $0.0827  oracle $0.0767  headroom    7.2%
+     do_like                          met  12/13  sim $0.0843  oracle $0.0767  headroom    9.0%
+     shared_fair                      met  13/13  sim $0.0843  oracle $0.0767  headroom    9.0%
+     coop_cost                        met  12/13  sim $0.0856  oracle $0.0767  headroom   10.3%
+     lpmpc_indep{cdn_set='cheapest'}  met  12/13  sim $0.0827  oracle $0.0767  headroom    7.3%
+     lpmpc_ba                         met  12/13  sim $0.0868  oracle $0.0767  headroom   11.6%
+     joint:hierarchical               met  13/13  sim $0.0930  oracle $0.0767  headroom   17.5%
+     joint@ref 0.07671627762788805  static@ref None  (static infeasible at ref reliability)
+
+pooled per family: headroom = 1 - sum(oracle)/sum(sim) at each arm's reliability
+  congested_evening      n=1 cdn_only   0.9%  do_like   0.0%  shared_fair   0.0%  coop_cost   0.3%  lpmpc_indep*   0.0%  lpmpc_ba  25.3%  joint:hierar  66.9%
+  game_release           n=1 cdn_only  24.2%  do_like  12.1%  shared_fair  11.8%  coop_cost  56.0%  lpmpc_indep*  11.9%  lpmpc_ba  57.0%  joint:hierar  76.9%
+  household_mixed        n=3 cdn_only  16.9%  do_like  14.2%  shared_fair  14.2%  coop_cost  23.1%  lpmpc_indep*  14.1%  lpmpc_ba  20.2%  joint:hierar  21.3%
+  metered_mobile         n=2 cdn_only   0.0%  do_like   0.3%  shared_fair   0.3%  coop_cost  76.8%  lpmpc_indep*   0.3%  lpmpc_ba  32.7%  joint:hierar  58.3%
+  n1_single_flat         n=3 cdn_only   0.5%  do_like   0.5%  shared_fair   0.5%  coop_cost   5.0%  lpmpc_indep*   0.5%  lpmpc_ba   9.8%  joint:hierar  13.7%
+  n2_urgent_uncongested  n=3 cdn_only   0.4%  do_like   0.1%  shared_fair   0.1%  coop_cost  47.5%  lpmpc_indep*   0.0%  lpmpc_ba  46.5%  joint:hierar  45.1%
+  n3_single_vendor       n=2 cdn_only   8.5%  do_like   6.6%  shared_fair   6.6%  coop_cost   8.6%  lpmpc_indep*   6.9%  lpmpc_ba  11.4%  joint:hierar  12.5%
+  patch_day              n=3 cdn_only   9.0%  do_like   5.4%  shared_fair   5.0%  coop_cost  58.0%  lpmpc_indep*   4.6%  lpmpc_ba  35.3%  joint:hierar  39.6%

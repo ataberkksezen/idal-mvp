@@ -175,3 +175,15 @@ Integrity is a hard requirement, not a margin. Any arm with an undetected corrup
   - **Final:** 3 workloads per family (listed reduction 4).
   - **Reference arms** (budget CDN volume price, zero egress, public model hosting): computed by re-pricing the bytes of the `cdn_only` runs, not as separate simulations. They are price changes of the same delivery method, so the bytes are identical by construction.
   - **Oracle:** the deadline slot counts in proportion to the time before the deadline. Without this, the oracle was up to 20% dearer than the simulated `cdn_only` on DSL households, which is not a valid bound. The oracle also gains a pull-through edge source: free fill, limited to content that has already crossed the ISP from a CDN, which matches the simulator's in-path caches.
+- **2026-11-30, after `v6final` (reporting only; none of these changes the primary contrast, the selection or any final run).**
+  - **Added analyses:**
+    - cost and byte breakdown per arm;
+    - an analytic bound for edge billing `'all'` (not re-simulated);
+    - per-family best conventional (post hoc, favours baselines);
+    - cost-only reference arms by re-pricing (`research/netsim/ref_arms.py`);
+    - Shapley values with the gateway toggle off;
+    - a perfect-estimator rerun on `v6dev` at 100 users (`research_results_v6/dev/ba_perfect100.jsonl`), because the earlier estimator comparison was invalid after the peer-pump fix.
+  - **Not done:** `v6scale` (10,000 users); an ML forecaster (none was built, so §3's ML rule never applied); Holm correction across user-count and pricing contrasts (all negative, no p-values reported).
+  - **Oracle:** office_site, two model_sites and one metered_mobile instance had no solution within 900 s. Six instances with unfinished requests are excluded. 18 of 30 are comparable.
+  - **Compute:** the studies' worker count was raised from 2 to 8 after final finished. Jobs are deterministic and resumable, so no result changes.
+  - **Report:** `COMPETITIVE_ADVANTAGE_REPORT.md`.

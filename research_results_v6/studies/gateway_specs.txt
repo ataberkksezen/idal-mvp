@@ -1,0 +1,1 @@
+cdn_only{cdn_set='cheapest'};cdn_only{cdn_set='cheapest',gw_mode='forward'};cdn_only{cdn_set='cheapest',gw_mode='proxy'};cdn_only{cdn_set='cheapest',gw_mode='proxy',gw=True};lpmpc_ba{gw_mode='proxy',mobile=True};idal_joint[rh]{ba='deploy',gw_mode='proxy',mobile=True}

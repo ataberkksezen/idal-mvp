@@ -1,5 +1,7 @@
 # IDAL network-wide program: interim multi-user report
 
+> **Superseded, 2026-11-30.** The final pre-registered results are in `COMPETITIVE_ADVANTAGE_REPORT.md`. A simulator bug found later (peers could create content by handing pieces back and forth; fixed before any dev result, `research/PREREGISTRATION_V6.md` §8) makes every number below invalid for arms that use peers or LAN reuse (`do_like`, `shared_fair`, `lpmpc_indep`, `idal_joint`). This report is kept as a historical record.
+
 **Status: interim, 2026-11-29.** Branch `network-wide-v6`.
 
 This report covers Phases 1–3 so far: the competitive audit, the multi-user simulator, its calibration, and a first joint coordinator. Every number below comes from smoke runs on single worlds with the seed string `test`. None of them is a pre-registered `v6dev` or `v6final` result. There are no confidence intervals and no service-equivalence checks, so **nothing here is evidence for or against IDAL's competitive advantage.** `COMPETITIVE_ADVANTAGE_REPORT.md` is not written yet, because no pre-registered result exists.

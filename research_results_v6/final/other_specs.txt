@@ -1,0 +1,1 @@
+cdn_only;cdn_cache{cdn_set='cheapest'};p2p_assisted{cdn_set='cheapest'};do_like{bg_http_delay=300.0};ecdn_like{rescue_s=5.0,cdn_set='one'};coop_cost{cache_policy='lru',safety=1.0};lpmpc_indep{safety=1.0,cdn_set='cheapest'}

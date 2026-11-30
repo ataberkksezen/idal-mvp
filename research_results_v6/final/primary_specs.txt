@@ -1,0 +1,1 @@
+shared_fair{bg_http_delay=60.0,urgent_w=4.0};idal_joint[rh]{ba='deploy',shape=False,rh_caps=False}

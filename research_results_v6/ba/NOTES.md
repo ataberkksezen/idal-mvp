@@ -1,5 +1,7 @@
 # Bottleneck-aware purchasing: diagnostic results (seed `test`, 100 users, 2 h)
 
+> **Invalid for peer arms (2026-11-30).** These diagnostics ran before the peer-pump bug fix (`research/PREREGISTRATION_V6.md` §8). Every arm here uses peers, so the numbers are not valid. The post-fix comparison of the estimators is in `COMPETITIVE_ADVANTAGE_REPORT.md` §6.
+
 These are diagnostic runs only. The seed is `test`, and the worlds are game_release 0–3, household_mixed 0–1 and patch_day 0–1 (all eight shared by every arm in the table). They are not pre-registered, there are no CIs, and the simulator has a ~4% cost bias for LP-MPC arms. Raw data: `diag_test.jsonl` (game_release 0, variants) and `multi_test.jsonl`. Tools: `research/netsim/{devrun,show,compare_ba,diag_bottleneck}.py`.
 
 ## Cause of the original overspend

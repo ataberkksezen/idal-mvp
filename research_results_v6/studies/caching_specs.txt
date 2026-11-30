@@ -1,0 +1,1 @@
+cdn_cache{cache_policy='lru'};cdn_cache{cache_policy='lfu'};cdn_cache{cache_policy='gdsf'};do_like{cache_policy='lru'};do_like{cache_policy='lfu'};do_like{cache_policy='gdsf'};lpmpc_ba{cache_policy='lru'};lpmpc_ba{cache_policy='lfu'};lpmpc_ba{cache_policy='gdsf'};coop_cost;idal_joint[rh]{ba='deploy'};idal_joint[rh]{ba='deploy',place=False}

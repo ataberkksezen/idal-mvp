@@ -26,8 +26,10 @@ def service_table(c):
         p, lo, hi = c[m]
         if not math.isfinite(p): continue
         ok = m not in c['fails']
-        f = (lambda v: f'{v:+.3f}') if kind == 'diff' and m not in ('reliability', 'rebuffer') else pct
-        out.append(f"| {m} | {f(p)} [{f(lo)}, {f(hi)}] | {'≥' if d == 'lo' else '≤'} {'-' if d == 'lo' else '+'}{mg:g}{' (ratio)' if kind == 'ratio' else ''} | {'yes' if ok else '**no**'} |")
+        pp = m in ('reliability', 'rebuffer')                   # share differences, shown in percentage points
+        f = (lambda v: f'{v*100:+.2f} pp') if pp else ((lambda v: f'{v:+.3f}') if kind == 'diff' else pct)
+        mtxt = f'{mg*100:g} pp' if pp else (f'{mg*100:g}%' if kind == 'ratio' else f'{mg:g}')
+        out.append(f"| {m} | {f(p)} [{f(lo)}, {f(hi)}] | {'≥' if d == 'lo' else '≤'} {'-' if d == 'lo' else '+'}{mtxt} | {'yes' if ok else '**no**'} |")
     return '\n'.join(out)
 
 def main(sel_path, paths):
@@ -85,12 +87,39 @@ def main(sel_path, paths):
         print(f"| `{sp}` | ${m['cost']:.2f} | {pct(-cs['cost'][0])} | {m['reliability']*100:.2f}% | {m['p95_urgent']:.0f} | {m['worst_decile_slowdown']:.2f} | "
               f"{m['rebuffer']*100 if math.isfinite(m['rebuffer']) else float('nan'):.3f}% | {cc['equivalent']} |")
     print()
-    # pricing sensitivity
     raw = {}
     for p in paths:
         for line in open(p):
             d = json.loads(line)
             if d['n_users'] == 1000 and d['split'] == 'v6final' and d['family'] not in NO_BENEFIT: raw[(d['spec'], (d['family'], d['index']))] = d
+    # cost breakdown (pooled, USD) and bytes by source (TB)
+    print('## Cost and byte breakdown (1,000 users, primary families, pooled)\n')
+    comps = ('cdn_budget', 'cdn_mid', 'cdn_premium', 'edge', 'fill', 'storage', 'peer', 'control', 'compute')
+    srcs = ('cdn', 'edge', 'peer', 'lanpeer', 'gw')
+    print('| arm | ' + ' | '.join(comps) + ' | ' + ' | '.join(f'{s} TB' for s in srcs) + ' |\n|---|' + '---|' * (len(comps) + len(srcs)))
+    for sp in specs:
+        ds = [d for (a, _), d in raw.items() if a == sp]
+        cs = [sum(d['cost'].get(k, 0.) for d in ds) for k in comps]; bs = [sum(d['mib'].get(k, 0.) for d in ds) / 2 ** 20 for k in srcs]
+        print(f'| `{sp}` | ' + ' | '.join(f'{v:.2f}' for v in cs) + ' | ' + ' | '.join(f'{v:.1f}' for v in bs) + ' |')
+    print()
+    # edge billing 'all' (sensitivity): upper bound -- every CDN byte of every arm passes an edge cache
+    a_m = sum(d['mib']['cdn'] for (sp, _), d in raw.items() if sp == idal); b_m = sum(d['mib']['cdn'] for (sp, _), d in raw.items() if sp == strong)
+    a_c = sum(d['cost_total'] for (sp, _), d in raw.items() if sp == idal); b_c = sum(d['cost_total'] for (sp, _), d in raw.items() if sp == strong)
+    print("Edge billing `'all'` (bound: every CDN byte of both arms also billed at the edge-serve price): saving " +
+          ', '.join(f"{pct(1 - (a_c + a_m / 1024 * p) / (b_c + b_m / 1024 * p))} at ${p}/GB" for p in (.001, .006)) + '\n')
+    # robustness (post hoc, favours baselines): per-family best conventional, picked on final
+    print('## Robustness: per-family best conventional, picked on final (post hoc, favours baselines)\n')
+    print('| family | best conventional (cheapest equivalent to shared_fair on final) | saving of IDAL (95% CI) | equivalent |\n|---|---|---|---|')
+    conv = [tuned[a]['spec'] for a in CANDIDATES if tuned.get(a, {}).get('spec')]
+    for f in fams:
+        ws = wl(1000, fams=(f,)) or wl(100, fams=(f,))
+        if not ws or f in NO_BENEFIT: continue
+        eq = [(S.compare(recs, sp, REF, ws), sp) for sp in conv if sp == REF or (S.compare(recs, sp, REF, ws) or {}).get('equivalent')]
+        best = min(eq, key=lambda t: t[0]['abs']['arm']['cost'])[1] if eq else REF
+        cc = S.compare(recs, idal, best, ws)
+        if cc: print(f"| {f} | `{best}` | {ci(cc['cost'])} | {cc['equivalent']} {cc['fails'] or ''} |")
+    print()
+    # pricing sensitivity
     print('## Pricing sensitivity (re-priced; decisions made under volume tiers)\n')
     print('| structure | level | IDAL cost | strongest cost | saving |\n|---|---|---|---|---|')
     keys = sorted({k for (_, k) in raw})
