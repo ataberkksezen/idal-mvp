@@ -1,6 +1,6 @@
 # Licence for documentation and results
 
-Copyright (c) 2026 ataberkksezen
+Copyright (c) 2026 Ataberk Sezen
 
 This repository uses two licences.
 
@@ -17,7 +17,7 @@ Summary: https://creativecommons.org/licenses/by/4.0/
 
 You may share and adapt this material for any purpose, including commercially, as long as you give appropriate credit, link to the licence, and say whether you made changes. A suitable credit is:
 
-> IDAL multi-source content delivery experiment, by ataberkksezen, https://github.com/ataberkksezen/idal-mvp, licensed under CC BY 4.0.
+> IDAL multi-source content delivery experiment, by Ataberk Sezen, https://github.com/ataberkksezen/idal-mvp, licensed under CC BY 4.0.
 
 ## Code: MIT
 
