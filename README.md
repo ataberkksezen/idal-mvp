@@ -28,7 +28,7 @@ The result is published as it came out, together with the code, the frozen analy
 - The code is research code. It exists so that the results can be checked, reproduced and extended. It is not a product, it is not maintained for production use, and it comes with no support.
 - The economic analysis (Phase 6) was part of the experiment. It asked whether the measured savings would matter at real market prices. It is not a business plan.
 - Negative results, deviations from the pre-registered plans and known bugs are reported, not removed.
-- The repository is archived on GitHub, so it is read-only: it accepts no new issues, pull requests or commits. You are welcome to fork it, re-run it and build on it under the [licences](#licence).
+- If you find an error in the code, the data or the reasoning, please open an issue.
 
 ## The idea in one paragraph
 
