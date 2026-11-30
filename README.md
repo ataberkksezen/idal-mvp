@@ -18,6 +18,7 @@ The result is published as it came out, together with the code, the frozen analy
 - [Running the code](#running-the-code)
 - [Limitations](#limitations)
 - [Glossary](#glossary)
+- [Licence](#licence)
 
 ## Status
 
@@ -173,3 +174,8 @@ Each report ends with, or links to, the exact commands that produced it. Every w
 | oracle | a planner that knows the future; it gives an upper bound on possible savings |
 | non-inferiority margin | how much worse a method may be on a service measure and still count as equal service |
 | pre-registration | a plan frozen before the final data exists, so the analysis cannot be fitted to the result |
+
+## Licence
+
+- **Code:** MIT, see [LICENSE](LICENSE).
+- **Documentation and results:** CC BY 4.0. That covers the Markdown documents, the result and data files, and the data-request templates. [LICENSE-DOCS.md](LICENSE-DOCS.md) lists exactly what is covered, how to credit the work, and what neither licence covers.
